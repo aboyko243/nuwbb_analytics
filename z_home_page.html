@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>Northwestern Women's Basketball</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', // Soft Off-White/Creme
+                        'accent-purple': '#4A148C', // Dark Purple
+                        'accent-gold': '#B8860B', // Darker Gold for secondary emphasis
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+
+        /* Custom interaction style */
+        .interactive-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-page-bg font-sans text-gray-900 antialiased">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-violet-900">
+                <a href="z_home_page.html">NUWBB<span class="text-accent-gold"> LIVE</span></a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Reports</a>
+                <a href="z_tbd.html" class="text-gray-700 hover:text-violet-900 transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        
+        <!-- 1. Hero Section: Next Game Countdown -->
+        <section class="mb-12 interactive-card rounded-lg shadow-xl overflow-hidden bg-card-bg border border-gray-100">
+            <div class="md:flex">
+                <!-- Visual/Background Area (Left on Desktop) -->
+                <div class="md:w-1/2 p-6 md:p-10 bg-gray-600 text-white flex flex-col justify-center items-center">
+                    <h2 class="text-xl md:text-2xl font-semibold mb-2 text-page-bg uppercase tracking-widest">Next Scheduled Matchup</h2>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <!-- Home Team Logo Placeholder -->
+                        <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/77.png" alt="Home Team Logo" class="w-16 h-16 md:w-24 md:h-24">
+                        <span class="text-5xl md:text-4xl font-bold text-page-bg">VS</span>
+                        <!-- Opponent Logo Placeholder -->
+                        <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/26.png" alt="Away Team Logo" class="w-16 h-16 md:w-24 md:h-24">
+                    </div>
+                </div>
+
+                <!-- Countdown and CTA Area (Right on Desktop) -->
+                <div class="md:w-1/2 p-6 md:p-10 flex flex-col justify-center items-center text-center">
+                    <p class="text-lg font-medium mb-3 text-gray-500">Tip-Off In:</p>
+                    <div id="countdown-timer" class="flex space-x-4 mb-6">
+                        <!-- Countdown Digits -->
+                    </div>
+                    
+                    <a href="z_live_testing.html?gameId=401825298&teamId=77" class="bg-accent-purple hover:bg-purple-800 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-[1.02] uppercase tracking-wider text-sm">
+                        View Live Stats
+                    </a>
+                    <p class="mt-4 text-xs text-gray-400">Date: January 25, 2026 | 3:00 PM CST</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- 2. Player Highlight Section (1/3 width on desktop) -->
+            <section class="lg:col-span-1">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-gray-200 pb-2 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20h-2m2 0h2"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13a3 3 0 100-6 3 3 0 000 6zm0 0v-2m0 2h2m-2 0H7m2 0v2m0-2h-2m2 0v2"></path></svg>
+                    Last Game
+                </h2>
+                
+                <div class="interactive-card bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <img src="https://a.espncdn.com/combiner/i?img=/i/headshots/womens-college-basketball/players/full/4565529.png" alt="Player Highlight Headshot" class="w-full h-64 object-cover">
+                    
+                    <div class="p-6">
+                        <p class="text-xs font-semibold text-accent-purple uppercase mb-1">Player of the Game</p>
+                        <h3 class="text-xl font-extrabold mb-3">Caroline Lau</h3>
+                        
+                        <ul class="text-gray-700 space-y-1 text-sm mb-4">
+                            <li><strong class="font-semibold text-accent-purple">15</strong> PTS</li>
+                            <li><strong class="font-semibold text-accent-purple">6</strong> REB</li>
+                            <li><strong class="font-semibold text-accent-purple">9</strong> AST</li>
+                        </ul>
+
+                        <a href="z_game_report.html?team=wisconsin" class="inline-flex items-center text-sm font-semibold text-accent-purple hover:text-purple-900 transition duration-150">
+                            Read Game Report &rarr;
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Recent Articles Section (2/3 width on desktop) -->
+            <section class="lg:col-span-2">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-gray-200 pb-2 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v10m-7 4h7m-7 0v-5m7 5V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2h14"></path></svg>
+                    Latest Studies & Reports
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Article Item 1 -->
+                    <article class="interactive-card flex bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100">
+                        <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/356.png" class="w-32 h-32 object-cover hidden sm:block">
+                        <div class="p-4 flex flex-col justify-between w-full">
+                            <div>
+                                <h3 class="text-lg font-bold hover:text-accent-purple transition duration-150 cursor-pointer"><a href = "z_team_report_2.html?team=illinois">Scouting Report: Illinois Fighting Illini</a></h3>
+                                <p class="text-gray-600 text-sm mt-1 mb-2 line-clamp-2">Illinois (15-4, 5-3) is led by sophomore forward Berry Wallace, who is averaging 19.6 points, 6.9 rebounds, and 1.7 assists this season.</p>
+                            </div>
+                            <p class="text-xs text-gray-400">Published: January 16, 2026 | By Analytics Team</p>
+                        </div>
+                    </article>
+
+                    <!-- Article Item 2 -->
+                    <article class="interactive-card flex bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100">
+                        <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/275.png" class="w-32 h-32 object-cover hidden sm:block">
+                        <div class="p-4 flex flex-col justify-between w-full">
+                            <div>
+                                <h3 class="text-lg font-bold hover:text-accent-purple transition duration-150 cursor-pointer"><a href="z_game_report.html?team=wisconsin">Game Report: NU 66, Wisconsin: 61</a></h3>
+                                <p class="text-gray-600 text-sm mt-1 mb-2 line-clamp-2">The Wildcats beat the Badgers 66-61 yesterday, with Caroline Lau scoring 15 points along with nine assists. Click here to see a recap of the game's key stats.</p>
+                            </div>
+                            <p class="text-xs text-gray-400">Published: January 16, 2026 | By Analytics Team</p>
+                        </div>
+                    </article>
+
+                    <!-- Article Item 3 -->
+                    <article class="interactive-card flex bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100">
+                        <img src="https://st3.depositphotos.com/1187563/32518/i/450/depositphotos_325186370-stock-photo-basketball-tactics-concept-basketball-ball.jpg" class="w-32 h-32 object-cover hidden sm:block">
+                        <div class="p-4 flex flex-col justify-between w-full">
+                            <div>
+                                <h3 class="text-lg font-bold hover:text-accent-purple transition duration-150 cursor-pointer"><a href="z_article_template.html">Study: Pace Analysis</h3></a>
+                                <p class="text-gray-600 text-sm mt-1 mb-2 line-clamp-2">The goal of this study was to get a better sense of how important pace is in today’s college basketball landscape. Pace has been rising in modern basketball, but the question is whether playing faster actually leads to more winning.</p>
+                            </div>
+                            <p class="text-xs text-gray-400">Published: December 15, 2025 | By Lucas McDonough</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+    </main>
+    
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Live Elements -->
+    <script>
+        // Placeholder for the Next Game Date (Static for now, will be dynamic later)
+        const nextGameDate = new Date('January 25, 2026 15:00:00 CST').getTime();
+        const countdownTimer = document.getElementById('countdown-timer');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = nextGameDate - now;
+
+            // Calculate days, hours, minutes, and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Create the HTML for the countdown display
+            let countdownHTML = '';
+
+            if (distance < 0) {
+                // Game passed logic
+                countdownHTML = '<span class="text-2xl md:text-4xl font-extrabold text-red-500">GAME IN PROGRESS OR FINAL</span>';
+            } else {
+                // Normal countdown
+                const timeUnits = [
+                    { value: days, label: 'Days' },
+                    { value: hours, label: 'Hours' },
+                    { value: minutes, label: 'Minutes' },
+                    { value: seconds, label: 'Seconds' }
+                ];
+
+                countdownHTML = timeUnits.map(unit => `
+                    <div class="p-2 md:p-4 bg-gray-100 rounded-lg shadow-inner w-16 md:w-20">
+                        <div class="text-2xl md:text-3xl font-extrabold text-gray-800">${String(unit.value).padStart(2, '0')}</div>
+                        <div class="text-xs text-gray-500 uppercase font-semibold">${unit.label}</div>
+                    </div>
+                `).join('');
+            }
+
+            countdownTimer.innerHTML = countdownHTML;
+        }
+
+        // Run the countdown immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>

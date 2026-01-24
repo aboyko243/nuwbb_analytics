@@ -20,6 +20,7 @@
 
 # RStudio files
 .Rproj.user/
+nuwbb_analytics.Rproj
 
 # produced vignettes
 vignettes/*.html
@@ -47,3 +48,19 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Local Netlify folder
+.netlify
+
+# credentials
+credentials.json
+.env
+
+# local files
+.vscode/
+node_modules/
+.DS_Store
+package.json
+package-lock.json
+public/
+deno.lock

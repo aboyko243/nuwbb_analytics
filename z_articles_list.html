@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>The Court Report: All Articles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', // Soft Off-White/Creme
+                        'accent-purple': '#4A148C', // Dark Purple
+                        'accent-gold': '#B8860B', // Darker Gold for secondary emphasis
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+
+        /* Custom interaction style */
+        .interactive-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-page-bg font-sans text-gray-900 antialiased">
+
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-violet-900">
+                <a href="z_home_page.html">NUWBB<span class="text-accent-gold"> LIVE</span></a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Reports</a>
+                <a href="z_tbd.html" class="text-gray-700 hover:text-violet-900 transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        
+        <h1 class="text-3xl font-extrabold text-gray-900 mb-6 flex items-center">
+            <svg class="w-7 h-7 mr-3 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v10m-7 4h7m-7 0v-5m7 5V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2h14"></path></svg>
+            All Reports & Articles
+        </h1>
+
+        <section class="mb-8">
+            <h2 class="text-lg font-semibold text-gray-700 mb-3">Filter By Type:</h2>
+            <div id="filter-buttons" class="flex flex-wrap gap-2">
+                <button data-filter="all" class="filter-btn bg-accent-purple text-white font-medium py-2 px-4 rounded-full text-sm shadow-md transition duration-150">All Categories</button>
+                <button data-filter="Game Report" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Game Reports</button>
+                <button data-filter="Practice Report" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Practice Reports</button>
+                <button data-filter="Scouting Report" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Scouting Reports</button>
+                <button data-filter="Study" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Studies</button>
+            </div>
+        </section>
+
+        <section class="space-y-6" id="articles-container">
+            </section>
+
+        <div class="text-center mt-10">
+            <button id="load-more-btn" class="bg-accent-gold hover:bg-yellow-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 uppercase tracking-wider text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                Load More Articles
+            </button>
+        </div>
+
+    </main>
+    
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const ARTICLES_PER_PAGE = 10;
+        let currentPage = 0;
+        let currentFilter = 'all';
+
+        // --- DUMMY DATA (12 Elements) ---
+        const allArticles = [
+            { id: 1, type: 'Study', title: 'Study: Relative Lineup Efficiencies', snippet: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.', date: 'December 16, 2025', author: 'Alex Boyko', image: 'https://st3.depositphotos.com/1187563/32518/i/450/depositphotos_325186370-stock-photo-basketball-tactics-concept-basketball-ball.jpg' },
+            { id: 2, type: 'Game Report', title: 'Game Report: NU 66, Utah 91', snippet: 'Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.', date: 'December 15, 2025', author: 'Analytics Team', image: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/254.png' },
+            { id: 3, type: 'Practice Report', title: 'Practice Report: December 7th to 14th', snippet: 'Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa.', date: 'December 15, 2025', author: 'Analytics Team', image: 'https://platform.insidenu.com/wp-content/uploads/sites/94/chorus/uploads/chorus_asset/file/7944657/TrienensPerformanceCenter.jpg' },
+            { id: 4, type: 'Scouting Report', title: 'Scouting Report: Utah Utes', snippet: 'Suspendisse potenti. In feugiat molestie lectus. Nullam dictum felis eu pede mollis pretium.', date: 'December 14, 2025', author: 'Analytics Team', image: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/254.png' },
+            { id: 5, type: 'Game Report', title: 'Game Report: NU 70, Ohio State 79', snippet: 'Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus.', date: 'December 8, 2025', author: 'Analytics Team', image: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/194.png' },
+            { id: 6, type: 'Practice Report', title: 'Practice Report: November 30th to December 6th', snippet: 'Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante.', date: 'December 7, 2025', author: 'Analytics Team', image: 'https://platform.insidenu.com/wp-content/uploads/sites/94/chorus/uploads/chorus_asset/file/7944657/TrienensPerformanceCenter.jpg' },
+            { id: 7, type: 'Game Report', title: 'Game Report: NU: 62, Kansas: 74', snippet: 'Donec sit amet eros. Vivamus ut est sed odio placerat aliquam.', date: 'December 4, 2025', author: 'Analytics Team', image: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2305.png' },
+            { id: 8, type: 'Scouting Report', title: 'Scouting Report: Kansas Jayhawks', snippet: 'In hac habitasse platea dictumst. Vestibulum purus quam, scelerisque ut, mollis sed.', date: 'December 3, 2025', author: 'Analytics Team', image: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2305.png' },
+            { id: 9, type: 'Practice Report', title: 'Practice Report: November 22nd to 29th', snippet: 'Sed aliquam ultrices mauris. Integer ante arcu, accumsan a, consectetuer eget.', date: 'November 30, 2025', author: 'Analytics Team', image: 'https://platform.insidenu.com/wp-content/uploads/sites/94/chorus/uploads/chorus_asset/file/7944657/TrienensPerformanceCenter.jpg' },
+            { id: 10, type: 'Game Report', title: 'NU: 70, Missouri: 85', snippet: 'Praesent congue erat at massa. Curabitur suscipit suscipit tellus. Integer sapien lacus, tempor.', date: 'November 30, 2025', author: 'Analytics Team', image: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/142.png' },
+            { id: 11, type: 'Game Report', title: 'Report: Early Season Tournament Recap', snippet: 'Quisque egestas feugiat nisl. Nullam accumsan lorem in dui. Cras ultricies mi eu turpis hendrerit fringilla.', date: 'December 3, 2025', author: 'Analytics Team', image: 'https://placehold.co/128x128/9CA3AF/FFFFFF/png?text=GAME+K' },
+            { id: 12, type: 'Scouting Report', title: 'Advanced Metrics: Top Five Conference Opponents', snippet: 'Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; In ac dui quis mi non est. ', date: 'December 1, 2025', author: 'Coach Smith', image: 'https://placehold.co/128x128/EF4444/FFFFFF/png?text=SCOUT+L' }
+        ];
+
+        const articlesContainer = document.getElementById('articles-container');
+        const loadMoreBtn = document.getElementById('load-more-btn');
+        const filterButtons = document.getElementById('filter-buttons');
+
+        // Function to create the HTML for a single article card
+        function createArticleCard(article) {
+            return `
+                <article class="interactive-card article-item flex bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100" data-type="${article.type}">
+                    <img src="${article.image}" class="w-32 h-32 object-cover hidden sm:block" alt="${article.title} thumbnail">
+                    <div class="p-4 flex flex-col justify-between w-full">
+                        <div>
+                            <p class="text-xs font-semibold text-accent-purple uppercase mb-1">${article.type}</p>
+                            <h3 class="text-lg font-bold hover:text-accent-purple transition duration-150 cursor-pointer">${article.title}</h3>
+                            <p class="text-gray-600 text-sm mt-1 mb-2 line-clamp-2">${article.snippet}</p>
+                        </div>
+                        <p class="text-xs text-gray-400">Published: ${article.date} | By ${article.author}</p>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Function to render articles based on current filter and page
+        function renderArticles(filter, append = false) {
+            const filteredArticles = filter === 'all'
+                ? allArticles
+                : allArticles.filter(article => article.type === filter);
+            
+            // Calculate which slice of articles to display
+            const startIndex = append ? articlesContainer.children.length : 0;
+            const endIndex = Math.min(filteredArticles.length, startIndex + ARTICLES_PER_PAGE);
+            const articlesToDisplay = filteredArticles.slice(startIndex, endIndex);
+
+            const articlesHTML = articlesToDisplay.map(createArticleCard).join('');
+
+            if (append) {
+                articlesContainer.insertAdjacentHTML('beforeend', articlesHTML);
+            } else {
+                articlesContainer.innerHTML = articlesHTML;
+                // Reset scroll position for new filter
+                window.scrollTo(0, 0); 
+            }
+
+            // Update Load More button state
+            const allCurrentlyDisplayed = articlesContainer.children.length;
+            const allAvailable = filteredArticles.length;
+
+            if (allCurrentlyDisplayed >= allAvailable) {
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.textContent = 'All Articles Loaded';
+            } else {
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.textContent = 'Load More Articles';
+            }
+
+            // Hide the load more button entirely if there are 0 or 10 or fewer items total
+            if (allAvailable <= ARTICLES_PER_PAGE) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'block';
+            }
+        }
+
+        // --- Event Listeners ---
+
+        // 1. Filter Buttons
+        filterButtons.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+
+            // Update active filter state on buttons
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-accent-purple', 'text-white');
+                b.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-300', 'hover:bg-gray-100');
+            });
+
+            btn.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-300', 'hover:bg-gray-100');
+            btn.classList.add('bg-accent-purple', 'text-white');
+            
+            // Set new filter and re-render from page 0
+            currentFilter = btn.dataset.filter;
+            currentPage = 0;
+            renderArticles(currentFilter, false);
+        });
+
+        // 2. Load More Button
+        loadMoreBtn.addEventListener('click', () => {
+            currentPage++; // Not strictly needed for logic, but good for tracking
+            renderArticles(currentFilter, true); // Append the next set of articles
+        });
+
+        // Initial Load: Show the first 10 articles on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderArticles(currentFilter, false);
+        });
+    </script>
+</body>
+</html>

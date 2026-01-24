@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>The Court Report: Official Homepage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', // Soft Off-White/Creme
+                        'accent-purple': '#4A148C', // Dark Purple
+                        'accent-gold': '#B8860B', // Darker Gold for secondary emphasis
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+
+        /* Custom interaction style */
+        .interactive-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-page-bg font-sans text-gray-900 antialiased">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-accent-purple">
+                <a href="z_home_page.html"><span class="text-accent-gold">THE</span> COURT REPORT</a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Reports</a>
+                <a href="" class="text-gray-700 hover:text-accent-purple transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl h-screen mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">🚧 Under Construction 🚧</h2><br>
+        <p>This portion of the site is currently being implemented</p>       
+    </main>
+    
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+</body>

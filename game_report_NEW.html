@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Report | The Court Report</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="game_report_logic.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4',
+                        'accent-purple': '#4A148C',
+                        'accent-gold': '#B8860B',
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body { background-color: #F8F7F4; }
+
+        /* Scouting Table Styles */
+        .scouting-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        .scouting-table th { 
+            position: sticky; top: 0; background: #F3F4F6; z-index: 10;
+            text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;
+            padding: 12px 8px; cursor: pointer; user-select: none;
+            border-bottom: 2px solid #E5E7EB;
+        }
+        .scouting-table th:hover { background-color: #E5E7EB; }
+        .scouting-table td { padding: 10px 8px; font-size: 0.85rem; border-bottom: 1px solid #F3F4F6; text-align: center; }
+        
+        /* Row Hover & Indicator */
+        .scouting-table tbody tr { transition: all 0.2s; }
+        .scouting-table tbody tr:hover { 
+            background-color: #F3F0FF !important; 
+            transform: scale(1.002);
+            box-shadow: inset 4px 0 0 0 #4A148C;
+        }
+
+        /* Sort Icons */
+        .sort-icon::after { content: '↕'; margin-left: 5px; opacity: 0.3; }
+        .sort-asc::after { content: '↑'; opacity: 1; color: #4A148C; }
+        .sort-desc::after { content: '↓'; opacity: 1; color: #4A148C; }
+
+        /* Headshot Styling */
+        .player-cell { display: flex; align-items: center; text-align: left !important; gap: 12px; font-weight: 600; }
+        .headshot-circle { 
+            width: 36px; height: 36px; border-radius: 50%; 
+            object-fit: cover; border: 2px solid #E5E7EB; background: #EEE;
+        }
+
+        /* Game Score Badges */
+        .gs-badge {
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: white;
+            display: inline-block;
+        }
+        .gs-red { background-color: #EF4444; }
+        .gs-orange { background-color: #F97316; }
+        .gs-yellow { background-color: #FACC15; color: #854D0E; }
+        .gs-lgreen { background-color: #86EFAC; color: #166534; }
+        .gs-dgreen { background-color: #15803D; }
+
+        /* Selection Grid */
+        .selector-dot {
+            width: 60px; height: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 3px solid transparent;
+        }
+        .selector-dot:hover { transform: scale(1.1); border-color: #4A148C; }
+        .selector-dot.active { border-color: #4A148C; box-shadow: 0 0 15px rgba(74, 20, 140, 0.3); }
+
+        /* Teamer Cards */
+        .partner-card {
+            background: #F9FAFB;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #E5E7EB;
+        }
+    </style>
+</head>
+<body class="bg-page-bg font-sans text-gray-900 antialiased">
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-accent-purple">
+                <a href="z_home_page.html"><span class="text-accent-gold">THE</span> COURT REPORT</a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Reports</a>
+                <a href="z_dashboard_shell.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Dashboard</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+    <main class="p-4">
+        <div class="max-w-7xl mx-auto">
+            <header class="mb-8">
+                <h1 class="text-3xl font-extrabold text-accent-purple tracking-tight">GAME BOX SCORE</h1>
+                <p class="text-gray-500 text-sm font-medium uppercase tracking-widest">Northwestern vs. Loyola (2025.12.18)</p>
+            </header>
+
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                <div id="boxscore-container" class="overflow-x-auto">
+                    </div>
+            </div>
+        </div>
+
+        <section class="max-w-7xl mx-auto mt-12 mb-12 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+            <div class="bg-accent-purple p-4">
+                <h2 class="text-white font-bold tracking-widest uppercase text-sm">Player Performances</h2>
+            </div>
+            
+            <div class="p-6">
+                <div id="player-selector" class="flex flex-wrap gap-4 mb-8 justify-center pb-6 border-b border-gray-100">
+                    </div>
+        
+                <div id="profile-detail" class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center opacity-0 transition-opacity duration-500">
+                    <div class="text-center">
+                        <img id="detail-headshot" src="" class="w-48 h-48 rounded-full mx-auto border-4 border-gray-100 shadow-lg mb-4 object-cover">
+                        <h3 id="detail-name" class="text-2xl font-black text-gray-800 uppercase italic">Select Player</h3>
+                        <div id="gs-container" class="mt-4">
+                            <span id="detail-gs" class="gs-badge">0.0</span>
+                            <p class="text-xs text-gray-400 mt-2 font-bold uppercase tracking-tighter">Game Score</p>
+                        </div>
+                    </div>
+        
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest">Best Partner (+/-)</h4>
+                        <div id="best-partner" class="partner-card"></div>
+                        
+                        <h4 class="text-xs font-black text-gray-400 uppercase tracking-widest">Worst Partner (+/-)</h4>
+                        <div id="worst-partner" class="partner-card"></div>
+                    </div>
+        
+                    <div id="detail-stats-row" class="bg-gray-50 rounded-xl p-4 overflow-x-auto">
+                        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2025 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+<script>
+// --- PLAYER DATA ---
+const playersData = [
+    {"full_name": "Caroline Lau", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Caroline_Lau.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Xamiya Walton", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Xamiya_Walton.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Tate Walters", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Tate_Lash.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Claire Keswick", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Claire_Keswick.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Sammy White", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Sammy_White.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Amparo Lopez", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Amparo_Lo_pez.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Angelina Hodgens", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Angelina_Hodgens.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Casey Harter", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Casey_Harter.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Kat Righeimer", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Kat_Righeimer.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Sandra Moreno", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Sandra_Moreno.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Crystal Wang", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Crystal_Wang.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Grace Sullivan", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Grace_Sullivan.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Tayla Thomas", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Tayla_Thomas.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "DaiJa Turner", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_DaiJa_Turner.jpg&width=200&height=200&gravity=north&type=webp"},
+    {"full_name": "Rachel Mutombo", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Rachel_Mutombo.jpg&width=200&height=200&gravity=north&type=webp"}
+];
+
+// State to track sorting across tables
+let tableSorts = {};
+
+/**
+ * Generalized Render Function
+ * @param {Array} data - The array of objects to display
+ * @param {Array} cols - Column keys to include
+ * @param {String} containerId - Target div ID
+ * @param {String} tableKey - Unique ID for this table (for sorting state)
+ */
+function renderSmartTable(data, cols, containerId, tableKey) {
+    const container = document.getElementById(containerId);
+    if (!data || data.length === 0) {
+        container.innerHTML = "<p class='p-4 text-gray-400'>No data available.</p>";
+        return;
+    }
+
+    // Initialize sort state for this table if it doesn't exist
+    if (!tableSorts[tableKey]) {
+        tableSorts[tableKey] = { key: cols[1], dir: 'desc' }; // Default sort by second col (usually PTS)
+    }
+
+    const { key: sortKey, dir: sortDir } = tableSorts[tableKey];
+
+    // 1. Sort Data
+    const sortedData = [...data].sort((a, b) => {
+        let valA = a[sortKey], valB = b[sortKey];
+        // Handle percentages or strings that are actually numbers
+        if (typeof valA === 'string' && valA.includes('%')) valA = parseFloat(valA);
+        if (typeof valB === 'string' && valB.includes('%')) valB = parseFloat(valB);
+        
+        if (valA < valB) return sortDir === 'asc' ? -1 : 1;
+        if (valA > valB) return sortDir === 'asc' ? 1 : -1;
+        return 0;
+    });
+
+    // 2. Build HTML
+    let html = `<table class="scouting-table"><thead><tr>`;
+    
+    cols.forEach(col => {
+        let sortClass = "sort-icon";
+        if (col === sortKey) sortClass += (sortDir === 'asc' ? " sort-asc" : " sort-desc");
+        html += `<th class="${sortClass}" onclick="handleTableSort('${tableKey}', '${col}', '${containerId}', ${JSON.stringify(cols).replace(/"/g, '&quot;')})">${col}</th>`;
+    });
+
+    html += `</tr></thead><tbody>`;
+
+    sortedData.forEach(row => {
+        html += `<tr>`;
+        cols.forEach(col => {
+            let val = row[col] ?? 0;
+            
+            // Special Formatting for NAME column
+            if (col === "NAME") {
+                const pInfo = playersData.find(p => p.full_name === val) || { headshot: "" };
+                const playerSlug = val.toLowerCase().replace(/\s+/g, '_');
+                html += `<td>
+                    <a href="player/${playerSlug}" class="player-cell hover:text-accent-purple">
+                        <img src="${pInfo.headshot}" class="headshot-circle" alt="${val}">
+                        <span>${val}</span>
+                    </a>
+                </td>`;
+            } else {
+                html += `<td>${val}</td>`;
+            }
+        });
+        html += `</tr>`;
+    });
+
+    html += `</tbody></table>`;
+    container.innerHTML = html;
+}
+
+// Global handler for sorting clicks
+window.handleTableSort = (tableKey, col, containerId, cols) => {
+    // If same column, toggle direction. If new column, set to desc.
+    if (tableSorts[tableKey].key === col) {
+        tableSorts[tableKey].dir = tableSorts[tableKey].dir === 'asc' ? 'desc' : 'asc';
+    } else {
+        tableSorts[tableKey].key = col;
+        tableSorts[tableKey].dir = 'desc';
+    }
+    
+    // We need to re-fetch the original data. In a real app, you'd store it globally.
+    // For this example, we assume `window.lastData` stores what we need or we re-trigger the render from init.
+    refreshTable(tableKey, containerId, cols);
+};
+
+let cachedData = null; // To hold the result from calculateGameReport
+
+function updatePlayerProfile(playerName, allData) {
+    const stats = allData.boxScore.find(p => p.NAME === playerName);
+    const pInfo = playersData.find(p => p.full_name === playerName) || {};
+    
+    if (!stats) return;
+
+    // 1. Update Identity
+    document.getElementById('profile-detail').classList.remove('opacity-0');
+    document.getElementById('detail-name').innerText = playerName;
+    document.getElementById('detail-headshot').src = pInfo.headshot;
+
+    // 2. Update Game Score and Color
+    const gs = stats.GS || 0;
+    const gsEl = document.getElementById('detail-gs');
+    gsEl.innerText = gs.toFixed(1);
+    
+    // Reset and apply color
+    gsEl.className = "gs-badge " + (
+        gs < 0 ? "gs-red" : 
+        gs < 5 ? "gs-orange" : 
+        gs < 10 ? "gs-yellow" : 
+        gs < 15 ? "gs-lgreen" : "gs-dgreen"
+    );
+
+    // 3. Find Partners from the 'duos' array
+    // Filter duos where the selected player is part of the pair
+    const playerDuos = allData.duos.filter(d => d.Pair.includes(playerName));
+    
+    const renderPartner = (duo, containerId) => {
+        const container = document.getElementById(containerId);
+        if (!duo) {
+            container.innerHTML = `<span class="text-gray-400 text-sm">No data</span>`;
+            return;
+        }
+        // Extract partner name
+        const partnerName = duo.Pair.replace(playerName, "").replace(" & ", "").trim();
+        const partnerInfo = playersData.find(p => p.full_name === partnerName) || {};
+        const pmColor = duo.plusMinus > 0 ? 'text-green-600' : 'text-red-600';
+
+        container.innerHTML = `
+            <img src="${partnerInfo.headshot}" class="w-12 h-12 rounded-full border">
+            <div class="flex-grow">
+                <div class="text-sm font-bold text-gray-800">${partnerName}</div>
+                <div class="text-xs font-black ${pmColor}">${duo.plusMinus > 0 ? '+' : ''}${duo.plusMinus}</div>
+            </div>
+        `;
+    };
+
+    renderPartner(playerDuos[0], "best-partner"); // Sorted desc by logic.js
+    renderPartner(playerDuos[playerDuos.length - 1], "worst-partner");
+
+    // 4. Render Mini Stats Row
+    const miniCols = ["PTS", "FG", "3PT", "FT", "REB", "AST", "STL", "BLK", "TO"];
+    let miniHtml = `<table class="w-full text-center text-sm"><thead><tr class="text-gray-400 text-xs">`;
+    miniCols.forEach(c => miniHtml += `<th class="pb-2">${c}</th>`);
+    miniHtml += `</tr></thead><tbody><tr class="font-bold text-gray-800">`;
+    miniCols.forEach(c => miniHtml += `<td>${stats[c] || 0}</td>`);
+    miniHtml += `</tr></tbody></table>`;
+    document.getElementById('detail-stats-row').innerHTML = miniHtml;
+}
+
+async function initReport() {
+    try {
+        // 1. Get Sheet Name from URL Query Parameter (e.g., ?sheet=2025.12.18%20Loyola)
+        const urlParams = new URLSearchParams(window.location.search);
+        // Default to the specific sheet if no parameter is provided
+        const sheetName = urlParams.get('sheet') || "2026.1.5 Iowa";
+
+        // 2. Fetch Data from Netlify Function
+        console.log(`Fetching data for sheet: ${sheetName}...`);
+        const response = await fetch(`/.netlify/functions/get-sheets?sheet=${encodeURIComponent(sheetName)}`);
+        
+        if (!response.ok) throw new Error(`Netlify function error: ${response.statusText}`);
+        
+        const sheetData = await response.json();
+
+        // 3. Pass raw data to the logic function
+        // (sheetData is the array of arrays from valid.data.values)
+        const data = await calculateGameReport(sheetData);
+        console.log(data);
+        cachedData = data;
+        
+        // 4. Render Initial Views
+        const boxCols = ["NAME", "PTS", "FG", "3PT", "FT", "REB", "AST", "BLK", "STL", "TO", "PF"];
+        renderSmartTable(data.boxScore, boxCols, "boxscore-container", "mainBoxScore");
+
+        // 5. Setup Player Selector
+        function setupPlayerSelector(allData) {
+            const container = document.getElementById('player-selector');
+            container.innerHTML = ''; // Clear existing content
+            
+            // Sort boxscore by points for the selector order
+            const sortedPlayers = [...allData.boxScore].sort((a,b) => b.PTS - a.PTS);
+
+            sortedPlayers.forEach(p => {
+                const info = playersData.find(pd => pd.full_name === p.NAME) || {};
+                const img = document.createElement('img');
+                // Fallback image if headshot is missing
+                img.src = info.headshot || "https://placehold.co/200x200?text=No+Image"; 
+                img.className = "selector-dot rounded-full bg-gray-200 border-2";
+                img.title = p.NAME;
+                img.onclick = () => {
+                    // Remove active class from all
+                    document.querySelectorAll('.selector-dot').forEach(d => d.classList.remove('active'));
+                    img.classList.add('active');
+                    updatePlayerProfile(p.NAME, allData);
+                };
+                container.appendChild(img);
+            });
+            
+            // Auto-select top player
+            if(sortedPlayers.length > 0) container.firstChild.click();
+        }
+
+        setupPlayerSelector(data);
+        
+        // Optional: Update Page Title with Sheet Name
+        document.querySelector('header p').innerText = `Northwestern vs. ${sheetName}`;
+
+    } catch (err) {
+        console.error("Report Init Error:", err);
+        document.getElementById('boxscore-container').innerHTML = 
+            `<div class="p-4 text-red-600 font-bold">Error loading report: ${err.message}</div>`;
+    }
+}
+
+function refreshTable(tableKey, containerId, cols) {
+    if (tableKey === "mainBoxScore") {
+        renderSmartTable(cachedData.boxScore, cols, containerId, tableKey);
+    }
+}
+
+initReport();
+</script>
+</body>
+</html>

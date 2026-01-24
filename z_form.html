@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>Article Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4',
+                        'accent-purple': '#33006f',
+                        'accent-gold': '#B8860B',
+                        'card-bg': '#FFFFFF',
+                        'research-red': '#ef4444',
+                        'research-green': '#22c55e'
+                    },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F7F4; scroll-behavior: smooth; }
+        .gt-table th { cursor: pointer; transition: background 0.2s; }
+        .gt-table th:hover { background-color: #f3f4f6; }
+        .heatmap-cell { font-weight: 600; text-align: center; }
+        .section-anchor { scroll-margin-top: 100px; }
+    </style>
+</head>
+<body class="text-gray-900 leading-relaxed">
+
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-accent-purple">
+                <a href="z_home_page.html"><span class="text-accent-gold">THE</span> COURT REPORT</a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Reports</a>
+                <a href="z_dashboard_shell.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Dashboard</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-12 max-w-4xl">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe4-4F3HUUZcuR6EQ6MRldTRR1T_v1hzaAA4WhFnLPNaD-qBw/viewform?embedded=true" width="100%" height="1000px" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+    </div>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2025 Northwestern Athletics. All rights reserved.
+        </div>
+</body>
+</html>

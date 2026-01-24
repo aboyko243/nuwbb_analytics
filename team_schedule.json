@@ -1,0 +1,293 @@
+[
+    {
+      "gameID": 401825378,
+      "teamName": "Purdue",
+      "teamColor": "000000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-03-01T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825368,
+      "teamName": "Maryland",
+      "teamColor": "D5002B",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/120.png",
+      "isHome": false,
+      "location": "College Park, MD",
+      "date": "2026-02-25T23:30Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825358,
+      "teamName": "Illinois",
+      "teamColor": "ff5f05",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-02-22T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825351,
+      "teamName": "Michigan State",
+      "teamColor": "18453b",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+      "isHome": false,
+      "location": "East Lansing, MI",
+      "date": "2026-02-18T23:30Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825347,
+      "teamName": "Penn State",
+      "teamColor": "00265D",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png",
+      "isHome": false,
+      "location": "University Park, PA",
+      "date": "2026-02-15T21:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825339,
+      "teamName": "Michigan",
+      "teamColor": "00274c",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-02-13T02:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825326,
+      "teamName": "USC",
+      "teamColor": "9e2237",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-02-06T02:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825315,
+      "teamName": "Indiana",
+      "teamColor": "990000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+      "isHome": false,
+      "location": "Bloomington, IN",
+      "date": "2026-02-01T19:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825302,
+      "teamName": "Nebraska",
+      "teamColor": "d00000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
+      "isHome": false,
+      "location": "Lincoln, NE",
+      "date": "2026-01-29T01:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825298,
+      "teamName": "UCLA",
+      "teamColor": "2774ae",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-25T21:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825281,
+      "teamName": "Illinois",
+      "teamColor": "ff5f05",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+      "isHome": false,
+      "location": "Champaign, IL",
+      "date": "2026-01-18T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825276,
+      "teamName": "Wisconsin",
+      "teamColor": "c4012f",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-16T01:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825265,
+      "teamName": "Rutgers",
+      "teamColor": "d21034",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-11T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825259,
+      "teamName": "Minnesota",
+      "teamColor": "5e0a2f",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png",
+      "isHome": false,
+      "location": "Minneapolis, MN",
+      "date": "2026-01-09T01:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825251,
+      "teamName": "Iowa",
+      "teamColor": "000000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-06T01:30Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825243,
+      "teamName": "Oregon",
+      "teamColor": "007030",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+      "isHome": false,
+      "location": "Eugene, OR",
+      "date": "2026-01-01T22:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825234,
+      "teamName": "Washington",
+      "teamColor": "33006f",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+      "isHome": false,
+      "location": "Seattle, WA",
+      "date": "2025-12-29T05:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401818666,
+      "teamName": "George Washington",
+      "teamColor": "002843",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/45.png",
+      "isHome": false,
+      "location": "Washington, DC",
+      "date": "2025-12-21T18:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818665,
+      "teamName": "Loyola Chicago",
+      "teamColor": "9d1244",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-12-18T17:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818664,
+      "teamName": "Utah",
+      "teamColor": "ea002a",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
+      "isHome": false,
+      "location": "Salt Lake City, UT",
+      "date": "2025-12-14T21:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401825224,
+      "teamName": "Ohio State",
+      "teamColor": "ce1141",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-12-07T19:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401818663,
+      "teamName": "Kansas",
+      "teamColor": "0051ba",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-12-04T01:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401817413,
+      "teamName": "Missouri",
+      "teamColor": "f1b82d",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+      "isHome": false,
+      "location": "Fort Myers, FL",
+      "date": "2025-11-29T17:30Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818662,
+      "teamName": "Abilene Christian",
+      "teamColor": "592d82",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2000.png",
+      "isHome": true,
+      "location": "Fort Myers, FL",
+      "date": "2025-11-28T16:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818661,
+      "teamName": "Cleveland State",
+      "teamColor": "006633",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/325.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-22T00:30Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818660,
+      "teamName": "DePaul",
+      "teamColor": "2d649c",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/305.png",
+      "isHome": false,
+      "location": "Chicago, IL",
+      "date": "2025-11-17T17:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818659,
+      "teamName": "Maryland Eastern Shore",
+      "teamColor": "5c2301",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2379.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-15T00:30Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818658,
+      "teamName": "SIU Edwardsville",
+      "teamColor": "eb1c23",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2565.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-09T20:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818657,
+      "teamName": "IU Indianapolis",
+      "teamColor": "A81F30",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/85.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-06T01:00Z",
+      "conferenceGame": false
+    }
+  ]
+  

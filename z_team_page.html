@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>The Court Report: Player Roster</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', // Soft Off-White/Creme
+                        'accent-purple': '#4A148C', // Dark Purple
+                        'accent-gold': '#B8860B', // Darker Gold for secondary emphasis
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        
+        /* Custom scrollbar and interaction style from z_home_page.html */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+        .interactive-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- Custom Styles for Player Card Layout (Inspired by iuin.html) --- */
+        .player-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #E5E7EB; /* Subtle border */
+            border-radius: 0.5rem; /* rounded-lg */
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #F8F7F4; /* page-bg */
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .card-header h2 {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 700; /* font-bold */
+            line-height: 1.2;
+            color: #4A148C; /* accent-purple */
+        }
+
+        .card-header p {
+            font-size: 0.875rem; /* text-sm */
+            color: #6B7280; /* gray-500 */
+        }
+
+        .card-number {
+            font-size: 2rem;
+            font-weight: 800; /* font-extrabold */
+            color: #4A148C; /* accent-gold */
+        }
+
+        .card-body {
+            display: flex;
+            padding: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .player-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .player-bio {
+            font-size: 0.875rem; /* text-sm */
+            line-height: 1.4;
+            color: #374151; /* gray-700 */
+        }
+
+        .player-bio strong {
+             font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="bg-page-bg font-sans text-gray-900 antialiased">
+
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-violet-900">
+                <a href="z_home_page.html">NUWBB<span class="text-accent-gold"> LIVE</span></a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Reports</a>
+                <a href="" class="text-gray-700 hover:text-violet-900 transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        
+        <h1 class="text-3xl lg:text-4xl font-extrabold mb-8 text-accent-purple border-b-4 border-accent-gold pb-3">
+            <svg class="w-8 h-8 inline-block mr-2 -mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20h-2m2 0h2"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13a3 3 0 100-6 3 3 0 000 6zm0 0v-2m0 2h2m-2 0H7m2 0v2m0-2h-2m2 0v2"></path></svg>
+            Roster
+        </h1>
+
+        <div id="roster" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            </div>
+    </main>
+    
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const playersData = [
+            {"full_name": "Caroline Lau", "id": "5315599", "position": "Guard", "jersey": "7", "height": "5' 9\"", "year": "Senior", "hometown": "Westport, CT", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Caroline_Lau.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Xamiya Walton", "id": "4429074", "position": "Guard", "jersey": "1", "height": "5' 7\"", "year": "Junior", "hometown": "Chicago, IL", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Xamiya_Walton.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Tate Lash", "id": "4429075", "position": "Guard", "jersey": "4", "height": "5' 9\"", "year": "Junior", "hometown": "Buford, GA", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Tate_Lash.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Claire Keswick", "id": "4429076", "position": "Guard", "jersey": "3", "height": "6' 0\"", "year": "Junior", "hometown": "Wrentham, MA", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Claire_Keswick.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Sammy White", "id": "4429077", "position": "Guard", "jersey": "14", "height": "5' 6\"", "year": "Junior", "hometown": "Timonium, MD", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Sammy_White.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Amparó Lopez", "id": "4429078", "position": "Guard", "jersey": "33", "height": "5' 9\"", "year": "Junior", "hometown": "Valencia, Spain", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Amparo_Lo_pez.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Angelina Hodgens", "id": "4429079", "position": "Guard", "jersey": "11", "height": "5' 10\"", "year": "Junior", "hometown": "Staten Island, NY", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Angelina_Hodgens.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Casey Harter", "id": "4429080", "position": "Guard", "jersey": "12", "height": "5' 11\"", "year": "Junior", "hometown": "Harleysville, PA", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Casey_Harter.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Kat Righeimer", "id": "4429081", "position": "Wing", "jersey": "8", "height": "6' 1\"", "year": "Junior", "hometown": "Costa Mesa, CA", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Kat_Righeimer.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Sandra Moreno", "id": "4429082", "position": "Wing", "jersey": "10", "height": "6' 1\"", "year": "Junior", "hometown": "Barcelona, Spain", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Sandra_Moreno.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Crystal Wang", "id": "4429083", "position": "Wing", "jersey": "9", "height": "6' 2\"", "year": "Junior", "hometown": "Beijing, China", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Crystal_Wang.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Grace Sullivan", "id": "4429084", "position": "Forward", "jersey": "22", "height": "6' 4\"", "year": "Junior", "hometown": "Antioch, IL", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Grace_Sullivan.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Tayla Thomas", "id": "4429085", "position": "Forward", "jersey": "23", "height": "6' 3\"", "year": "Junior", "hometown": "East Orange, NJ", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Tayla_Thomas.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "DaiJa Turner", "id": "4429086", "position": "Forward", "jersey": "24", "height": "6' 3\"", "year": "Junior", "hometown": "Fayetteville, NC", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_DaiJa_Turner.jpg&width=200&height=200&gravity=north&type=webp"},
+            {"full_name": "Rachel Mutombo", "id": "4429087", "position": "Forward", "jersey": "0", "height": "6' 3\"", "year": "Junior", "hometown": "Silver Spring, MD", "headshot": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Rachel_Mutombo.jpg&width=200&height=200&gravity=north&type=webp"}
+        ];
+
+        // Function to render the player cards
+        function renderRoster(players) {
+            const rosterContainer = document.getElementById("roster");
+            // Sort players by jersey number for proper display order
+            const sortedPlayers = players.sort((a, b) => parseInt(a.jersey) - parseInt(b.jersey));
+
+            sortedPlayers.forEach((player) => {
+                const card = document.createElement("a");
+                // Use interactive-card for the hover effect from z_home_page.html
+                card.className = "player-card interactive-card bg-card-bg shadow-md"; 
+                card.href = `#player-${player.id}`; // Anchor link placeholder
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <a href="z_self_scouting_report.html">
+                            <div>
+                                <h2>${player.full_name}</h2>
+                                <p>${player.position} • ${player.year}</p>
+                            </div>
+                            <div class="card-number">${player.jersey}</div>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="player-bio">
+                            <p><strong>Height:</strong> ${player.height}</p>
+                            <p><strong>Hometown:</strong> ${player.hometown}</p>
+                        </div>
+                        <img src="${player.headshot}" alt="${player.full_name}" class="player-photo" />
+                    </div>
+                `;
+                rosterContainer.appendChild(card);
+            });
+        }
+
+        // Call the render function on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRoster(playersData);
+        });
+    </script>
+</body>
+</html>

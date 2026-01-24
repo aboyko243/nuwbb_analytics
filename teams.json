@@ -1,0 +1,4250 @@
+{
+  "purdue": {
+    "name": "Purdue Boilermakers",
+    "espnId": "2509",
+    "instatId": "12525",
+    "athletes": [
+      {
+        "espnId": "5311737",
+        "instatId": "",
+        "name": "Carley Barrett",
+        "height": "5' 7\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311737.png"
+      },
+      {
+        "espnId": "5106182",
+        "instatId": "",
+        "name": "Tara Daye",
+        "height": "5' 10\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "44",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106182.png"
+      },
+      {
+        "espnId": "5107710",
+        "instatId": "",
+        "name": "Taylor Feldman",
+        "height": "5' 8\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107710.png"
+      },
+      {
+        "espnId": "5311739",
+        "instatId": "",
+        "name": "Avery Gordon",
+        "height": "6' 7\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "55",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311739.png"
+      },
+      {
+        "espnId": "5108895",
+        "instatId": "",
+        "name": "Taylor Henderson",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108895.png"
+      },
+      {
+        "espnId": "5311736",
+        "instatId": "",
+        "name": "Hila Karsh",
+        "height": "5' 8\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311736.png"
+      },
+      {
+        "espnId": "5175722",
+        "instatId": "",
+        "name": "McKenna Layden",
+        "height": "6' 2\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175722.png"
+      },
+      {
+        "espnId": "4433438",
+        "instatId": "",
+        "name": "Madison Layden-Zay",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433438.png"
+      },
+      {
+        "espnId": "5240041",
+        "instatId": "",
+        "name": "Lana McCarthy",
+        "height": "6' 4\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240041.png"
+      },
+      {
+        "espnId": "5240040",
+        "instatId": "",
+        "name": "Kendall Puryear",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240040.png"
+      },
+      {
+        "espnId": "5239064",
+        "instatId": "",
+        "name": "Kiki Smith",
+        "height": "5' 7\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239064.png"
+      },
+      {
+        "espnId": "5243531",
+        "instatId": "",
+        "name": "Nya Smith",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5243531.png"
+      },
+      {
+        "espnId": "5178283",
+        "instatId": "",
+        "name": "Saige Stahl",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178283.png"
+      }
+    ]
+  },
+  "maryland": {
+    "name": "Maryland Terrapins",
+    "espnId": "120",
+    "instatId": "1177",
+    "athletes": [
+      {
+        "espnId": "5311550",
+        "instatId": "",
+        "name": "Lea Bartelme",
+        "height": "5' 8\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311550.png"
+      },
+      {
+        "espnId": "5311552",
+        "instatId": "",
+        "name": "Marya Boiko",
+        "height": "6' 4\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311552.png"
+      },
+      {
+        "espnId": "5311553",
+        "instatId": "",
+        "name": "Nicole Fritea",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311553.png"
+      },
+      {
+        "espnId": "5107834",
+        "instatId": "",
+        "name": "Yarden Garzon",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107834.png"
+      },
+      {
+        "espnId": "5311551",
+        "instatId": "",
+        "name": "Addi Mack",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311551.png"
+      },
+      {
+        "espnId": "5107845",
+        "instatId": "",
+        "name": "Bri McDaniel",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107845.png"
+      },
+      {
+        "espnId": "5240179",
+        "instatId": "",
+        "name": "Ava McKennie",
+        "height": "6' 2\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240179.png"
+      },
+      {
+        "espnId": "4433737",
+        "instatId": "",
+        "name": "Mir McLean",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433737.png"
+      },
+      {
+        "espnId": "5174408",
+        "instatId": "",
+        "name": "Oluchi Okananwa",
+        "height": "5' 10\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174408.png"
+      },
+      {
+        "espnId": "5240181",
+        "instatId": "",
+        "name": "Isimenme Ozzy-Momodu",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240181.png"
+      },
+      {
+        "espnId": "4433542",
+        "instatId": "",
+        "name": "Saylor Poffenbarger",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433542.png"
+      },
+      {
+        "espnId": "4618080",
+        "instatId": "",
+        "name": "Kaylene Smikle",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4618080.png"
+      },
+      {
+        "espnId": "5240180",
+        "instatId": "",
+        "name": "Kyndal Walker",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240180.png"
+      },
+      {
+        "espnId": "5311549",
+        "instatId": "",
+        "name": "Rainey Welson",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311549.png"
+      },
+      {
+        "espnId": "5240182",
+        "instatId": "",
+        "name": "Breanna Williams",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "40",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240182.png"
+      }
+    ]
+  },
+  "illinois": {
+    "name": "Illinois Fighting Illini",
+    "espnId": "356",
+    "instatId": "1075",
+    "athletes": [
+      {
+        "espnId": "5311537",
+        "instatId": "",
+        "name": "Manuella Alves",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311537.png"
+      },
+      {
+        "espnId": "5311538",
+        "instatId": "",
+        "name": "Naomi Benson",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311538.png"
+      },
+      {
+        "espnId": "5174271",
+        "instatId": "",
+        "name": "Jasmine Brown-Hagger",
+        "height": "5' 9\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174271.png"
+      },
+      {
+        "espnId": "5175679",
+        "instatId": "",
+        "name": "Gretchen Dolan",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175679.png"
+      },
+      {
+        "espnId": "5311536",
+        "instatId": "",
+        "name": "Erica Finney",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311536.png"
+      },
+      {
+        "espnId": "5240176",
+        "instatId": "",
+        "name": "Aaliyah Guyton",
+        "height": "5' 7\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240176.png"
+      },
+      {
+        "espnId": "5311535",
+        "instatId": "",
+        "name": "Destiny Jackson",
+        "height": "5' 6\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311535.png"
+      },
+      {
+        "espnId": "5240167",
+        "instatId": "",
+        "name": "Irene Noya Catoira",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240167.png"
+      },
+      {
+        "espnId": "5311539",
+        "instatId": "",
+        "name": "Cearah Parchment",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "30",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311539.png"
+      },
+      {
+        "espnId": "5243328",
+        "instatId": "",
+        "name": "Gisela Segura",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5243328.png"
+      },
+      {
+        "espnId": "5240170",
+        "instatId": "",
+        "name": "Hayven Smith",
+        "height": "6' 6\"",
+        "year": "Sophomore",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240170.png"
+      },
+      {
+        "espnId": "5175473",
+        "instatId": "",
+        "name": "Lety Vasconcelos",
+        "height": "6' 7\"",
+        "year": "Sophomore",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175473.png"
+      },
+      {
+        "espnId": "5240169",
+        "instatId": "",
+        "name": "Berry Wallace",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240169.png"
+      },
+      {
+        "espnId": "5174765",
+        "instatId": "",
+        "name": "Maddie Webber",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "34",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174765.png"
+      },
+      {
+        "espnId": "5240168",
+        "instatId": "",
+        "name": "Mia Zenere",
+        "height": "5' 11\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240168.png"
+      }
+    ]
+  },
+  "michigan_state": {
+    "name": "Michigan State Spartans",
+    "espnId": "127",
+    "instatId": "15741",
+    "athletes": [
+      {
+        "espnId": "4899051",
+        "instatId": "",
+        "name": "Isaline Alexander",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899051.png"
+      },
+      {
+        "espnId": "5175696",
+        "instatId": "",
+        "name": "Kennedy Blair",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175696.png"
+      },
+      {
+        "espnId": "4858671",
+        "instatId": "",
+        "name": "Jalyn Brown",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858671.png"
+      },
+      {
+        "espnId": "5107687",
+        "instatId": "",
+        "name": "Marah Dykstra",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "32",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107687.png"
+      },
+      {
+        "espnId": "5107854",
+        "instatId": "",
+        "name": "Theryn Hallock",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107854.png"
+      },
+      {
+        "espnId": "5175721",
+        "instatId": "",
+        "name": "Rashunda Jones",
+        "height": "5' 8\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175721.png"
+      },
+      {
+        "espnId": "4858662",
+        "instatId": "",
+        "name": "Abbey Kimball",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858662.png"
+      },
+      {
+        "espnId": "5311563",
+        "instatId": "",
+        "name": "Jordan Ode",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311563.png"
+      },
+      {
+        "espnId": "5311564",
+        "instatId": "",
+        "name": "Sara Sambolic",
+        "height": "5' 7\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311564.png"
+      },
+      {
+        "espnId": "5108531",
+        "instatId": "",
+        "name": "Emma Shumate",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108531.png"
+      },
+      {
+        "espnId": "5240191",
+        "instatId": "",
+        "name": "Inés Sotelo",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240191.png"
+      },
+      {
+        "espnId": "5311565",
+        "instatId": "",
+        "name": "Amy Terrian",
+        "height": "5' 8\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311565.png"
+      },
+      {
+        "espnId": "5311566",
+        "instatId": "",
+        "name": "Anna Terrian",
+        "height": "5' 8\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311566.png"
+      },
+      {
+        "espnId": "5105731",
+        "instatId": "",
+        "name": "Grace VanSlooten",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105731.png"
+      },
+      {
+        "espnId": "5240192",
+        "instatId": "",
+        "name": "Juliann Woodard",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240192.png"
+      }
+    ]
+  },
+  "penn_state": {
+    "name": "Penn State Lady Lions",
+    "espnId": "213",
+    "instatId": "12526",
+    "athletes": [
+      {
+        "espnId": "5311698",
+        "instatId": "",
+        "name": "Tea Cleante",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "19",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311698.png"
+      },
+      {
+        "espnId": "4698734",
+        "instatId": "",
+        "name": "Amiya Evans",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4698734.png"
+      },
+      {
+        "espnId": "5311697",
+        "instatId": "",
+        "name": "Nyla McFadden",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311697.png"
+      },
+      {
+        "espnId": "5240037",
+        "instatId": "",
+        "name": "Kiyomi McMiller",
+        "height": "5' 8\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240037.png"
+      },
+      {
+        "espnId": "4900706",
+        "instatId": "",
+        "name": "Maggie Mendelson",
+        "height": "6' 5\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4900706.png"
+      },
+      {
+        "espnId": "5107391",
+        "instatId": "",
+        "name": "Gracie Merkle",
+        "height": "6' 6\"",
+        "year": "Junior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "44",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107391.png"
+      },
+      {
+        "espnId": "5132644",
+        "instatId": "",
+        "name": "Moriah Murray",
+        "height": "5' 8\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5132644.png"
+      },
+      {
+        "espnId": "5311700",
+        "instatId": "",
+        "name": "Rachael Okokoh",
+        "height": "6' 4\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311700.png"
+      },
+      {
+        "espnId": "5311696",
+        "instatId": "",
+        "name": "Viktoria Ranisavljevic",
+        "height": "5' 7\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311696.png"
+      },
+      {
+        "espnId": "5240206",
+        "instatId": "",
+        "name": "Vitoria Santana",
+        "height": "5' 8\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240206.png"
+      },
+      {
+        "espnId": "5311699",
+        "instatId": "",
+        "name": "Shayla Smith",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311699.png"
+      },
+      {
+        "espnId": "5240205",
+        "instatId": "",
+        "name": "Shaelyn Steele",
+        "height": "5' 6\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240205.png"
+      }
+    ]
+  },
+  "michigan": {
+    "name": "Michigan Wolverines",
+    "espnId": "130",
+    "instatId": "2310",
+    "athletes": [
+      {
+        "espnId": "5175688",
+        "instatId": "",
+        "name": "Macy Brown",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175688.png"
+      },
+      {
+        "espnId": "5311556",
+        "instatId": "",
+        "name": "Ciara Byars",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311556.png"
+      },
+      {
+        "espnId": "4698726",
+        "instatId": "",
+        "name": "Alyssa Crockett",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "20",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4698726.png"
+      },
+      {
+        "espnId": "5240186",
+        "instatId": "",
+        "name": "Te'Yala Delfosse",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240186.png"
+      },
+      {
+        "espnId": "5239705",
+        "instatId": "",
+        "name": "Kendall Dudley",
+        "height": "6' 2\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239705.png"
+      },
+      {
+        "espnId": "5240187",
+        "instatId": "",
+        "name": "Aaiyanna Dunbar",
+        "height": "6' 2\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "34",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240187.png"
+      },
+      {
+        "espnId": "5311555",
+        "instatId": "",
+        "name": "Jessica Fields",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311555.png"
+      },
+      {
+        "espnId": "5240184",
+        "instatId": "",
+        "name": "Mila Holloway",
+        "height": "5' 10\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240184.png"
+      },
+      {
+        "espnId": "5311557",
+        "instatId": "",
+        "name": "McKenzie Mathurin",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311557.png"
+      },
+      {
+        "espnId": "5240183",
+        "instatId": "",
+        "name": "Olivia Olson",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240183.png"
+      },
+      {
+        "espnId": "5109820",
+        "instatId": "",
+        "name": "Brooke Quarles Daniels",
+        "height": "5' 7\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109820.png"
+      },
+      {
+        "espnId": "5176903",
+        "instatId": "",
+        "name": "Ashley Sofilkanich",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5176903.png"
+      },
+      {
+        "espnId": "5240185",
+        "instatId": "",
+        "name": "Syla Swords",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240185.png"
+      },
+      {
+        "espnId": "4711798",
+        "instatId": "",
+        "name": "Ally VanTimmeren",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4711798.png"
+      }
+    ]
+  },
+  "usc": {
+    "name": "USC Trojans",
+    "espnId": "30",
+    "instatId": "28142",
+    "athletes": [
+      {
+        "espnId": "5311754",
+        "instatId": "",
+        "name": "Jazzy Davidson",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311754.png"
+      },
+      {
+        "espnId": "4698730",
+        "instatId": "",
+        "name": "Kara Dunn",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4698730.png"
+      },
+      {
+        "espnId": "5331305",
+        "instatId": "",
+        "name": "Sitaya Fagan",
+        "height": "6' 4\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5331305.png"
+      },
+      {
+        "espnId": "5239662",
+        "instatId": "",
+        "name": "Rian Forestier",
+        "height": "5' 11\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239662.png"
+      },
+      {
+        "espnId": "5239661",
+        "instatId": "",
+        "name": "Vivian Iwuchukwu",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239661.png"
+      },
+      {
+        "espnId": "4565506",
+        "instatId": "",
+        "name": "Londynn Jones",
+        "height": "5' 4\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4565506.png"
+      },
+      {
+        "espnId": "5241566",
+        "instatId": "",
+        "name": "Dayana Mendes",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5241566.png"
+      },
+      {
+        "espnId": "5174256",
+        "instatId": "",
+        "name": "Yakiya Milton",
+        "height": "6' 5\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174256.png"
+      },
+      {
+        "espnId": "5311753",
+        "instatId": "",
+        "name": "Gerda Raulusaityte",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311753.png"
+      },
+      {
+        "espnId": "5175945",
+        "instatId": "",
+        "name": "Malia Samuels",
+        "height": "5' 6\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175945.png"
+      },
+      {
+        "espnId": "5239667",
+        "instatId": "",
+        "name": "Brooklyn Shamblin",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239667.png"
+      },
+      {
+        "espnId": "5239665",
+        "instatId": "",
+        "name": "Kennedy Smith",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239665.png"
+      },
+      {
+        "espnId": "5175946",
+        "instatId": "",
+        "name": "JuJu Watkins",
+        "height": "6' 2\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175946.png"
+      },
+      {
+        "espnId": "5239663",
+        "instatId": "",
+        "name": "Laura Williams",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239663.png"
+      }
+    ]
+  },
+  "indiana": {
+    "name": "Indiana Hoosiers",
+    "espnId": "84",
+    "instatId": "2792",
+    "athletes": [
+      {
+        "espnId": "5175680",
+        "instatId": "",
+        "name": "Lenée Beaumont",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175680.png"
+      },
+      {
+        "espnId": "5311540",
+        "instatId": "",
+        "name": "Nevaeh Caffey",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311540.png"
+      },
+      {
+        "espnId": "4688629",
+        "instatId": "",
+        "name": "Shay Ciezki",
+        "height": "5' 7\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4688629.png"
+      },
+      {
+        "espnId": "5240172",
+        "instatId": "",
+        "name": "Sydney Fenn",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240172.png"
+      },
+      {
+        "espnId": "5329885",
+        "instatId": "",
+        "name": "Zoe Jackson",
+        "height": "6' 4\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "30",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5329885.png"
+      },
+      {
+        "espnId": "5240171",
+        "instatId": "",
+        "name": "Valentyna Kadlecova",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240171.png"
+      },
+      {
+        "espnId": "5109749",
+        "instatId": "",
+        "name": "Jerni Kiaku",
+        "height": "5' 7\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109749.png"
+      },
+      {
+        "espnId": "5311541",
+        "instatId": "",
+        "name": "Maya Makalusky",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311541.png"
+      },
+      {
+        "espnId": "5174435",
+        "instatId": "",
+        "name": "Edessa Noyan",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174435.png"
+      },
+      {
+        "espnId": "5311542",
+        "instatId": "",
+        "name": "Jade Ondineme",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "45",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311542.png"
+      },
+      {
+        "espnId": "5239703",
+        "instatId": "",
+        "name": "Zania Socka-Nguemen",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239703.png"
+      },
+      {
+        "espnId": "5239057",
+        "instatId": "",
+        "name": "Chloe Spreen",
+        "height": "5' 10\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239057.png"
+      },
+      {
+        "espnId": "5239065",
+        "instatId": "",
+        "name": "Phoenix Stotijn",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239065.png"
+      },
+      {
+        "espnId": "5240173",
+        "instatId": "",
+        "name": "Faith Wiseman",
+        "height": "6' 4\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "31",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240173.png"
+      }
+    ]
+  },
+  "nebraska": {
+    "name": "Nebraska Cornhuskers",
+    "espnId": "158",
+    "instatId": "12527",
+    "athletes": [
+      {
+        "espnId": "5240197",
+        "instatId": "",
+        "name": "Petra Bozan",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240197.png"
+      },
+      {
+        "espnId": "5175687",
+        "instatId": "",
+        "name": "Emily Fisher",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "34",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175687.png"
+      },
+      {
+        "espnId": "5108518",
+        "instatId": "",
+        "name": "Callin Hake",
+        "height": "5' 8\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108518.png"
+      },
+      {
+        "espnId": "5240196",
+        "instatId": "",
+        "name": "Amiah Hargrove",
+        "height": "6' 2\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240196.png"
+      },
+      {
+        "espnId": "5243562",
+        "instatId": "",
+        "name": "Claire Johnson",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5243562.png"
+      },
+      {
+        "espnId": "5106158",
+        "instatId": "",
+        "name": "Eliza Maupin",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106158.png"
+      },
+      {
+        "espnId": "5311590",
+        "instatId": "",
+        "name": "Alanna Neale",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "00",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311590.png"
+      },
+      {
+        "espnId": "5175708",
+        "instatId": "",
+        "name": "Logan Nissley",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175708.png"
+      },
+      {
+        "espnId": "5175709",
+        "instatId": "",
+        "name": "Jessica Petrie",
+        "height": "6' 2\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175709.png"
+      },
+      {
+        "espnId": "5175710",
+        "instatId": "",
+        "name": "Natalie Potts",
+        "height": "6' 2\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175710.png"
+      },
+      {
+        "espnId": "5240195",
+        "instatId": "",
+        "name": "Britt Prince",
+        "height": "5' 11\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240195.png"
+      },
+      {
+        "espnId": "4611769",
+        "instatId": "",
+        "name": "Hailey Weaver",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4611769.png"
+      },
+      {
+        "espnId": "4683053",
+        "instatId": "",
+        "name": "Allison Weidner",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4683053.png"
+      },
+      {
+        "espnId": "5240194",
+        "instatId": "",
+        "name": "Kennadi Williams",
+        "height": "5' 4\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240194.png"
+      }
+    ]
+  },
+  "ucla": {
+    "name": "UCLA Bruins",
+    "espnId": "26",
+    "instatId": "421",
+    "athletes": [
+      {
+        "espnId": "5105737",
+        "instatId": "845900",
+        "name": "Lauren Betts",
+        "height": "6' 7\"",
+        "year": "Senior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "51",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105737.png"
+      },
+      {
+        "espnId": "5311746",
+        "instatId": "",
+        "name": "Sienna Betts",
+        "height": "6' 4\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "16",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311746.png"
+      },
+      {
+        "espnId": "5311745",
+        "instatId": "",
+        "name": "Lena Bilić",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311745.png"
+      },
+      {
+        "espnId": "4433411",
+        "instatId": "",
+        "name": "Angela Dugalić",
+        "height": "6' 4\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "32",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433411.png"
+      },
+      {
+        "espnId": "5105734",
+        "instatId": "",
+        "name": "Timea Gardiner",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "30",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105734.png"
+      },
+      {
+        "espnId": "5127965",
+        "instatId": "",
+        "name": "Megan Grant",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "43",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5127965.png"
+      },
+      {
+        "espnId": "4858656",
+        "instatId": "",
+        "name": "Gabriela Jaquez",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858656.png"
+      },
+      {
+        "espnId": "5311744",
+        "instatId": "",
+        "name": "Christina Karamouzi",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311744.png"
+      },
+      {
+        "espnId": "4898898",
+        "instatId": "",
+        "name": "Gianna Kneepkens",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898898.png"
+      },
+      {
+        "espnId": "5239702",
+        "instatId": "",
+        "name": "Charlisse Leger-Walker",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239702.png"
+      },
+      {
+        "espnId": "5175937",
+        "instatId": "",
+        "name": "Amanda Muse",
+        "height": "6' 4\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175937.png"
+      },
+      {
+        "espnId": "4565505",
+        "instatId": "",
+        "name": "Kiki Rice",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4565505.png"
+      }
+    ]
+  },
+  "wisconsin": {
+    "name": "Wisconsin Badgers",
+    "espnId": "275",
+    "instatId": "1957",
+    "athletes": [
+      {
+        "espnId": "5240011",
+        "instatId": "",
+        "name": "Alie Bisballe",
+        "height": "6' 4\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240011.png"
+      },
+      {
+        "espnId": "5106234",
+        "instatId": "",
+        "name": "Shay Bollin",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106234.png"
+      },
+      {
+        "espnId": "5178528",
+        "instatId": "",
+        "name": "Kyrah Daniels",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "20",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178528.png"
+      },
+      {
+        "espnId": "4705316",
+        "instatId": "",
+        "name": "Destiny Howell",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4705316.png"
+      },
+      {
+        "espnId": "5311769",
+        "instatId": "",
+        "name": "Dorja Iva Zaja",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311769.png"
+      },
+      {
+        "espnId": "5240014",
+        "instatId": "",
+        "name": "Reese Jaramillo",
+        "height": "5' 8\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240014.png"
+      },
+      {
+        "espnId": "5311768",
+        "instatId": "",
+        "name": "Nikki Kerstein",
+        "height": "5' 8\"",
+        "year": "Freshman",
+        "position": "Point Guard",
+        "posAbbr": "F",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311768.png"
+      },
+      {
+        "espnId": "4858675",
+        "instatId": "",
+        "name": "Lily Krahn",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858675.png"
+      },
+      {
+        "espnId": "5240012",
+        "instatId": "",
+        "name": "Alba Martin Mesa",
+        "height": "5' 6\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240012.png"
+      },
+      {
+        "espnId": "5175732",
+        "instatId": "",
+        "name": "Leena Patibandla",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175732.png"
+      },
+      {
+        "espnId": "5108547",
+        "instatId": "",
+        "name": "Ronnie Porter",
+        "height": "5' 2\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108547.png"
+      },
+      {
+        "espnId": "5240013",
+        "instatId": "",
+        "name": "Jovana Spasovski",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240013.png"
+      },
+      {
+        "espnId": "5174355",
+        "instatId": "",
+        "name": "Laci Steele",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174355.png"
+      },
+      {
+        "espnId": "5242209",
+        "instatId": "",
+        "name": "Gift Uchenna Okeke",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242209.png"
+      },
+      {
+        "espnId": "5107533",
+        "instatId": "",
+        "name": "Breauna Ware",
+        "height": "5' 7\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107533.png"
+      }
+    ]
+  },
+  "rutgers": {
+    "name": "Rutgers Scarlet Knights",
+    "espnId": "164",
+    "instatId": "12528",
+    "athletes": [
+      {
+        "espnId": "4682755",
+        "instatId": "",
+        "name": "Antonia Bates",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4682755.png"
+      },
+      {
+        "espnId": "4433448",
+        "instatId": "",
+        "name": "Faith Blackstone",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433448.png"
+      },
+      {
+        "espnId": "5175731",
+        "instatId": "",
+        "name": "Kennedy Brandt",
+        "height": "5' 10\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175731.png"
+      },
+      {
+        "espnId": "4433464",
+        "instatId": "",
+        "name": "Kaylah Ivey",
+        "height": "5' 8\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433464.png"
+      },
+      {
+        "espnId": "4583143",
+        "instatId": "",
+        "name": "Imani Lester",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "30",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4583143.png"
+      },
+      {
+        "espnId": "5311741",
+        "instatId": "",
+        "name": "Makylah Moore",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311741.png"
+      },
+      {
+        "espnId": "5174337",
+        "instatId": "",
+        "name": "Nene Ndiaye",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174337.png"
+      },
+      {
+        "espnId": "5177944",
+        "instatId": "",
+        "name": "Yacine Ndiaye",
+        "height": "6' 4\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "32",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5177944.png"
+      },
+      {
+        "espnId": "5240036",
+        "instatId": "",
+        "name": "Zachara Perkins",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240036.png"
+      },
+      {
+        "espnId": "5239441",
+        "instatId": "",
+        "name": "Lauryn Swann",
+        "height": "5' 7\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239441.png"
+      },
+      {
+        "espnId": "5174265",
+        "instatId": "",
+        "name": "Janae Walker",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "44",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174265.png"
+      },
+      {
+        "espnId": "5311742",
+        "instatId": "",
+        "name": "Precious Gem Wheeler",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311742.png"
+      },
+      {
+        "espnId": "5245515",
+        "instatId": "",
+        "name": "Deja Young",
+        "height": "5' 9\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5245515.png"
+      }
+    ]
+  },
+  "minnesota": {
+    "name": "Minnesota Golden Gophers",
+    "espnId": "135",
+    "instatId": "2002",
+    "athletes": [
+      {
+        "espnId": "4682766",
+        "instatId": "",
+        "name": "Amaya Battle",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4682766.png"
+      },
+      {
+        "espnId": "4898426",
+        "instatId": "",
+        "name": "Tracey Bershers",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898426.png"
+      },
+      {
+        "espnId": "5311569",
+        "instatId": "",
+        "name": "Zoey Bershers",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "30",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311569.png"
+      },
+      {
+        "espnId": "4858666",
+        "instatId": "",
+        "name": "Mara Braun",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858666.png"
+      },
+      {
+        "espnId": "5311570",
+        "instatId": "",
+        "name": "Makena Christian",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311570.png"
+      },
+      {
+        "espnId": "4898995",
+        "instatId": "",
+        "name": "Brylee Glenn",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898995.png"
+      },
+      {
+        "espnId": "5175701",
+        "instatId": "",
+        "name": "Grace Grocholski",
+        "height": "5' 10\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175701.png"
+      },
+      {
+        "espnId": "4898385",
+        "instatId": "",
+        "name": "Sophie Hart",
+        "height": "6' 5\"",
+        "year": "Senior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "52",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898385.png"
+      },
+      {
+        "espnId": "4858655",
+        "instatId": "",
+        "name": "Mallory Heyer",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858655.png"
+      },
+      {
+        "espnId": "5108516",
+        "instatId": "",
+        "name": "Niamya Holloway",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "41",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108516.png"
+      },
+      {
+        "espnId": "5175700",
+        "instatId": "",
+        "name": "Kennedy Klick",
+        "height": "5' 11\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175700.png"
+      },
+      {
+        "espnId": "5240193",
+        "instatId": "",
+        "name": "Tori McKinney",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240193.png"
+      },
+      {
+        "espnId": "5175699",
+        "instatId": "",
+        "name": "Brynn Senden",
+        "height": "5' 6\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175699.png"
+      },
+      {
+        "espnId": "4595843",
+        "instatId": "",
+        "name": "Finau Tonga",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "31",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4595843.png"
+      },
+      {
+        "espnId": "5175689",
+        "instatId": "",
+        "name": "Taylor Woodson",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "20",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175689.png"
+      }
+    ]
+  },
+  "iowa": {
+    "name": "Iowa Hawkeyes",
+    "espnId": "2294",
+    "instatId": "1337",
+    "athletes": [
+      {
+        "espnId": "5311543",
+        "instatId": "",
+        "name": "Addie Deal",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311543.png"
+      },
+      {
+        "espnId": "4433985",
+        "instatId": "",
+        "name": "Kylie Feuerbach",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433985.png"
+      },
+      {
+        "espnId": "4858658",
+        "instatId": "",
+        "name": "Jada Gyamfi",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858658.png"
+      },
+      {
+        "espnId": "5311545",
+        "instatId": "",
+        "name": "Layla Hays",
+        "height": "6' 5\"",
+        "year": "Freshman",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311545.png"
+      },
+      {
+        "espnId": "5240175",
+        "instatId": "",
+        "name": "Ava Heiden",
+        "height": "6' 4\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240175.png"
+      },
+      {
+        "espnId": "5311544",
+        "instatId": "",
+        "name": "Journey Houston",
+        "height": "5' 11\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311544.png"
+      },
+      {
+        "espnId": "5175682",
+        "instatId": "",
+        "name": "Kennise Johnson",
+        "height": "5' 4\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175682.png"
+      },
+      {
+        "espnId": "5240177",
+        "instatId": "",
+        "name": "Callie Levin",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "32",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240177.png"
+      },
+      {
+        "espnId": "5240178",
+        "instatId": "",
+        "name": "Teagan Mallegni",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "55",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240178.png"
+      },
+      {
+        "espnId": "4858677",
+        "instatId": "",
+        "name": "Taylor McCabe",
+        "height": "5' 9\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858677.png"
+      },
+      {
+        "espnId": "5239475",
+        "instatId": "",
+        "name": "Emely Rodriguez",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239475.png"
+      },
+      {
+        "espnId": "5240174",
+        "instatId": "",
+        "name": "Taylor Stremlow",
+        "height": "5' 10\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240174.png"
+      },
+      {
+        "espnId": "4682968",
+        "instatId": "",
+        "name": "Hannah Stuelke",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "45",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4682968.png"
+      },
+      {
+        "espnId": "5238283",
+        "instatId": "",
+        "name": "Chazadi Wright",
+        "height": "5' 4\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5238283.png"
+      }
+    ]
+  },
+  "oregon": {
+    "name": "Oregon Ducks",
+    "espnId": "2483",
+    "instatId": "2799",
+    "athletes": [
+      {
+        "espnId": "5311617",
+        "instatId": "",
+        "name": "Sara Barhoum",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311617.png"
+      },
+      {
+        "espnId": "5175891",
+        "instatId": "",
+        "name": "Sofia Bell",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175891.png"
+      },
+      {
+        "espnId": "5239701",
+        "instatId": "",
+        "name": "Avary Cain",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "42",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239701.png"
+      },
+      {
+        "espnId": "5240203",
+        "instatId": "",
+        "name": "Ehis Etute",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240203.png"
+      },
+      {
+        "espnId": "5240202",
+        "instatId": "",
+        "name": "Katie Fiso",
+        "height": "5' 11\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240202.png"
+      },
+      {
+        "espnId": "5107484",
+        "instatId": "",
+        "name": "Mia Jacobs",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107484.png"
+      },
+      {
+        "espnId": "5175967",
+        "instatId": "",
+        "name": "Ari Long",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175967.png"
+      },
+      {
+        "espnId": "5109410",
+        "instatId": "",
+        "name": "Elisa Mevius",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109410.png"
+      },
+      {
+        "espnId": "5106169",
+        "instatId": "",
+        "name": "Amina Muhammad",
+        "height": "6' 4\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106169.png"
+      },
+      {
+        "espnId": "5175894",
+        "instatId": "",
+        "name": "Sarah Rambus",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175894.png"
+      },
+      {
+        "espnId": "5175892",
+        "instatId": "",
+        "name": "Filippa Tilliander",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175892.png"
+      },
+      {
+        "espnId": "5105766",
+        "instatId": "",
+        "name": "Astera Tuhina",
+        "height": "5' 9\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105766.png"
+      },
+      {
+        "espnId": "5124668",
+        "instatId": "",
+        "name": "Sammie Wagner",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5124668.png"
+      },
+      {
+        "espnId": "5311616",
+        "instatId": "",
+        "name": "Janiyah Williams",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311616.png"
+      }
+    ]
+  },
+  "washington": {
+    "name": "Washington Huskies",
+    "espnId": "264",
+    "instatId": "986",
+    "athletes": [
+      {
+        "espnId": "5175968",
+        "instatId": "",
+        "name": "Olivia Anderson",
+        "height": "6' 6\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175968.png"
+      },
+      {
+        "espnId": "5175966",
+        "instatId": "",
+        "name": "Chloe Briggs",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175966.png"
+      },
+      {
+        "espnId": "4894350",
+        "instatId": "",
+        "name": "Teagan Brown",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4894350.png"
+      },
+      {
+        "espnId": "5311757",
+        "instatId": "",
+        "name": "Nina Cain",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311757.png"
+      },
+      {
+        "espnId": "5240010",
+        "instatId": "",
+        "name": "Devin Coppinger",
+        "height": "5' 10\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240010.png"
+      },
+      {
+        "espnId": "5105755",
+        "instatId": "",
+        "name": "Shayla Gillmer",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105755.png"
+      },
+      {
+        "espnId": "5240188",
+        "instatId": "",
+        "name": "Yulia Grabovskaia",
+        "height": "6' 5\"",
+        "year": "Senior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "55",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240188.png"
+      },
+      {
+        "espnId": "5311758",
+        "instatId": "",
+        "name": "Sienna Harvey",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311758.png"
+      },
+      {
+        "espnId": "5239666",
+        "instatId": "",
+        "name": "Avery Howell",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239666.png"
+      },
+      {
+        "espnId": "5105756",
+        "instatId": "",
+        "name": "Elle Ladine",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105756.png"
+      },
+      {
+        "espnId": "5311756",
+        "instatId": "",
+        "name": "Brynn McGaughy",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311756.png"
+      },
+      {
+        "espnId": "5311755",
+        "instatId": "",
+        "name": "Daniella McLean",
+        "height": "6' 3\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311755.png"
+      },
+      {
+        "espnId": "5175965",
+        "instatId": "",
+        "name": "Sayvia Sellers",
+        "height": "5' 7\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175965.png"
+      },
+      {
+        "espnId": "5105753",
+        "instatId": "",
+        "name": "Hannah Stines",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105753.png"
+      }
+    ]
+  },
+  "george_washington": {
+    "name": "George Washington Revolutionaries",
+    "espnId": "45",
+    "instatId": "956",
+    "athletes": [
+      {
+        "espnId": "5239078",
+        "instatId": "",
+        "name": "Tanah Becker",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239078.png"
+      },
+      {
+        "espnId": "4904644",
+        "instatId": "",
+        "name": "Filipa Calisto",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4904644.png"
+      },
+      {
+        "espnId": "5312779",
+        "instatId": "",
+        "name": "Payton Dulin",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312779.png"
+      },
+      {
+        "espnId": "5174516",
+        "instatId": "",
+        "name": "Silvia Gonzalez",
+        "height": "6' 2\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174516.png"
+      },
+      {
+        "espnId": "5312781",
+        "instatId": "",
+        "name": "Mia James",
+        "height": "5' 4\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312781.png"
+      },
+      {
+        "espnId": "5174364",
+        "instatId": "",
+        "name": "Sara Lewis",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174364.png"
+      },
+      {
+        "espnId": "5107472",
+        "instatId": "",
+        "name": "Caia Loving",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107472.png"
+      },
+      {
+        "espnId": "5312780",
+        "instatId": "",
+        "name": "Nya Morris",
+        "height": "5' 9\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312780.png"
+      },
+      {
+        "espnId": "5312782",
+        "instatId": "",
+        "name": "Colleen Phiri",
+        "height": "5' 11\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312782.png"
+      },
+      {
+        "espnId": "5240311",
+        "instatId": "",
+        "name": "Gabby Reynolds",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240311.png"
+      },
+      {
+        "espnId": "5113306",
+        "instatId": "",
+        "name": "Natalia Sierra-Vargas",
+        "height": "5' 8\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5113306.png"
+      },
+      {
+        "espnId": "5174365",
+        "instatId": "",
+        "name": "Kamari Sims",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174365.png"
+      },
+      {
+        "espnId": "5109199",
+        "instatId": "",
+        "name": "Emma Theodorsson",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109199.png"
+      },
+      {
+        "espnId": "5240230",
+        "instatId": "",
+        "name": "Jaeda Wilson",
+        "height": "5' 8\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240230.png"
+      }
+    ]
+  },
+  "loyola_chicago": {
+    "name": "Loyola Chicago Ramblers",
+    "espnId": "2350",
+    "instatId": "21623",
+    "athletes": [
+      {
+        "espnId": "5312789",
+        "instatId": "",
+        "name": "Alex-Anne Bessette",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312789.png"
+      },
+      {
+        "espnId": "5107487",
+        "instatId": "",
+        "name": "Kira Chivers",
+        "height": "5' 3\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107487.png"
+      },
+      {
+        "espnId": "5174377",
+        "instatId": "",
+        "name": "Audrey Deptula",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174377.png"
+      },
+      {
+        "espnId": "5312790",
+        "instatId": "",
+        "name": "Nevaeh Dickman",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312790.png"
+      },
+      {
+        "espnId": "5176552",
+        "instatId": "",
+        "name": "Clara Djoko",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "28",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5176552.png"
+      },
+      {
+        "espnId": "5240372",
+        "instatId": "",
+        "name": "Roisin Grandberry",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240372.png"
+      },
+      {
+        "espnId": "5240375",
+        "instatId": "",
+        "name": "Kendall Hendrix",
+        "height": "5' 10\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240375.png"
+      },
+      {
+        "espnId": "5240373",
+        "instatId": "",
+        "name": "Alexa Kinas",
+        "height": "5' 8\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240373.png"
+      },
+      {
+        "espnId": "5312791",
+        "instatId": "",
+        "name": "Daniella Matus",
+        "height": "5' 11\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "20",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312791.png"
+      },
+      {
+        "espnId": "5177777",
+        "instatId": "",
+        "name": "Rosalie Mercille",
+        "height": "5' 9\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5177777.png"
+      },
+      {
+        "espnId": "5178138",
+        "instatId": "",
+        "name": "Alexus Mobley",
+        "height": "5' 7\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178138.png"
+      },
+      {
+        "espnId": "5240371",
+        "instatId": "",
+        "name": "Yasmyn Palmer",
+        "height": "6' 2\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240371.png"
+      },
+      {
+        "espnId": "5240376",
+        "instatId": "",
+        "name": "Brooklyn Vaughn",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240376.png"
+      }
+    ]
+  },
+  "utah": {
+    "name": "Utah Utes",
+    "espnId": "254",
+    "instatId": "2393",
+    "athletes": [
+      {
+        "espnId": "5108575",
+        "instatId": "",
+        "name": "Alyssa Blanck",
+        "height": "6' 2\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108575.png"
+      },
+      {
+        "espnId": "5109197",
+        "instatId": "",
+        "name": "Samantha Crispe",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "44",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109197.png"
+      },
+      {
+        "espnId": "5107846",
+        "instatId": "",
+        "name": "Chyra Evans",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107846.png"
+      },
+      {
+        "espnId": "5239482",
+        "instatId": "",
+        "name": "Grace Foster",
+        "height": "5' 10\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239482.png"
+      },
+      {
+        "espnId": "5311811",
+        "instatId": "",
+        "name": "Avery Hjelmstad",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311811.png"
+      },
+      {
+        "espnId": "5239496",
+        "instatId": "",
+        "name": "Kamryn Mafua",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239496.png"
+      },
+      {
+        "espnId": "5311813",
+        "instatId": "",
+        "name": "Evelina Otto",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311813.png"
+      },
+      {
+        "espnId": "5175964",
+        "instatId": "",
+        "name": "Reese Ross",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "20",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175964.png"
+      },
+      {
+        "espnId": "5311812",
+        "instatId": "",
+        "name": "LA Sneed",
+        "height": "5' 6\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311812.png"
+      },
+      {
+        "espnId": "5311814",
+        "instatId": "",
+        "name": "Ella Todd",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311814.png"
+      },
+      {
+        "espnId": "5239480",
+        "instatId": "",
+        "name": "Brooke Walker",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239480.png"
+      },
+      {
+        "espnId": "5105748",
+        "instatId": "",
+        "name": "Lani White",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105748.png"
+      },
+      {
+        "espnId": "4433551",
+        "instatId": "",
+        "name": "Maty Wilke",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433551.png"
+      }
+    ]
+  },
+  "ohio_state": {
+    "name": "Ohio State Buckeyes",
+    "espnId": "194",
+    "instatId": "1548",
+    "athletes": [
+      {
+        "espnId": "5311597",
+        "instatId": "",
+        "name": "Dasha Biriuk",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311597.png"
+      },
+      {
+        "espnId": "5239683",
+        "instatId": "",
+        "name": "Jaloni Cambridge",
+        "height": "5' 7\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239683.png"
+      },
+      {
+        "espnId": "5105435",
+        "instatId": "",
+        "name": "Kennedy Cambridge",
+        "height": "5' 8\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105435.png"
+      },
+      {
+        "espnId": "5105729",
+        "instatId": "",
+        "name": "Chance Gray",
+        "height": "5' 9\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5105729.png"
+      },
+      {
+        "espnId": "5239682",
+        "instatId": "",
+        "name": "Seini Henry",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239682.png"
+      },
+      {
+        "espnId": "5239681",
+        "instatId": "",
+        "name": "Ella Hobbs",
+        "height": "6' 4\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239681.png"
+      },
+      {
+        "espnId": "5239069",
+        "instatId": "",
+        "name": "Kylee Kitts",
+        "height": "6' 4\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239069.png"
+      },
+      {
+        "espnId": "5239680",
+        "instatId": "",
+        "name": "Elsa Lemmilä",
+        "height": "6' 6\"",
+        "year": "Sophomore",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239680.png"
+      },
+      {
+        "espnId": "5311598",
+        "instatId": "",
+        "name": "Bryn Martin",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311598.png"
+      },
+      {
+        "espnId": "5106223",
+        "instatId": "",
+        "name": "T'yana Todd",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106223.png"
+      },
+      {
+        "espnId": "5239679",
+        "instatId": "",
+        "name": "Ava Watson",
+        "height": "5' 8\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239679.png"
+      }
+    ]
+  },
+  "kansas": {
+    "name": "Kansas Jayhawks",
+    "espnId": "2305",
+    "instatId": "2390",
+    "athletes": [
+      {
+        "espnId": "5312763",
+        "instatId": "",
+        "name": "Tatyonna Brown",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312763.png"
+      },
+      {
+        "espnId": "5175747",
+        "instatId": "",
+        "name": "Laia Conesa",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175747.png"
+      },
+      {
+        "espnId": "5108548",
+        "instatId": "",
+        "name": "Sania Copeland",
+        "height": "5' 7\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108548.png"
+      },
+      {
+        "espnId": "5312764",
+        "instatId": "",
+        "name": "Jaliya Davis",
+        "height": "6' 2\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312764.png"
+      },
+      {
+        "espnId": "4898993",
+        "instatId": "",
+        "name": "Nadira Eltayeb",
+        "height": "6' 4\"",
+        "year": "Senior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898993.png"
+      },
+      {
+        "espnId": "5109873",
+        "instatId": "",
+        "name": "Elle Evans",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109873.png"
+      },
+      {
+        "espnId": "5312762",
+        "instatId": "",
+        "name": "Libby Fandel",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312762.png"
+      },
+      {
+        "espnId": "5106181",
+        "instatId": "",
+        "name": "Brittany Harshaw",
+        "height": "6' 1\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106181.png"
+      },
+      {
+        "espnId": "5107835",
+        "instatId": "",
+        "name": "Lilly Meister",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "52",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5107835.png"
+      },
+      {
+        "espnId": "5175749",
+        "instatId": "",
+        "name": "S'Mya Nichols",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175749.png"
+      },
+      {
+        "espnId": "5312761",
+        "instatId": "",
+        "name": "Keeley Parks",
+        "height": "5' 11\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312761.png"
+      },
+      {
+        "espnId": "5239467",
+        "instatId": "",
+        "name": "Regan Williams",
+        "height": "6' 3\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239467.png"
+      }
+    ]
+  },
+  "missouri": {
+    "name": "Missouri Tigers",
+    "espnId": "142",
+    "instatId": "21683",
+    "athletes": [
+      {
+        "espnId": "5178275",
+        "instatId": "",
+        "name": "Shannon Dowell",
+        "height": "5' 10\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178275.png"
+      },
+      {
+        "espnId": "4858657",
+        "instatId": "",
+        "name": "Averi Kroenke",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4858657.png"
+      },
+      {
+        "espnId": "5174278",
+        "instatId": "",
+        "name": "Hannah Linthacum",
+        "height": "6' 4\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "34",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174278.png"
+      },
+      {
+        "espnId": "5240914",
+        "instatId": "",
+        "name": "Sydney Mains",
+        "height": "5' 10\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240914.png"
+      },
+      {
+        "espnId": "5108646",
+        "instatId": "",
+        "name": "Jordana Reisma",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108646.png"
+      },
+      {
+        "espnId": "5174277",
+        "instatId": "",
+        "name": "Abbey Schreacke",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174277.png"
+      },
+      {
+        "espnId": "5174274",
+        "instatId": "",
+        "name": "Grace Slaughter",
+        "height": "6' 2\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174274.png"
+      },
+      {
+        "espnId": "4899061",
+        "instatId": "",
+        "name": "Jayla Smith",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899061.png"
+      },
+      {
+        "espnId": "5240803",
+        "instatId": "",
+        "name": "Chloe Sotell",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240803.png"
+      },
+      {
+        "espnId": "5175730",
+        "instatId": "",
+        "name": "Lisa Thompson",
+        "height": "5' 9\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175730.png"
+      },
+      {
+        "espnId": "5311599",
+        "instatId": "",
+        "name": "Reka Toman",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "55",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5311599.png"
+      },
+      {
+        "espnId": "4682781",
+        "instatId": "",
+        "name": "Saniah Tyler",
+        "height": "5' 6\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4682781.png"
+      },
+      {
+        "espnId": "5239092",
+        "instatId": "",
+        "name": "Ma'Riya Vincent",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5239092.png"
+      }
+    ]
+  },
+  "abilene_christian": {
+    "name": "Abilene Christian Wildcats",
+    "espnId": "2000",
+    "instatId": "1363",
+    "athletes": [
+      {
+        "espnId": "5109756",
+        "instatId": "",
+        "name": "Natalia Chavez",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109756.png"
+      },
+      {
+        "espnId": "5315743",
+        "instatId": "",
+        "name": "Jordyn Coleman",
+        "height": "6' 2\"",
+        "year": "Junior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315743.png"
+      },
+      {
+        "espnId": "5315740",
+        "instatId": "",
+        "name": "Emma Daugherty",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315740.png"
+      },
+      {
+        "espnId": "5315739",
+        "instatId": "",
+        "name": "Molly Daugherty",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315739.png"
+      },
+      {
+        "espnId": "5108299",
+        "instatId": "",
+        "name": "Breanna Davis",
+        "height": "5' 6\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108299.png"
+      },
+      {
+        "espnId": "5241475",
+        "instatId": "",
+        "name": "Aimee Flippen",
+        "height": "6' 4\"",
+        "year": "Sophomore",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "41",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5241475.png"
+      },
+      {
+        "espnId": "5315742",
+        "instatId": "",
+        "name": "Riley Grohman",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315742.png"
+      },
+      {
+        "espnId": "5175545",
+        "instatId": "",
+        "name": "Payton Hull",
+        "height": "5' 10\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175545.png"
+      },
+      {
+        "espnId": "5175546",
+        "instatId": "",
+        "name": "Meredith Mayes",
+        "height": "6' 3\"",
+        "year": "Junior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "14",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175546.png"
+      },
+      {
+        "espnId": "5315741",
+        "instatId": "",
+        "name": "Bree Riley",
+        "height": "5' 5\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315741.png"
+      },
+      {
+        "espnId": "5108756",
+        "instatId": "",
+        "name": "Jazmyn Stone",
+        "height": "5' 6\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5108756.png"
+      },
+      {
+        "espnId": "5175548",
+        "instatId": "",
+        "name": "Emma Troxell",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175548.png"
+      },
+      {
+        "espnId": "5178096",
+        "instatId": "",
+        "name": "Erin Woodson",
+        "height": "5' 10\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178096.png"
+      }
+    ]
+  },
+  "cleveland_state": {
+    "name": "Cleveland State Vikings",
+    "espnId": "325",
+    "instatId": "21595",
+    "athletes": [
+      {
+        "espnId": "5178512",
+        "instatId": "",
+        "name": "Macey Fegan",
+        "height": "5' 11\"",
+        "year": "Junior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "30",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178512.png"
+      },
+      {
+        "espnId": "5313021",
+        "instatId": "",
+        "name": "Colby Guinta",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5313021.png"
+      },
+      {
+        "espnId": "5241106",
+        "instatId": "",
+        "name": "Sarah Hurley",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5241106.png"
+      },
+      {
+        "espnId": "5109400",
+        "instatId": "",
+        "name": "Jada Leonard",
+        "height": "5' 8\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109400.png"
+      },
+      {
+        "espnId": "5313023",
+        "instatId": "",
+        "name": "Sur Lozano",
+        "height": "6' 1\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "19",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5313023.png"
+      },
+      {
+        "espnId": "5240362",
+        "instatId": "",
+        "name": "Ayisse Magassa",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240362.png"
+      },
+      {
+        "espnId": "4900469",
+        "instatId": "",
+        "name": "Colbi Maples",
+        "height": "5' 8\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4900469.png"
+      },
+      {
+        "espnId": "5313022",
+        "instatId": "",
+        "name": "Hanna Medina Kajevic",
+        "height": "5' 7\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5313022.png"
+      },
+      {
+        "espnId": "5241474",
+        "instatId": "",
+        "name": "Paula Pique",
+        "height": "6' 1\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5241474.png"
+      },
+      {
+        "espnId": "4899738",
+        "instatId": "",
+        "name": "Laurel Rockwood",
+        "height": "6' 4\"",
+        "year": "Senior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "20",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899738.png"
+      },
+      {
+        "espnId": "4899002",
+        "instatId": "",
+        "name": "Madison Royal-Davis",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4899002.png"
+      },
+      {
+        "espnId": "5183555",
+        "instatId": "",
+        "name": "Queen Ruffin",
+        "height": "5' 6\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5183555.png"
+      },
+      {
+        "espnId": "4900095",
+        "instatId": "",
+        "name": "Ella Van Weelden",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4900095.png"
+      },
+      {
+        "espnId": "4712646",
+        "instatId": "",
+        "name": "Izabella Zingaro",
+        "height": "6' 4\"",
+        "year": "Senior",
+        "position": "Center",
+        "posAbbr": "F",
+        "jersey": "13",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4712646.png"
+      }
+    ]
+  },
+  "depaul": {
+    "name": "DePaul Blue Demons",
+    "espnId": "305",
+    "instatId": "12336",
+    "athletes": [
+      {
+        "espnId": "4682567",
+        "instatId": "",
+        "name": "Kate Clarke",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4682567.png"
+      },
+      {
+        "espnId": "5312682",
+        "instatId": "",
+        "name": "Gina Davorija",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5312682.png"
+      },
+      {
+        "espnId": "5240901",
+        "instatId": "",
+        "name": "Devin Hagemann",
+        "height": "5' 6\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240901.png"
+      },
+      {
+        "espnId": "5175040",
+        "instatId": "",
+        "name": "Sumer Lee",
+        "height": "5' 8\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175040.png"
+      },
+      {
+        "espnId": "5106191",
+        "instatId": "",
+        "name": "Aizhanique Mayo",
+        "height": "5' 9\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106191.png"
+      },
+      {
+        "espnId": "5175041",
+        "instatId": "",
+        "name": "Shakara McCline",
+        "height": "5' 6\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "20",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5175041.png"
+      },
+      {
+        "espnId": "5240226",
+        "instatId": "",
+        "name": "Natiah Nelson",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "21",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240226.png"
+      },
+      {
+        "espnId": "4433997",
+        "instatId": "",
+        "name": "Meg Newman",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4433997.png"
+      },
+      {
+        "espnId": "5178415",
+        "instatId": "",
+        "name": "Kate Novik",
+        "height": "6' 0\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178415.png"
+      },
+      {
+        "espnId": "5178399",
+        "instatId": "",
+        "name": "Justis Odom",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178399.png"
+      },
+      {
+        "espnId": "4898513",
+        "instatId": "",
+        "name": "Michelle Ojo",
+        "height": "6' 0\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898513.png"
+      },
+      {
+        "espnId": "5174362",
+        "instatId": "",
+        "name": "Faith Okorie",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174362.png"
+      },
+      {
+        "espnId": "5328070",
+        "instatId": "",
+        "name": "Katelynn Oxley",
+        "height": "6' 4\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5328070.png"
+      },
+      {
+        "espnId": "5240227",
+        "instatId": "",
+        "name": "Ally Timm",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240227.png"
+      },
+      {
+        "espnId": "5240224",
+        "instatId": "",
+        "name": "Alayna West",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5240224.png"
+      }
+    ]
+  },
+  "maryland_eastern_shore": {
+    "name": "Maryland Eastern Shore Hawks",
+    "espnId": "2379",
+    "instatId": "12553",
+    "athletes": [
+      {
+        "espnId": "5109723",
+        "instatId": "",
+        "name": "Lainey Allen",
+        "height": "6' 2\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109723.png"
+      },
+      {
+        "espnId": "5242434",
+        "instatId": "",
+        "name": "Brianna Barnes",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242434.png"
+      },
+      {
+        "espnId": "5314839",
+        "instatId": "",
+        "name": "Jaida Cameron",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5314839.png"
+      },
+      {
+        "espnId": "5178437",
+        "instatId": "",
+        "name": "Dayshawna Carter",
+        "height": "5' 7\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178437.png"
+      },
+      {
+        "espnId": "5314840",
+        "instatId": "",
+        "name": "Jailynn Clayton",
+        "height": "5' 9\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5314840.png"
+      },
+      {
+        "espnId": "5242662",
+        "instatId": "",
+        "name": "Kalise Hill",
+        "height": "5' 6\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242662.png"
+      },
+      {
+        "espnId": "5109721",
+        "instatId": "",
+        "name": "Ashanti Lynch",
+        "height": "5' 9\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "25",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109721.png"
+      },
+      {
+        "espnId": "4705360",
+        "instatId": "",
+        "name": "ZaNiya Nelson",
+        "height": "5' 11\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4705360.png"
+      },
+      {
+        "espnId": "5314842",
+        "instatId": "",
+        "name": "Enola Papin",
+        "height": "5' 9\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5314842.png"
+      },
+      {
+        "espnId": "5314843",
+        "instatId": "",
+        "name": "Kaliya Perry",
+        "height": "6' 0\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "32",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5314843.png"
+      },
+      {
+        "espnId": "5242435",
+        "instatId": "",
+        "name": "Candela Sabater Sánchez",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "31",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242435.png"
+      },
+      {
+        "espnId": "5314841",
+        "instatId": "",
+        "name": "Desi Taylor",
+        "height": "5' 7\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5314841.png"
+      },
+      {
+        "espnId": "5109724",
+        "instatId": "",
+        "name": "Dakieran Turner",
+        "height": "6' 1\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "35",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109724.png"
+      }
+    ]
+  },
+  "siu_edwardsville": {
+    "name": "SIU Edwardsville Cougars",
+    "espnId": "2565",
+    "instatId": "12487",
+    "athletes": [
+      {
+        "espnId": "4898546",
+        "instatId": "",
+        "name": "Adebukola Akomolafe",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "33",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/4898546.png"
+      },
+      {
+        "espnId": "5242184",
+        "instatId": "",
+        "name": "Adriana Blazquez",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "15",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242184.png"
+      },
+      {
+        "espnId": "5109355",
+        "instatId": "",
+        "name": "Jaiden Bryant",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "22",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5109355.png"
+      },
+      {
+        "espnId": "5315600",
+        "instatId": "",
+        "name": "Kaitlin Cassidy",
+        "height": "5' 11\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "23",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315600.png"
+      },
+      {
+        "espnId": "5178421",
+        "instatId": "",
+        "name": "Emiyah Cobb",
+        "height": "5' 9\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178421.png"
+      },
+      {
+        "espnId": "5242669",
+        "instatId": "",
+        "name": "Rory Conboy",
+        "height": "6' 0\"",
+        "year": "Sophomore",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "12",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242669.png"
+      },
+      {
+        "espnId": "5242668",
+        "instatId": "",
+        "name": "Meegan Fahy",
+        "height": "5' 6\"",
+        "year": "Sophomore",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5242668.png"
+      },
+      {
+        "espnId": "5178447",
+        "instatId": "",
+        "name": "Kendal George",
+        "height": "5' 9\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178447.png"
+      },
+      {
+        "espnId": "5178422",
+        "instatId": "",
+        "name": "Ava Gugliuzza",
+        "height": "5' 7\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178422.png"
+      },
+      {
+        "espnId": "5315601",
+        "instatId": "",
+        "name": "Lauren Miller",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "24",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315601.png"
+      },
+      {
+        "espnId": "5113474",
+        "instatId": "",
+        "name": "Syanne Mohamed",
+        "height": "6' 3\"",
+        "year": "Senior",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "32",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5113474.png"
+      },
+      {
+        "espnId": "5315599",
+        "instatId": "",
+        "name": "Kiyoko Proctor",
+        "height": "5' 6\"",
+        "year": "Freshman",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315599.png"
+      },
+      {
+        "espnId": "5106798",
+        "instatId": "",
+        "name": "Macy Silvey",
+        "height": "5' 10\"",
+        "year": "Senior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5106798.png"
+      },
+      {
+        "espnId": "5315602",
+        "instatId": "",
+        "name": "Sy'Rae Stemmons",
+        "height": "5' 10\"",
+        "year": "Freshman",
+        "position": "Forward",
+        "posAbbr": "F",
+        "jersey": "34",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5315602.png"
+      },
+      {
+        "espnId": "5195259",
+        "instatId": "",
+        "name": "Kyra Williams",
+        "height": "5' 6\"",
+        "year": "Junior",
+        "position": "Guard",
+        "posAbbr": "G",
+        "jersey": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5195259.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>Northwestern Women's Basketball: Game Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', // Soft Off-White/Creme
+                        'accent-purple': '#4A148C', // Dark Purple
+                        'accent-gold': '#B8860B', // Darker Gold for secondary emphasis
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+    --color-base: #f8f8f8;          /* Off-white base background */
+    --color-background: #ffffff;    /* Clean white for content boxes */
+    --color-text: #333333;          /* Off-black for primary text */
+    --color-text-light: #6a6a6a;    /* Lighter off-black for secondary text */
+    --color-accent-dark: #5d3a77;   /* Dark Purple - Primary Accent */
+    --color-accent-light: #78449b;  /* Lighter Purple - Secondary Accent/Hover */
+    --color-border: #e8e8e8;        /* Light grey for subtle borders */
+    --color-shadow: rgba(0, 0, 0, 0.08); /* Subtle shadow */
+}
+
+/* 1. Base Styles & Typography */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0 auto;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+h1 {
+    text-align: center;
+    color: var(--color-accent-dark);
+    font-size: 2.5em;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: left;
+    color: var(--color-text);
+    font-size: 1.8em;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-accent-light); /* Dark purple separator */
+    font-weight: 600;
+}
+
+/* 2. Card/Container Styles */
+.upload-container, .chart-container, .scheme-section {
+    background: var(--color-background);
+    border-radius: 10px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 4px 12px var(--color-shadow);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.upload-container:hover, .chart-container:hover, .scheme-section:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.upload-container {
+    text-align: center;
+}
+
+.upload-container h2 {
+    border-bottom: none;
+    text-align: center;
+    margin-top: 0;
+}
+
+/* 3. Input and Button Styles */
+.upload-container input[type="file"] {
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: var(--color-base);
+    color: var(--color-text);
+}
+
+button {
+    padding: 20px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 10px;
+    transition: background-color 0.2s, transform 0.1s;
+    font-weight: 600;
+} */
+
+/* button:hover {
+    background-color: var(--color-accent-light);
+    transform: translateY(-1px);
+}
+
+/* Utility button for toggles/logs */
+.chart-container button {
+    background: white;
+    color: var(--color-accent-dark);
+    border: 2px solid var(--color-accent-light);
+    margin: 0;
+}
+.chart-container button:hover {
+    background: var(--color-accent-light);
+    color: white;
+}
+.chart-container button.active {
+    background: var(--color-accent-dark);
+    color: white;
+    border-color: var(--color-accent-dark);
+}
+
+/* 4. Layout */
+#dataContainer {
+    display: none;
+}
+#dataContainer.active {
+    display: block;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin: 20px 0;
+}
+
+/* 5. Scheme Section & Stats */
+.scheme-section h3 {
+    margin: 0 0 20px 0;
+    color: var(--color-text);
+    font-size: 1.6em;
+    border-bottom: 3px solid var(--color-accent-dark);
+    padding-bottom: 10px;
+}
+
+/* Scheme-specific subtle color accents (for consistency with original data colors) */
+.scheme-section.texas h3 { border-color: #A4DEF9; }
+.scheme-section.blizz h3 { border-color: #FF928B; }
+.scheme-section.transition h3 { border-color: #CFBAE1; }
+.scheme-section.press h3 { border-color: #C59FC9; }
+.scheme-section.noset h3 { border-color: #a29bfe; }
+
+.scheme-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 15px 10px;
+    background: var(--color-base);
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    transition: transform 0.2s;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+}
+
+.stat-box .label {
+    font-size: 10px;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.stat-box .value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.stat-box.small .value {
+    font-size: 18px;
+}
+
+.stat-box.highlight, .stat-box.shooting { /* Update highlights to use the accent color */
+    background: var(--color-accent-dark);
+    border: 1px solid var(--color-accent-light);
+    color: white;
+}
+.stat-box.highlight .label, .stat-box.highlight .value,
+.stat-box.shooting .label, .stat-box.shooting .value {
+    color: white;
+}
+
+/* 6. Charts Grid & Canvas */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.mini-chart {
+    background: var(--color-base);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+}
+canvas {
+    max-height: 350px;
+}
+
+/* 7. Data Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center; /* Center-align data for stats tables */
+    border-bottom: 1px solid var(--color-border);
+}
+
+th {
+    background-color: var(--color-base);
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    font-weight: 700;
+    border-top: 2px solid var(--color-accent-dark);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+th:hover {
+    background-color: #ededed;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--color-base); /* Subtle alternating row color */
+}
+
+tbody tr:hover {
+    background-color: #f2f2f2;
+}
+
+/* 8. Red-Green Gradient Classes (Metric Colors) */
+/* Use these classes via JS to color text based on efficiency/value */
+.metric-good {
+    color: #1e7e34; /* Dark Green */
+    font-weight: 600;
+}
+.metric-neutral {
+    color: var(--color-text);
+}
+.metric-bad {
+    color: #dc3545; /* Dark Red */
+    font-weight: 600;
+}
+
+/* Use these classes for row/cell backgrounds (e.g., in Play-by-Play) */
+.bg-good, .play-success { background-color: #d4edda !important; } /* Light Green */
+.bg-bad, .play-miss { background-color: #f8d7da !important; } /* Light Red */
+.bg-neutral, .play-neutral { background-color: #fff3cd !important; } /* Light Yellow (Warning/Neutral) */
+    </style>
+</head>
+<body class="bg-page-bg">
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-violet-900">
+                <a href="z_home_page.html">NUWBB<span class="text-accent-gold"> LIVE</span></a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Reports</a>
+                <a href="z_tbd.html" class="text-gray-700 hover:text-violet-900 transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+    <main class="flex flex-col min-h-screen">
+        <div class="upload-container">
+            <h1 class="text-2xl font-black text-gray-800 tracking-tight uppercase">🚧 Under Construction 🚧</h2><br>
+                <p style="text-align: left; padding-left: 10px; padding-right: 10px;">The game report functionality is currently being implemented. At this time, the logic has been completely redone and data is accessible through the Google Sheets API. The visual graphics and styling are being completed at this time.</p><br>
+                <p style="text-align: left; padding-left: 10px; padding-right: 10px;">For current usage, please upload CSV files directly to utilize previous game report logic. The new document will be added to the site, ETA 1/27</p>
+        </div>
+        
+        <div class="upload-container">
+            <h2 style="background: none; color: #333; margin-top: 0;">Upload CSV File</h2>
+            <input type="file" id="csvFile" accept=".csv">
+            <button onclick="loadCSV()">Load Data</button>
+            <p id="status" style="margin-top: 10px; color: #666;"></p>
+        </div>
+
+        <div id="dataContainer">
+            <h2>Overall Comparison</h2>
+            
+            <div class="chart-container">
+                <canvas id="possessionsChart"></canvas>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-container">
+                    <canvas id="pointsChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="pppChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-container">
+                    <canvas id="turnoversChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="toRateChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-container">
+                    <canvas id="fgPctChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fg3PctChart"></canvas>
+                </div>
+            </div>
+
+            <h2>Detailed Scheme Breakdown</h2>
+            <div id="schemeDetails"></div>
+
+            <h2>Offensive Analysis</h2>
+            <div id="offensiveAnalysis"></div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script>
+        let allCharts = [];
+
+        function clearCharts() {
+            allCharts.forEach(chart => chart.destroy());
+            allCharts = [];
+        }
+
+        function loadCSV() {
+            const fileInput = document.getElementById('csvFile');
+            const statusEl = document.getElementById('status');
+            
+            if (!fileInput.files.length) {
+                statusEl.textContent = 'Please select a CSV file first.';
+                statusEl.style.color = '#ff6b6b';
+                return;
+            }
+
+            const file = fileInput.files[0];
+            statusEl.textContent = 'Loading...';
+            statusEl.style.color = '#667eea';
+
+            Papa.parse(file, {
+                header: true,
+                complete: function(results) {
+                    try {
+                        const { schemes, lineups, pressData, offensiveByShotClock, offensiveByShotType, offensiveByPlayCall, offensiveByBlobSlob, blobSlobRows, primaryDefenderData, allFirstPlayDetails } = processData(results.data);
+                        renderCharts(schemes);
+                        renderLineupAnalysis(lineups, pressData, primaryDefenderData);
+                        renderOffensiveAnalysis(offensiveByShotClock, offensiveByShotType, offensiveByPlayCall, offensiveByBlobSlob, blobSlobRows, allFirstPlayDetails);
+                        document.getElementById('dataContainer').classList.add('active');
+                        statusEl.textContent = 'Data loaded successfully!';
+                        statusEl.style.color = '#4ecdc4';
+                    } catch (error) {
+                        statusEl.textContent = 'Error processing data: ' + error.message;
+                        statusEl.style.color = '#ff6b6b';
+                        console.error(error);
+                    }
+                },
+                error: function(error) {
+                    statusEl.textContent = 'Error reading file: ' + error.message;
+                    statusEl.style.color = '#ff6b6b';
+                }
+            });
+        }
+
+        function standardizeShotClock(shotClockValue, shotQualityValue) {
+            let clockPart = null;
+            let qualityPart = null;
+            
+            if (shotClockValue && shotClockValue.trim() !== '') {
+                clockPart = shotClockValue.trim();
+            }
+            
+            if (shotQualityValue && shotQualityValue.trim() !== '') {
+                const quality = shotQualityValue.trim();
+                if (['Wide Open', 'Open', 'Contested', 'Heavily Contested', 'Blocked'].includes(quality)) {
+                    qualityPart = quality;
+                }
+            }
+            
+            return { clock: clockPart, quality: qualityPart };
+        }
+
+        // Function to process BLOB/SLOB data with optional filtering
+        function processBlobSlobData(rows, primaryOnly = false) {
+            const offensiveData = {};
+            
+            rows.forEach(row => {
+                // Filter by primary action if requested
+                if (primaryOnly && row['Play Execution'] !== 'Primary Action') {
+                    return;
+                }
+                
+                const playCall = row['Play Call'] || '';
+                if (!playCall || playCall.trim() === '') return;
+                
+                // Split by comma and only filter out "No Play"
+                const plays = playCall.split(',').map(p => p.trim()).filter(p => p !== '');
+                const filteredPlays = plays.filter(play => {
+                    const normalizedPlay = play.toLowerCase().replace(/[^\w]/g, '');
+                    return normalizedPlay !== 'noplay';
+                });
+                
+                if (filteredPlays.length === 0) return;
+                
+                const uniquePlays = [...new Set(filteredPlays)];
+                const cleanPlayCall = uniquePlays.join(', ');
+                
+                if (!cleanPlayCall) return;
+                
+                const normalizedKey = cleanPlayCall.toLowerCase().replace(/[^\w]/g, '');
+                let existingKey = null;
+                for (const key in offensiveData) {
+                    const existingNormalized = key.toLowerCase().replace(/[^\w]/g, '');
+                    if (existingNormalized === normalizedKey) {
+                        existingKey = key;
+                        break;
+                    }
+                }
+                
+                const finalKey = existingKey || cleanPlayCall;
+                
+                if (!offensiveData[finalKey]) {
+                    offensiveData[finalKey] = { possessions: 0, points: 0, fgm: 0, fga: 0, fg3m: 0, fg3a: 0, turnovers: 0, foulsDrawn: 0, details: [] };
+                }
+                
+                const playCallData = offensiveData[finalKey];
+                playCallData.possessions++;
+                
+                const playerColumns = ['#0 Rachel Mutombo', '#1 Xamiya Walton', '#10 Sandra Moreno', '#11 Angelina Hodgens', '#12 Casey Harter', '#14 Sammy White', '#22 Grace Sullivan', '#23 Tayla Thomas', '#24 DaiJa Turner', '#3 Claire Keswick', '#33 Amparo Lopez', '#4 Tate Walters', '#7 Caroline Lau', '#8 Kat Righeimer', '#9 Crystal Wang'];
+                
+                let playerPts = 0;
+                let playerAssists = 0;
+                let paintTouchCount = 0;
+                let scoringPlayers = [];
+                const playExecution = row['Play Execution'] || '';
+                
+                // Track individual player actions for the chart
+                let playerActions = [];
+                
+                playerColumns.forEach(player => {
+                    const playerStat = row[player] || '';
+                    const playerName = player.replace(/^#\d+\s+/, '');
+                    
+                    if (playerStat.includes('Turnover')) { 
+                        playCallData.turnovers++;
+                        playerActions.push({ player: playerName, action: 'turnover' });
+                    }
+                    
+                    // Track fouls drawn
+                    if (playerStat.includes('Foul Drawn')) { 
+                        playCallData.foulsDrawn++;
+                        playerActions.push({ player: playerName, action: 'foulDrawn' });
+                    }
+                    
+                    if (playerStat.includes('+2')) { 
+                        playCallData.points += 2; 
+                        playCallData.fgm++; 
+                        playCallData.fga++; 
+                        playerPts += 2;
+                        scoringPlayers.push({ name: playerName, points: 2 });
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    } 
+                    else if (playerStat.includes('-2')) { 
+                        playCallData.fga++;
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    }
+                    
+                    if (playerStat.includes('+3')) { 
+                        playCallData.points += 3; 
+                        playCallData.fgm++; 
+                        playCallData.fga++; 
+                        playCallData.fg3m++; 
+                        playCallData.fg3a++; 
+                        playerPts += 3;
+                        scoringPlayers.push({ name: playerName, points: 3 });
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    } 
+                    else if (playerStat.includes('-3')) { 
+                        playCallData.fga++; 
+                        playCallData.fg3a++;
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    }
+                    
+                    if (playerStat.includes('Assist')) { playerAssists++; }
+                    
+                    const paintTouchMatches = playerStat.match(/Paint Touch/g);
+                    if (paintTouchMatches) {
+                        paintTouchCount += paintTouchMatches.length;
+                    }
+                });
+                
+                // Add free throw points from Play FT column
+                const playFT = row['Play FT'] || '';
+                const ftMatches = playFT.match(/[+-]\d+\s*FT/gi);
+                if (ftMatches) {
+                    ftMatches.forEach(ft => {
+                        if (ft.startsWith('+')) {
+                            playCallData.points += 1;
+                            playerPts += 1;
+                        }
+                    });
+                }
+                
+                // Calculate FG stats for this possession
+                let possFgm = 0, possFga = 0, possFg3m = 0, possFg3a = 0, possTurnovers = 0;
+                playerColumns.forEach(player => {
+                    const playerStat = row[player] || '';
+                    if (playerStat.includes('Turnover')) { possTurnovers++; }
+                    if (playerStat.includes('+2')) { possFgm++; possFga++; }
+                    else if (playerStat.includes('-2')) { possFga++; }
+                    if (playerStat.includes('+3')) { possFgm++; possFga++; possFg3m++; possFg3a++; }
+                    else if (playerStat.includes('-3')) { possFga++; possFg3a++; }
+                });
+                
+                // Store detailed info
+                playCallData.details.push({
+                    shotLocation: deduplicateCommaSeparated(row['Shot Location'] || '') || 'N/A',
+                    shotType: deduplicateCommaSeparated(row['Shot Type'] || '') || 'N/A',
+                    shotQuality: deduplicateCommaSeparated(row['Shot Quality'] || '') || 'N/A',
+                    shotClock: deduplicateCommaSeparated(row['Shot Clock'] || '') || 'N/A',
+                    playerPts: playerPts,
+                    playerAssists: playerAssists,
+                    paintTouchCount: paintTouchCount,
+                    scoringPlayers: scoringPlayers,
+                    playExecution: playExecution,
+                    fgm: possFgm,
+                    fga: possFga,
+                    fg3m: possFg3m,
+                    fg3a: possFg3a,
+                    turnovers: possTurnovers,
+                    playerActions: playerActions
+                });
+            });
+            
+            Object.keys(offensiveData).forEach(playCall => {
+                const data = offensiveData[playCall];
+                data.ppp = data.possessions > 0 ? (data.points / data.possessions).toFixed(3) : 0;
+                data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+                data.to_pct = data.possessions > 0 ? ((data.turnovers / data.possessions) * 100).toFixed(1) : 0;
+                data.three_point_rate = data.fga > 0 ? ((data.fg3a / data.fga) * 100).toFixed(1) : 0;
+                data.ft_rate = data.possessions > 0 ? ((data.foulsDrawn / data.possessions) * 100).toFixed(1) : 0;
+            });
+            
+            return offensiveData;
+        }
+
+        function processData(csvData) {
+            const schemes = {};
+            const lineups = { 'Blizz': {}, 'Texas': {} };
+            const pressData = {};
+            const offensiveData = {};
+            
+            const halfCourtRows = csvData.filter(row => row.Row === 'Defense');
+            const pressRows = csvData.filter(row => row.Row === 'Press');
+            const shotRows = csvData.filter(row => row.Row === 'Shot');
+            const firstPlayRows = csvData.filter(row => row.Row === 'First Play');
+            const blobSlobRows = csvData.filter(row => row.Row === 'BLOB O' || row.Row === 'SLOB O');
+            const opponentShotRows = csvData.filter(row => row.Row === 'Opponent Shot');
+
+            // Store detailed play data for later reference
+            window.detailedPlayData = {};
+
+            halfCourtRows.forEach(row => {
+                const defensiveScheme = row['Defensive Scheme'];
+                if (!defensiveScheme || defensiveScheme.trim() === '') return;
+                if (defensiveScheme.toLowerCase().includes('press')) return;
+                
+                const onCourt = row['On Court'] || '';
+                const cleanedLineup = cleanLineup(onCourt);
+                const schemeList = defensiveScheme.split(',').map(s => s.trim());
+                
+                schemeList.forEach(scheme => {
+                    if (!schemes[scheme]) {
+                        schemes[scheme] = {
+                            possessions: 0,
+                            points: 0,
+                            turnovers_forced: 0,
+                            fgm: 0,
+                            fga: 0,
+                            fg3m: 0,
+                            fg3a: 0,
+                            ftm: 0,
+                            fta: 0,
+                            shot_quality: {},
+                            shot_clock: {},
+                            shot_type: {},
+                            shot_location: {}
+                        };
+                    }
+                    
+                    const schemeData = schemes[scheme];
+                    schemeData.possessions++;
+                    
+                    let lineupTracker = null;
+                    if ((scheme === 'Blizz' || scheme === 'Texas') && cleanedLineup) {
+                        if (!lineups[scheme][cleanedLineup]) {
+                            lineups[scheme][cleanedLineup] = {
+                                possessions: 0,
+                                points: 0,
+                                turnovers_forced: 0,
+                                fgm: 0,
+                                fga: 0,
+                                fg3m: 0,
+                                fg3a: 0
+                            };
+                        }
+                        lineups[scheme][cleanedLineup].possessions++;
+                        lineupTracker = lineups[scheme];
+                    }
+                    
+                    processRowStats(row, schemeData, scheme, lineupTracker, cleanedLineup);
+                });
+            });
+            
+            pressRows.forEach(row => {
+                const pressSchemeRaw = row['Press Scheme'] || 'Unknown';
+                const pressScheme = cleanPressScheme(pressSchemeRaw);
+                const onCourt = row['On Court'] || '';
+                const cleanedLineup = cleanLineup(onCourt);
+                
+                if (!pressData[pressScheme]) {
+                    pressData[pressScheme] = {
+                        possessions: 0,
+                        points: 0,
+                        turnovers_forced: 0,
+                        fgm: 0,
+                        fga: 0,
+                        fg3m: 0,
+                        fg3a: 0,
+                        ftm: 0,
+                        fta: 0,
+                        time_to_cross: [],
+                        lineups: {}
+                    };
+                }
+                
+                const pressSchemeData = pressData[pressScheme];
+                pressSchemeData.possessions++;
+                
+                const timeOnClock = row['Time on Clock'];
+                if (timeOnClock && timeOnClock.trim() !== '') {
+                    const time = parseFloat(timeOnClock);
+                    if (!isNaN(time)) {
+                        pressSchemeData.time_to_cross.push(time);
+                    }
+                }
+                
+                if (cleanedLineup) {
+                    if (!pressSchemeData.lineups[cleanedLineup]) {
+                        pressSchemeData.lineups[cleanedLineup] = {
+                            possessions: 0,
+                            points: 0,
+                            turnovers_forced: 0,
+                            fgm: 0,
+                            fga: 0,
+                            fg3m: 0,
+                            fg3a: 0
+                        };
+                    }
+                    pressSchemeData.lineups[cleanedLineup].possessions++;
+                    
+                    processRowStats(row, pressSchemeData, pressScheme, pressSchemeData.lineups, cleanedLineup);
+                }
+            });
+            
+            Object.keys(schemes).forEach(scheme => {
+                const data = schemes[scheme];
+                data.ppp = data.possessions > 0 ? (data.points / data.possessions).toFixed(3) : 0;
+                data.to_rate = data.possessions > 0 ? ((data.turnovers_forced / data.possessions) * 100).toFixed(1) : 0;
+                data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+            });
+            
+            ['Blizz', 'Texas'].forEach(scheme => {
+                Object.keys(lineups[scheme]).forEach(lineup => {
+                    const data = lineups[scheme][lineup];
+                    data.ppp = data.possessions > 0 ? (data.points / data.possessions).toFixed(3) : 0;
+                    data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                    data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+                });
+            });
+            
+            Object.keys(pressData).forEach(pressScheme => {
+                const data = pressData[pressScheme];
+                data.ppp = data.possessions > 0 ? (data.points / data.possessions).toFixed(3) : 0;
+                data.to_rate = data.possessions > 0 ? ((data.turnovers_forced / data.possessions) * 100).toFixed(1) : 0;
+                data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+                
+                if (data.time_to_cross.length > 0) {
+                    const sum = data.time_to_cross.reduce((a, b) => a + b, 0);
+                    data.avg_time_to_cross = (sum / data.time_to_cross.length).toFixed(1);
+                } else {
+                    data.avg_time_to_cross = 0;
+                }
+                
+                Object.keys(data.lineups).forEach(lineup => {
+                    const lineupData = data.lineups[lineup];
+                    lineupData.ppp = lineupData.possessions > 0 ? (lineupData.points / lineupData.possessions).toFixed(3) : 0;
+                    lineupData.fg_pct = lineupData.fga > 0 ? ((lineupData.fgm / lineupData.fga) * 100).toFixed(1) : 0;
+                    lineupData.fg3_pct = lineupData.fg3a > 0 ? ((lineupData.fg3m / lineupData.fg3a) * 100).toFixed(1) : 0;
+                });
+            });
+            
+            // Process Primary Defender data from Opponent Shot rows
+            const primaryDefenderData = {};
+            const playerColumns = ['#0 Rachel Mutombo', '#1 Xamiya Walton', '#10 Sandra Moreno', '#11 Angelina Hodgens', '#12 Casey Harter', '#14 Sammy White', '#22 Grace Sullivan', '#23 Tayla Thomas', '#24 DaiJa Turner', '#3 Claire Keswick', '#33 Amparo Lopez', '#4 Tate Walters', '#7 Caroline Lau', '#8 Kat Righeimer', '#9 Crystal Wang'];
+            
+            opponentShotRows.forEach(row => {
+                const action = row.Action || '';
+                
+                // Find which player is Primary Defender
+                playerColumns.forEach(playerCol => {
+                    const playerStat = row[playerCol] || '';
+                    if (playerStat.includes('Primary Defender')) {
+                        const playerName = playerCol; // Keep full name with number
+                        
+                        if (!primaryDefenderData[playerName]) {
+                            primaryDefenderData[playerName] = {
+                                possessions: 0,
+                                points: 0,
+                                fgm: 0,
+                                fga: 0,
+                                fg3m: 0,
+                                fg3a: 0
+                            };
+                        }
+                        
+                        const defenderData = primaryDefenderData[playerName];
+                        defenderData.possessions++;
+                        
+                        // Count opponent scoring
+                        if (action.includes('opp +2')) {
+                            defenderData.points += 2;
+                            defenderData.fgm++;
+                            defenderData.fga++;
+                        } else if (action.includes('opp -2')) {
+                            defenderData.fga++;
+                        }
+                        
+                        if (action.includes('opp +3')) {
+                            defenderData.points += 3;
+                            defenderData.fgm++;
+                            defenderData.fga++;
+                            defenderData.fg3m++;
+                            defenderData.fg3a++;
+                        } else if (action.includes('opp -3')) {
+                            defenderData.fga++;
+                            defenderData.fg3a++;
+                        }
+                    }
+                });
+            });
+            
+            // Calculate percentages for primary defenders
+            Object.keys(primaryDefenderData).forEach(player => {
+                const data = primaryDefenderData[player];
+                data.ppp = data.possessions > 0 ? (data.points / data.possessions).toFixed(3) : 0;
+                data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+            });
+            
+            const offensiveByShotClock = {};
+            const offensiveByShotType = {};
+            
+            shotRows.forEach(row => {
+                const shotQualityRaw = row['Shot Quality'] || '';
+                const shotClockRaw = row['Shot Clock'] || '';
+                const { clock, quality } = standardizeShotClock(shotClockRaw, shotQualityRaw);
+                const shotTypeRaw = row['Shot Type'] || '';
+                
+                // Split shot types and get unique ones
+                const shotTypes = shotTypeRaw.split(',').map(t => t.trim()).filter(t => t !== '');
+                const uniqueShotTypes = [...new Set(shotTypes)];
+                
+                if (clock) {
+                    if (!offensiveByShotClock[clock]) {
+                        offensiveByShotClock[clock] = { shots: 0, points: 0, fgm: 0, fga: 0, fg3m: 0, fg3a: 0 };
+                    }
+                }
+                
+                // Initialize all unique shot types
+                uniqueShotTypes.forEach(type => {
+                    if (!offensiveByShotType[type]) {
+                        offensiveByShotType[type] = { shots: 0, points: 0, fgm: 0, fga: 0, fg3m: 0, fg3a: 0 };
+                    }
+                });
+                
+                const playerColumns = ['#0 Rachel Mutombo', '#1 Xamiya Walton', '#10 Sandra Moreno', '#11 Angelina Hodgens', '#12 Casey Harter', '#14 Sammy White', '#22 Grace Sullivan', '#23 Tayla Thomas', '#24 DaiJa Turner', '#3 Claire Keswick', '#33 Amparo Lopez', '#4 Tate Walters', '#7 Caroline Lau', '#8 Kat Righeimer', '#9 Crystal Wang'];
+                
+                playerColumns.forEach(player => {
+                    const playerStat = row[player] || '';
+                    if (playerStat.includes('+2')) {
+                        if (clock && offensiveByShotClock[clock]) { offensiveByShotClock[clock].points += 2; offensiveByShotClock[clock].fgm++; offensiveByShotClock[clock].fga++; offensiveByShotClock[clock].shots++; }
+                        uniqueShotTypes.forEach(type => {
+                            if (offensiveByShotType[type]) { offensiveByShotType[type].points += 2; offensiveByShotType[type].fgm++; offensiveByShotType[type].fga++; offensiveByShotType[type].shots++; }
+                        });
+                    } else if (playerStat.includes('-2')) {
+                        if (clock && offensiveByShotClock[clock]) { offensiveByShotClock[clock].fga++; offensiveByShotClock[clock].shots++; }
+                        uniqueShotTypes.forEach(type => {
+                            if (offensiveByShotType[type]) { offensiveByShotType[type].fga++; offensiveByShotType[type].shots++; }
+                        });
+                    }
+                    if (playerStat.includes('+3')) {
+                        if (clock && offensiveByShotClock[clock]) { offensiveByShotClock[clock].points += 3; offensiveByShotClock[clock].fgm++; offensiveByShotClock[clock].fga++; offensiveByShotClock[clock].fg3m++; offensiveByShotClock[clock].fg3a++; offensiveByShotClock[clock].shots++; }
+                        uniqueShotTypes.forEach(type => {
+                            if (offensiveByShotType[type]) { offensiveByShotType[type].points += 3; offensiveByShotType[type].fgm++; offensiveByShotType[type].fga++; offensiveByShotType[type].fg3m++; offensiveByShotType[type].fg3a++; offensiveByShotType[type].shots++; }
+                        });
+                    } else if (playerStat.includes('-3')) {
+                        if (clock && offensiveByShotClock[clock]) { offensiveByShotClock[clock].fga++; offensiveByShotClock[clock].fg3a++; offensiveByShotClock[clock].shots++; }
+                        uniqueShotTypes.forEach(type => {
+                            if (offensiveByShotType[type]) { offensiveByShotType[type].fga++; offensiveByShotType[type].fg3a++; offensiveByShotType[type].shots++; }
+                        });
+                    }
+                });
+            });
+            
+            Object.keys(offensiveByShotClock).forEach(segment => {
+                const data = offensiveByShotClock[segment];
+                data.pps = data.shots > 0 ? (data.points / data.shots).toFixed(3) : 0;
+                data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+            });
+            
+            Object.keys(offensiveByShotType).forEach(type => {
+                const data = offensiveByShotType[type];
+                data.pps = data.shots > 0 ? (data.points / data.shots).toFixed(3) : 0;
+                data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+            });
+            
+            const offensiveByPlayCall = {};
+            const excludedPlays = ['No Play', 'Press Break', 'Lynx', 'Comet', 'Comet Out', 'Comet Down', 'Triangle', 'Triangle Slam', 'Mystic In', 'Atlanta', 'BOX (EOG)', 'Box Open'];
+            const excludedPlaysNormalized = excludedPlays.map(p => p.toLowerCase().replace(/[^\w]/g, ''));
+            
+            firstPlayRows.forEach(row => {
+                const playCall = row['Play Call'] || '';
+                if (!playCall || playCall.trim() === '') return;
+                
+                // Split by comma and filter out excluded plays
+                const plays = playCall.split(',').map(p => p.trim()).filter(p => p !== '');
+                const filteredPlays = plays.filter(play => {
+                    const normalizedPlay = play.toLowerCase().replace(/[^\w]/g, '');
+                    return !excludedPlaysNormalized.includes(normalizedPlay);
+                });
+                
+                // If no plays remain after filtering, skip this row
+                if (filteredPlays.length === 0) return;
+                
+                const uniquePlays = [...new Set(filteredPlays)];
+                const cleanPlayCall = uniquePlays.join(', ');
+                
+                if (!cleanPlayCall) return;
+                
+                const normalizedKey = cleanPlayCall.toLowerCase().replace(/[^\w]/g, '');
+                let existingKey = null;
+                for (const key in offensiveByPlayCall) {
+                    const existingNormalized = key.toLowerCase().replace(/[^\w]/g, '');
+                    if (existingNormalized === normalizedKey) {
+                        existingKey = key;
+                        break;
+                    }
+                }
+                
+                const finalKey = existingKey || cleanPlayCall;
+                
+                if (!offensiveByPlayCall[finalKey]) {
+                    offensiveByPlayCall[finalKey] = { possessions: 0, points: 0, fgm: 0, fga: 0, fg3m: 0, fg3a: 0, turnovers: 0, foulsDrawn: 0, details: [] };
+                }
+                
+                const playCallData = offensiveByPlayCall[finalKey];
+                playCallData.possessions++;
+                
+                const playerColumns = ['#0 Rachel Mutombo', '#1 Xamiya Walton', '#10 Sandra Moreno', '#11 Angelina Hodgens', '#12 Casey Harter', '#14 Sammy White', '#22 Grace Sullivan', '#23 Tayla Thomas', '#24 DaiJa Turner', '#3 Claire Keswick', '#33 Amparo Lopez', '#4 Tate Walters', '#7 Caroline Lau', '#8 Kat Righeimer', '#9 Crystal Wang'];
+                
+                let playerPts = 0;
+                let playerAssists = 0;
+                let paintTouchCount = 0;
+                let scoringPlayers = []; // Track which players scored
+                const playExecution = row['Play Execution'] || ''; // Track if Primary/Secondary Action
+                
+                // Track individual player actions for usage chart
+                let playerActions = [];
+                
+                playerColumns.forEach(player => {
+                    const playerStat = row[player] || '';
+                    const playerName = player.replace(/^#\d+\s+/, '');
+                    
+                    if (playerStat.includes('Turnover')) { 
+                        playCallData.turnovers++;
+                        playerActions.push({ player: playerName, action: 'turnover' });
+                    }
+                    
+                    // Track fouls drawn
+                    if (playerStat.includes('Foul Drawn')) { 
+                        playCallData.foulsDrawn++;
+                        playerActions.push({ player: playerName, action: 'foulDrawn' });
+                    }
+                    
+                    // Track scoring players
+                    if (playerStat.includes('+2')) { 
+                        playCallData.points += 2; 
+                        playCallData.fgm++; 
+                        playCallData.fga++; 
+                        playerPts += 2;
+                        scoringPlayers.push({ name: playerName, points: 2 });
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    } 
+                    else if (playerStat.includes('-2')) { 
+                        playCallData.fga++;
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    }
+                    
+                    if (playerStat.includes('+3')) { 
+                        playCallData.points += 3; 
+                        playCallData.fgm++; 
+                        playCallData.fga++; 
+                        playCallData.fg3m++; 
+                        playCallData.fg3a++; 
+                        playerPts += 3;
+                        scoringPlayers.push({ name: playerName, points: 3 });
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    } 
+                    else if (playerStat.includes('-3')) { 
+                        playCallData.fga++; 
+                        playCallData.fg3a++;
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                    }
+                    
+                    if (playerStat.includes('Assist')) { playerAssists++; }
+                    
+                    // Count each occurrence of "Paint Touch"
+                    const paintTouchMatches = playerStat.match(/Paint Touch/g);
+                    if (paintTouchMatches) {
+                        paintTouchCount += paintTouchMatches.length;
+                    }
+                });
+                
+                // Add free throw points from Play FT column
+                const playFT = row['Play FT'] || '';
+                const ftMatches = playFT.match(/[+-]\d+\s*FT/gi);
+                if (ftMatches) {
+                    ftMatches.forEach(ft => {
+                        if (ft.startsWith('+')) {
+                            playCallData.points += 1;
+                            playerPts += 1;
+                        }
+                    });
+                }
+                
+                // Calculate FG stats for this possession
+                let possFgm = 0, possFga = 0, possFg3m = 0, possFg3a = 0, possTurnovers = 0;
+                playerColumns.forEach(player => {
+                    const playerStat = row[player] || '';
+                    if (playerStat.includes('Turnover')) { possTurnovers++; }
+                    if (playerStat.includes('+2')) { possFgm++; possFga++; }
+                    else if (playerStat.includes('-2')) { possFga++; }
+                    if (playerStat.includes('+3')) { possFgm++; possFga++; possFg3m++; possFg3a++; }
+                    else if (playerStat.includes('-3')) { possFga++; possFg3a++; }
+                });
+                
+                // Store detailed info (First Play)
+                playCallData.details.push({
+                    shotLocation: deduplicateCommaSeparated(row['Shot Location'] || '') || 'N/A',
+                    shotType: deduplicateCommaSeparated(row['Shot Type'] || '') || 'N/A',
+                    shotQuality: deduplicateCommaSeparated(row['Shot Quality'] || '') || 'N/A',
+                    shotClock: deduplicateCommaSeparated(row['Shot Clock'] || '') || 'N/A',
+                    playerPts: playerPts,
+                    playerAssists: playerAssists,
+                    paintTouchCount: paintTouchCount,
+                    scoringPlayers: scoringPlayers,
+                    playExecution: playExecution,
+                    fgm: possFgm,
+                    fga: possFga,
+                    fg3m: possFg3m,
+                    fg3a: possFg3a,
+                    turnovers: possTurnovers,
+                    playerActions: playerActions,
+                    quarter: deduplicateCommaSeparated(row['Quarter'] || 'Q1') || 'Q1',
+                    playFT: row['Play FT'] || '',
+                    instanceNumber: parseInt(row['Instance number']) || 0
+                });
+            });
+            
+            Object.keys(offensiveByPlayCall).forEach(playCall => {
+                const data = offensiveByPlayCall[playCall];
+                data.ppp = data.possessions > 0 ? (data.points / data.possessions).toFixed(3) : 0;
+                data.fg_pct = data.fga > 0 ? ((data.fgm / data.fga) * 100).toFixed(1) : 0;
+                data.fg3_pct = data.fg3a > 0 ? ((data.fg3m / data.fg3a) * 100).toFixed(1) : 0;
+                data.to_pct = data.possessions > 0 ? ((data.turnovers / data.possessions) * 100).toFixed(1) : 0;
+                data.three_point_rate = data.fga > 0 ? ((data.fg3a / data.fga) * 100).toFixed(1) : 0;
+                data.ft_rate = data.possessions > 0 ? ((data.foulsDrawn / data.possessions) * 100).toFixed(1) : 0;
+            });
+            
+            // Process BLOB/SLOB plays using the global function
+            const offensiveByBlobSlob = processBlobSlobData(blobSlobRows, false);
+            
+            // Create a complete list of ALL First Play rows for play-by-play (unfiltered)
+            const allFirstPlayDetails = [];
+            firstPlayRows.forEach(row => {
+                const playCall = row['Play Call'] || 'No Play';
+                const instanceNumber = parseInt(row['Instance number']) || 0;
+                
+                const playerColumns = ['#0 Rachel Mutombo', '#1 Xamiya Walton', '#10 Sandra Moreno', '#11 Angelina Hodgens', '#12 Casey Harter', '#14 Sammy White', '#22 Grace Sullivan', '#23 Tayla Thomas', '#24 DaiJa Turner', '#3 Claire Keswick', '#33 Amparo Lopez', '#4 Tate Walters', '#7 Caroline Lau', '#8 Kat Righeimer', '#9 Crystal Wang'];
+                
+                let playerActions = [];
+                let possFgm = 0, possFga = 0, possFg3m = 0, possFg3a = 0;
+                
+                playerColumns.forEach(player => {
+                    const playerStat = row[player] || '';
+                    const playerName = player.replace(/^#\d+\s+/, '');
+                    
+                    if (playerStat.includes('Turnover')) {
+                        playerActions.push({ player: playerName, action: 'turnover' });
+                    }
+                    if (playerStat.includes('Foul Drawn')) {
+                        playerActions.push({ player: playerName, action: 'foulDrawn' });
+                    }
+                    if (playerStat.includes('+2')) {
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                        possFgm++; possFga++;
+                    } else if (playerStat.includes('-2')) {
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                        possFga++;
+                    }
+                    if (playerStat.includes('+3')) {
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                        possFgm++; possFga++; possFg3m++; possFg3a++;
+                    } else if (playerStat.includes('-3')) {
+                        playerActions.push({ player: playerName, action: 'shotAttempt' });
+                        possFga++; possFg3a++;
+                    }
+                });
+                
+                allFirstPlayDetails.push({
+                    playCall: playCall,
+                    instanceNumber: instanceNumber,
+                    quarter: deduplicateCommaSeparated(row['Quarter'] || 'Q1') || 'Q1',
+                    playFT: row['Play FT'] || '',
+                    shotClock: deduplicateCommaSeparated(row['Shot Clock'] || '') || '',
+                    shotLocation: deduplicateCommaSeparated(row['Shot Location'] || '') || '',
+                    shotQuality: deduplicateCommaSeparated(row['Shot Quality'] || '') || '',
+                    shotType: deduplicateCommaSeparated(row['Shot Type'] || '') || '',
+                    playExecution: row['Play Execution'] || '',
+                    playerActions: playerActions,
+                    fgm: possFgm,
+                    fga: possFga,
+                    fg3m: possFg3m,
+                    fg3a: possFg3a
+                });
+            });
+            
+            return { schemes, lineups, pressData, offensiveByShotClock, offensiveByShotType, offensiveByPlayCall, offensiveByBlobSlob, blobSlobRows, primaryDefenderData, allFirstPlayDetails };
+        }
+
+        function processRowStats(row, schemeData, scheme, lineups, cleanedLineup) {
+            const action = row.Action || '';
+            
+            if (action.includes('opp Turnover')) {
+                schemeData.turnovers_forced++;
+                if (lineups && cleanedLineup && lineups[cleanedLineup]) { lineups[cleanedLineup].turnovers_forced++; }
+            }
+            
+            if (action.includes('opp +2')) {
+                schemeData.points += 2; schemeData.fgm++; schemeData.fga++;
+                if (lineups && cleanedLineup && lineups[cleanedLineup]) { lineups[cleanedLineup].points += 2; lineups[cleanedLineup].fgm++; lineups[cleanedLineup].fga++; }
+            } else if (action.includes('opp -2')) {
+                schemeData.fga++;
+                if (lineups && cleanedLineup && lineups[cleanedLineup]) { lineups[cleanedLineup].fga++; }
+            }
+            
+            if (action.includes('opp +3')) {
+                schemeData.points += 3; schemeData.fgm++; schemeData.fga++; schemeData.fg3m++; schemeData.fg3a++;
+                if (lineups && cleanedLineup && lineups[cleanedLineup]) { lineups[cleanedLineup].points += 3; lineups[cleanedLineup].fgm++; lineups[cleanedLineup].fga++; lineups[cleanedLineup].fg3m++; lineups[cleanedLineup].fg3a++; }
+            } else if (action.includes('opp -3')) {
+                schemeData.fga++; schemeData.fg3a++;
+                if (lineups && cleanedLineup && lineups[cleanedLineup]) { lineups[cleanedLineup].fga++; lineups[cleanedLineup].fg3a++; }
+            }
+            
+            const playFT = row['Play FT'] || '';
+            const ftMatches = playFT.match(/[+-]\d+\s*FT/gi);
+            if (ftMatches) {
+                ftMatches.forEach(ft => {
+                    if (ft.startsWith('+')) { schemeData.points += 1; schemeData.ftm++; schemeData.fta++; if (lineups && cleanedLineup && lineups[cleanedLineup]) { lineups[cleanedLineup].points += 1; } }
+                    else if (ft.startsWith('-')) { schemeData.fta++; }
+                });
+            }
+            
+            if ((action.includes('opp +') || action.includes('opp -')) && schemeData.shot_quality !== undefined) {
+                const shotQualityRaw = row['Shot Quality'] || '';
+                const shotClockRaw = row['Shot Clock'] || '';
+                
+                // Split and count each shot clock value separately
+                if (shotClockRaw && shotClockRaw.trim() !== '') {
+                    const shotClocks = shotClockRaw.split(',').map(c => c.trim()).filter(c => c !== '');
+                    const uniqueShotClocks = [...new Set(shotClocks)]; // Remove duplicates
+                    uniqueShotClocks.forEach(clock => {
+                        schemeData.shot_clock[clock] = (schemeData.shot_clock[clock] || 0) + 1;
+                    });
+                }
+                
+                // Split and count each shot quality separately
+                if (shotQualityRaw && shotQualityRaw.trim() !== '') {
+                    const shotQualities = shotQualityRaw.split(',').map(q => q.trim()).filter(q => q !== '');
+                    const uniqueShotQualities = [...new Set(shotQualities)]; // Remove duplicates
+                    uniqueShotQualities.forEach(quality => {
+                        schemeData.shot_quality[quality] = (schemeData.shot_quality[quality] || 0) + 1;
+                    });
+                }
+                
+                // Split and count each shot type separately
+                const shotTypeRaw = row['Shot Type'] || '';
+                if (shotTypeRaw && shotTypeRaw.trim() !== '') {
+                    const shotTypes = shotTypeRaw.split(',').map(t => t.trim()).filter(t => t !== '');
+                    const uniqueShotTypes = [...new Set(shotTypes)]; // Remove duplicates
+                    uniqueShotTypes.forEach(type => {
+                        schemeData.shot_type[type] = (schemeData.shot_type[type] || 0) + 1;
+                    });
+                }
+                
+                // Split and count each shot location separately
+                const shotLocationRaw = row['Shot Location'] || '';
+                if (shotLocationRaw && shotLocationRaw.trim() !== '') {
+                    const shotLocations = shotLocationRaw.split(',').map(l => l.trim()).filter(l => l !== '');
+                    const uniqueShotLocations = [...new Set(shotLocations)]; // Remove duplicates
+                    uniqueShotLocations.forEach(location => {
+                        schemeData.shot_location[location] = (schemeData.shot_location[location] || 0) + 1;
+                    });
+                }
+            }
+        }
+
+        function cleanLineup(lineupString) {
+            if (!lineupString || lineupString.trim() === '') return null;
+            const players = lineupString.split(',').map(p => p.trim());
+            const uniquePlayers = [...new Set(players)];
+            uniquePlayers.sort();
+            return uniquePlayers.join(', ');
+        }
+
+        function deduplicateCommaSeparated(value) {
+            if (!value || value.trim() === '') return '';
+            const items = value.split(',').map(item => item.trim()).filter(item => item !== '');
+            const uniqueItems = [...new Set(items)];
+            return uniqueItems.join(', ');
+        }
+
+        function cleanPressScheme(pressSchemeString) {
+            if (!pressSchemeString || pressSchemeString.trim() === '') return 'Unknown';
+            const schemes = pressSchemeString.split(',').map(s => s.trim());
+            const uniqueSchemes = [...new Set(schemes)];
+            return uniqueSchemes.join(', ');
+        }
+
+        function renderCharts(data) {
+            clearCharts();
+            const colors = { 'Blizz': '#FF928B', 'Texas': '#A4DEF9', 'Transition': '#CFBAE1', 'Press': '#C59FC9', 'No Set': '#a29bfe' };
+            const sortedSchemes = Object.keys(data).sort();
+            const schemeColors = sortedSchemes.map(s => colors[s] || '#999999');
+            
+            allCharts.push(new Chart(document.getElementById('possessionsChart'), {
+                type: 'bar', data: { labels: sortedSchemes, datasets: [{ label: 'Possessions', data: sortedSchemes.map(s => data[s].possessions), backgroundColor: schemeColors, borderColor: schemeColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Possessions by Defensive Scheme', font: { size: 18 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 5 }, title: { display: true, text: 'Possessions' } } } }
+            }));
+
+            allCharts.push(new Chart(document.getElementById('pointsChart'), {
+                type: 'bar', data: { labels: sortedSchemes, datasets: [{ label: 'Points Allowed', data: sortedSchemes.map(s => data[s].points), backgroundColor: schemeColors, borderColor: schemeColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Points Allowed', font: { size: 16 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Points' } } } }
+            }));
+
+            allCharts.push(new Chart(document.getElementById('pppChart'), {
+                type: 'bar', data: { labels: sortedSchemes, datasets: [{ label: 'Points Per Possession', data: sortedSchemes.map(s => parseFloat(data[s].ppp)), backgroundColor: schemeColors, borderColor: schemeColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Points Per Possession', font: { size: 16 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, max: 1.5, title: { display: true, text: 'PPP' } } } }
+            }));
+
+            allCharts.push(new Chart(document.getElementById('turnoversChart'), {
+                type: 'bar', data: { labels: sortedSchemes, datasets: [{ label: 'Turnovers Forced', data: sortedSchemes.map(s => data[s].turnovers_forced), backgroundColor: schemeColors, borderColor: schemeColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Turnovers Forced', font: { size: 16 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 }, title: { display: true, text: 'Turnovers' } } } }
+            }));
+
+            allCharts.push(new Chart(document.getElementById('toRateChart'), {
+                type: 'bar', data: { labels: sortedSchemes, datasets: [{ label: 'Turnover Rate (%)', data: sortedSchemes.map(s => parseFloat(data[s].to_rate)), backgroundColor: schemeColors, borderColor: schemeColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Turnover Rate %', font: { size: 16 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'TO Rate (%)' } } } }
+            }));
+
+            allCharts.push(new Chart(document.getElementById('fgPctChart'), {
+                type: 'bar', data: { labels: sortedSchemes, datasets: [{ label: 'Field Goal %', data: sortedSchemes.map(s => parseFloat(data[s].fg_pct)), backgroundColor: schemeColors, borderColor: schemeColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Opponent Field Goal %', font: { size: 16 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, title: { display: true, text: 'FG%' } } } }
+            }));
+
+            allCharts.push(new Chart(document.getElementById('fg3PctChart'), {
+                type: 'bar', data: { labels: sortedSchemes, datasets: [{ label: '3-Point %', data: sortedSchemes.map(s => parseFloat(data[s].fg3_pct)), backgroundColor: schemeColors, borderColor: schemeColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Opponent 3-Point %', font: { size: 16 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, title: { display: true, text: '3P%' } } } }
+            }));
+
+            renderSchemeDetails(data, colors);
+        }
+
+        function renderSchemeDetails(data, colors) {
+            const container = document.getElementById('schemeDetails');
+            container.innerHTML = '';
+            const schemeOrder = ['Blizz', 'Texas', 'Transition', 'No Set'];
+            const sortedSchemes = Object.keys(data).sort((a, b) => {
+                const indexA = schemeOrder.indexOf(a);
+                const indexB = schemeOrder.indexOf(b);
+                if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+                if (indexA !== -1) return -1;
+                if (indexB !== -1) return 1;
+                return a.localeCompare(b);
+            });
+            
+            sortedSchemes.forEach(scheme => {
+                const schemeData = data[scheme];
+                const colorMap = { 'Blizz': '#FF928B', 'Texas': '#A4DEF9', 'Transition': '#CFBAE1', 'Press': '#C59FC9', 'No Set': '#a29bfe' };
+                const color = colorMap[scheme] || '#999999';
+                const schemeLower = scheme.toLowerCase().replace(/\s+/g, '');
+                const section = document.createElement('div');
+                section.className = `scheme-section ${schemeLower}`;
+                section.innerHTML = `<h3 style="border-color: ${color}; color: ${color};">${scheme}</h3><div class="scheme-stats"><div class="stat-box"><div class="label">Possessions</div><div class="value">${schemeData.possessions}</div></div><div class="stat-box"><div class="label">Points Allowed</div><div class="value">${schemeData.points}</div></div><div class="stat-box"><div class="label">PPP</div><div class="value">${schemeData.ppp}</div></div><div class="stat-box highlight"><div class="label">TOs Forced</div><div class="value">${schemeData.turnovers_forced}</div></div><div class="stat-box highlight"><div class="label">TO Rate</div><div class="value">${schemeData.to_rate}%</div></div><div class="stat-box shooting small"><div class="label">FGM-FGA</div><div class="value">${schemeData.fgm}-${schemeData.fga}</div></div><div class="stat-box shooting"><div class="label">FG%</div><div class="value">${schemeData.fg_pct}%</div></div><div class="stat-box shooting small"><div class="label">3FGM-3FGA</div><div class="value">${schemeData.fg3m}-${schemeData.fg3a}</div></div><div class="stat-box shooting"><div class="label">3P%</div><div class="value">${schemeData.fg3_pct}%</div></div></div><div class="charts-grid"><div class="mini-chart"><canvas id="${schemeLower}_quality"></canvas></div><div class="mini-chart"><canvas id="${schemeLower}_clock"></canvas></div><div class="mini-chart"><canvas id="${schemeLower}_type"></canvas></div></div>`;
+                container.appendChild(section);
+                createMiniCharts(scheme, schemeData, color);
+            });
+        }
+
+        function createMiniCharts(scheme, schemeData, color) {
+            const schemeLower = scheme.toLowerCase().replace(/\s+/g, '');
+            const qualityLabels = Object.keys(schemeData.shot_quality);
+            const qualityData = Object.values(schemeData.shot_quality);
+            
+            if (qualityLabels.length > 0) {
+                allCharts.push(new Chart(document.getElementById(`${schemeLower}_quality`), {
+                    type: 'doughnut', data: { labels: qualityLabels, datasets: [{ data: qualityData, backgroundColor: ['#FF928B', '#A4DEF9', '#CFBAE1', '#C59FC9', '#a29bfe'], borderWidth: 2 }] },
+                    options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Shot Quality', font: { size: 14 } } } }
+                }));
+            }
+
+            const clockLabelsUnsorted = Object.keys(schemeData.shot_clock);
+            if (clockLabelsUnsorted.length > 0) {
+                const segmentOrder = ['22-30 sec', '11-21 sec', '6-10 sec', '0-5 sec'];
+                const clockLabels = clockLabelsUnsorted.sort((a, b) => {
+                    const indexA = segmentOrder.indexOf(a); const indexB = segmentOrder.indexOf(b);
+                    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+                    if (indexA !== -1) return -1;
+                    if (indexB !== -1) return 1;
+                    return a.localeCompare(b);
+                });
+                
+                const clockData = clockLabels.map(label => schemeData.shot_clock[label]);
+                const blueShades = { '22-30 sec': '#1e3a8a', '11-21 sec': '#3b82f6', '6-10 sec': '#60a5fa', '0-5 sec': '#93c5fd' };
+                const clockColors = clockLabels.map(label => blueShades[label] || '#667eea');
+                
+                allCharts.push(new Chart(document.getElementById(`${schemeLower}_clock`), {
+                    type: 'bar', data: { labels: clockLabels, datasets: [{ label: 'Count', data: clockData, backgroundColor: clockColors, borderColor: clockColors, borderWidth: 2 }] },
+                    options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Shot Clock', font: { size: 14 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+                }));
+            }
+
+            const typeLabels = Object.keys(schemeData.shot_type);
+            const typeData = Object.values(schemeData.shot_type);
+            
+            if (typeLabels.length > 0) {
+                allCharts.push(new Chart(document.getElementById(`${schemeLower}_type`), {
+                    type: 'pie', data: { labels: typeLabels, datasets: [{ data: typeData, backgroundColor: ['#FF928B', '#A4DEF9', '#CFBAE1', '#C59FC9'], borderWidth: 2 }] },
+                    options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Shot Type', font: { size: 14 } } } }
+                }));
+            }
+        }
+
+        function renderLineupAnalysis(lineups, pressData, primaryDefenderData) {
+            const container = document.getElementById('schemeDetails');
+            if (lineups.Blizz && Object.keys(lineups.Blizz).length > 0) {
+                const blizzSection = document.createElement('div');
+                blizzSection.className = 'scheme-section blizz';
+                blizzSection.innerHTML = '<h3 style="border-color: #FF928B; color: #FF928B;">Blizz Lineups</h3>';
+                blizzSection.appendChild(createLineupTable(lineups.Blizz));
+                container.appendChild(blizzSection);
+            }
+            
+            if (lineups.Texas && Object.keys(lineups.Texas).length > 0) {
+                const texasSection = document.createElement('div');
+                texasSection.className = 'scheme-section texas';
+                texasSection.innerHTML = '<h3 style="border-color: #A4DEF9; color: #A4DEF9;">Texas Lineups</h3>';
+                texasSection.appendChild(createLineupTable(lineups.Texas));
+                container.appendChild(texasSection);
+            }
+            
+            // Add Primary Defender section as its own separate section
+            if (primaryDefenderData && Object.keys(primaryDefenderData).length > 0) {
+                const defenderSection = document.createElement('div');
+                defenderSection.className = 'scheme-section texas';
+                defenderSection.innerHTML = '<h3 style="border-color: #A4DEF9; color: #A4DEF9;">Primary Defender Stats</h3>';
+                defenderSection.appendChild(createPrimaryDefenderTable(primaryDefenderData));
+                container.appendChild(defenderSection);
+            }
+        }
+
+        function createPrimaryDefenderTable(defenderData) {
+            const table = document.createElement('table');
+            table.style.width = '100%';
+            table.style.borderCollapse = 'collapse';
+            table.style.marginTop = '10px';
+            
+            const thead = document.createElement('thead');
+            thead.innerHTML = `<tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                <th style="padding: 12px; text-align: left; font-size: 12px; text-transform: uppercase; color: #666;">Player</th>
+                <th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">Poss</th>
+                <th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">Pts Allowed</th>
+                <th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">PPP</th>
+                <th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">FGM-FGA</th>
+                <th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">FG%</th>
+                <th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">3FGM-3FGA</th>
+                <th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">3P%</th>
+            </tr>`;
+            table.appendChild(thead);
+            
+            const tbody = document.createElement('tbody');
+            const sortedDefenders = Object.entries(defenderData).sort((a, b) => b[1].possessions - a[1].possessions);
+            
+            sortedDefenders.forEach(([player, data], index) => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid #dee2e6';
+                if (index % 2 === 0) { row.style.background = '#f8f9fa'; }
+                
+                row.innerHTML = `
+                    <td style="padding: 12px; font-size: 13px; font-weight: 600;">${player}</td>
+                    <td style="padding: 12px; text-align: center; font-weight: bold;">${data.possessions}</td>
+                    <td style="padding: 12px; text-align: center; font-weight: bold;">${data.points}</td>
+                    <td style="padding: 12px; text-align: center;">${data.ppp}</td>
+                    <td style="padding: 12px; text-align: center; font-size: 13px;">${data.fgm}-${data.fga}</td>
+                    <td style="padding: 12px; text-align: center;">${data.fg_pct}%</td>
+                    <td style="padding: 12px; text-align: center; font-size: 13px;">${data.fg3m}-${data.fg3a}</td>
+                    <td style="padding: 12px; text-align: center;">${data.fg3_pct}%</td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            table.appendChild(tbody);
+            return table;
+        }
+
+        function createLineupTable(lineupsData) {
+            const table = document.createElement('table');
+            table.style.width = '100%';
+            table.style.borderCollapse = 'collapse';
+            table.style.marginTop = '20px';
+            
+            const thead = document.createElement('thead');
+            thead.innerHTML = `<tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;"><th style="padding: 12px; text-align: left; font-size: 12px; text-transform: uppercase; color: #666;">Lineup</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">Poss</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">Pts</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">PPP</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">FGM-FGA</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">FG%</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">3FGM-3FGA</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">3P%</th><th style="padding: 12px; text-align: center; font-size: 12px; text-transform: uppercase; color: #666;">TOs</th></tr>`;
+            table.appendChild(thead);
+            
+            const tbody = document.createElement('tbody');
+            const sortedLineups = Object.entries(lineupsData).sort((a, b) => b[1].possessions - a[1].possessions);
+            
+            sortedLineups.forEach(([lineup, data], index) => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid #dee2e6';
+                if (index % 2 === 0) { row.style.background = '#f8f9fa'; }
+                row.innerHTML = `<td style="padding: 12px; font-size: 13px;">${lineup}</td><td style="padding: 12px; text-align: center; font-weight: bold;">${data.possessions}</td><td style="padding: 12px; text-align: center; font-weight: bold;">${data.points}</td><td style="padding: 12px; text-align: center;">${data.ppp}</td><td style="padding: 12px; text-align: center; font-size: 13px;">${data.fgm}-${data.fga}</td><td style="padding: 12px; text-align: center;">${data.fg_pct}%</td><td style="padding: 12px; text-align: center; font-size: 13px;">${data.fg3m}-${data.fg3a}</td><td style="padding: 12px; text-align: center;">${data.fg3_pct}%</td><td style="padding: 12px; text-align: center;">${data.turnovers_forced}</td>`;
+                tbody.appendChild(row);
+            });
+            
+            table.appendChild(tbody);
+            return table;
+        }
+
+        function renderOffensiveAnalysis(offensiveByShotClock, offensiveByShotType, offensiveByPlayCall, offensiveByBlobSlob, blobSlobRows, allFirstPlayDetails) {
+            const container = document.getElementById('offensiveAnalysis');
+            container.innerHTML = '';
+            
+            if ((!offensiveByShotClock || Object.keys(offensiveByShotClock).length === 0) && 
+                (!offensiveByShotType || Object.keys(offensiveByShotType).length === 0) &&
+                (!offensiveByPlayCall || Object.keys(offensiveByPlayCall).length === 0) &&
+                (!offensiveByBlobSlob || Object.keys(offensiveByBlobSlob).length === 0)) {
+                container.innerHTML = '<p style="text-align: center; color: #666;">No offensive data available</p>';
+                return;
+            }
+            
+            if (offensiveByShotClock && Object.keys(offensiveByShotClock).length > 0) {
+                renderOffensiveSection(container, offensiveByShotClock, 'Shot Clock', 'shotClock', 'shot', null, null, offensiveByPlayCall);
+            }
+            
+            if (offensiveByShotType && Object.keys(offensiveByShotType).length > 0) {
+                renderOffensiveSection(container, offensiveByShotType, 'Shot Type', 'shotType', 'shot', null, null, offensiveByPlayCall);
+            }
+            
+            if (offensiveByPlayCall && Object.keys(offensiveByPlayCall).length > 0) {
+                renderOffensiveSection(container, offensiveByPlayCall, 'Play Call', 'playCall', 'possession', offensiveByBlobSlob, blobSlobRows, offensiveByPlayCall, allFirstPlayDetails);
+            }
+            
+            if (offensiveByBlobSlob && Object.keys(offensiveByBlobSlob).length > 0) {
+                // BLOB/SLOB section is now rendered within playCall section above
+            }
+        }
+
+        function renderOffensiveSection(container, offensiveData, sectionTitle, idPrefix, dataType, offensiveByBlobSlob = null, blobSlobRows = null, offensiveByPlayCall = null, allFirstPlayDetails = null) {
+            const section = document.createElement('div');
+            section.className = 'chart-container';
+            section.innerHTML = `<h3 style="margin-top: 0;">${sectionTitle} Efficiency</h3>`;
+            
+            const chartContainer = document.createElement('div');
+            chartContainer.style.marginBottom = '30px';
+            chartContainer.innerHTML = `<canvas id="${idPrefix}FrequencyChart"></canvas>`;
+            section.appendChild(chartContainer);
+            
+            let sortedSegments;
+            if (idPrefix === 'shotClock') {
+                const segmentOrder = ['22-30 sec', '11-21 sec', '6-10 sec', '0-5 sec'];
+                sortedSegments = Object.keys(offensiveData).sort((a, b) => {
+                    const indexA = segmentOrder.indexOf(a);
+                    const indexB = segmentOrder.indexOf(b);
+                    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+                    if (indexA !== -1) return -1;
+                    if (indexB !== -1) return 1;
+                    return a.localeCompare(b);
+                });
+                
+                const blueShades = { '22-30 sec': '#1e3a8a', '11-21 sec': '#3b82f6', '6-10 sec': '#60a5fa', '0-5 sec': '#93c5fd' };
+                var segmentColors = sortedSegments.map(seg => blueShades[seg] || '#667eea');
+            } else if (idPrefix === 'playCall') {
+                sortedSegments = Object.keys(offensiveData).sort((a, b) => offensiveData[b].possessions - offensiveData[a].possessions);
+                // Palette 4: Earthy & Warm
+                const colorPalette = ['#d62828', '#f77f00', '#fcbf49', '#003049', '#57cc99', '#80b918', '#c9184a', '#ff9b85', '#6a4c93', '#1b998b', '#e76f51', '#2a9d8f', '#90a955', '#bc6c25', '#264653'];
+                var segmentColors = sortedSegments.map((seg, idx) => colorPalette[idx % colorPalette.length]);
+            } else {
+                sortedSegments = Object.keys(offensiveData).sort((a, b) => offensiveData[b].shots - offensiveData[a].shots);
+                var segmentColors = '#667eea';
+            }
+            
+            container.appendChild(section);
+            
+            const labels = sortedSegments;
+            const counts = dataType === 'shot' ? sortedSegments.map(seg => offensiveData[seg].shots) : sortedSegments.map(seg => offensiveData[seg].possessions);
+            const yAxisLabel = dataType === 'shot' ? 'Shots' : 'Possessions';
+            
+            allCharts.push(new Chart(document.getElementById(`${idPrefix}FrequencyChart`), {
+                type: 'bar',
+                data: { labels: labels, datasets: [{ label: yAxisLabel, data: counts, backgroundColor: segmentColors, borderColor: segmentColors, borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: `${dataType === 'shot' ? 'Shot' : 'Possession'} Frequency by ${sectionTitle}`, font: { size: 18 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 5 }, title: { display: true, text: yAxisLabel } }, x: { title: { display: true, text: sectionTitle } } } }
+            }));
+            
+            // Create stats table
+            const tableSection = document.createElement('div');
+            tableSection.className = 'chart-container';
+            tableSection.innerHTML = `<h3 style="margin-top: 0;">${sectionTitle} Efficiency Breakdown</h3>`;
+            
+            const table = document.createElement('table');
+            table.style.width = '100%';
+            table.style.borderCollapse = 'collapse';
+            table.style.marginTop = '20px';
+            
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            headerRow.style.background = '#f8f9fa';
+            headerRow.style.borderBottom = '2px solid #dee2e6';
+            
+            let headers = [];
+            if (dataType === 'shot') {
+                headers = [sectionTitle, '# Shots', 'PTS', 'PPS', 'FGM-FGA', 'FG%', '3FGM-3FGA', '3P%'];
+            } else {
+                headers = [sectionTitle, 'Poss', 'PTS', 'PPP', 'FGM-FGA', 'FG%', '3FGM-3FGA', '3P%', '3P-R', 'TO', 'TO%'];
+            }
+            
+            let sortDirection = {};
+            headers.forEach((header, colIndex) => {
+                sortDirection[colIndex] = 'asc';
+            });
+            
+            const tableData = sortedSegments.map(segment => ({ segment: segment, data: offensiveData[segment] }));
+            const tbody = document.createElement('tbody');
+            
+            function renderTableBody() {
+                tbody.innerHTML = '';
+                tableData.forEach((item, index) => {
+                    const row = document.createElement('tr');
+                    row.style.borderBottom = '1px solid #dee2e6';
+                    if (index % 2 === 0) { row.style.background = '#f8f9fa'; }
+                    
+                    if (dataType === 'shot') {
+                        row.innerHTML = `<td style="padding: 12px; font-weight: bold;">${item.segment}</td><td style="padding: 12px; text-align: center;">${item.data.shots}</td><td style="padding: 12px; text-align: center; font-weight: bold;">${item.data.points}</td><td style="padding: 12px; text-align: center;">${item.data.pps}</td><td style="padding: 12px; text-align: center; font-size: 13px;">${item.data.fgm}-${item.data.fga}</td><td style="padding: 12px; text-align: center;">${item.data.fg_pct}%</td><td style="padding: 12px; text-align: center; font-size: 13px;">${item.data.fg3m}-${item.data.fg3a}</td><td style="padding: 12px; text-align: center;">${item.data.fg3_pct}%</td>`;
+                    } else {
+                        row.innerHTML = `<td style="padding: 12px; font-weight: bold;">${item.segment}</td><td style="padding: 12px; text-align: center;">${item.data.possessions}</td><td style="padding: 12px; text-align: center; font-weight: bold;">${item.data.points}</td><td style="padding: 12px; text-align: center;">${item.data.ppp}</td><td style="padding: 12px; text-align: center; font-size: 13px;">${item.data.fgm}-${item.data.fga}</td><td style="padding: 12px; text-align: center;">${item.data.fg_pct}%</td><td style="padding: 12px; text-align: center; font-size: 13px;">${item.data.fg3m}-${item.data.fg3a}</td><td style="padding: 12px; text-align: center;">${item.data.fg3_pct}%</td><td style="padding: 12px; text-align: center;">${item.data.three_point_rate}%</td><td style="padding: 12px; text-align: center;">${item.data.turnovers}</td><td style="padding: 12px; text-align: center;">${item.data.to_pct}%</td>`;
+                    }
+                    tbody.appendChild(row);
+                });
+            }
+            
+            headers.forEach((header, colIndex) => {
+                const th = document.createElement('th');
+                th.style.padding = '12px';
+                th.style.textAlign = colIndex === 0 ? 'left' : 'center';
+                th.style.fontSize = '12px';
+                th.style.textTransform = 'uppercase';
+                th.style.color = '#666';
+                th.style.cursor = 'pointer';
+                th.style.userSelect = 'none';
+                th.style.position = 'relative';
+                th.style.transition = 'background 0.2s';
+                th.innerHTML = `${header} <span style="font-size: 10px;">▼</span>`;
+                
+                th.addEventListener('mouseenter', function() {
+                    this.style.background = '#e9ecef';
+                });
+                
+                th.addEventListener('mouseleave', function() {
+                    this.style.background = 'transparent';
+                });
+                
+                th.addEventListener('click', function() {
+                    const direction = sortDirection[colIndex];
+                    
+                    // Sort the data
+                    tableData.sort((a, b) => {
+                        let valA, valB;
+                        
+                        if (colIndex === 0) {
+                            valA = a.segment.toLowerCase();
+                            valB = b.segment.toLowerCase();
+                            if (direction === 'asc') return valA > valB ? 1 : -1;
+                            return valA < valB ? 1 : -1;
+                        }
+                        
+                        // Get numeric values based on column
+                        if (dataType === 'shot') {
+                            const cols = ['segment', 'shots', 'points', 'pps', 'fgm', 'fg_pct', 'fg3m', 'fg3_pct'];
+                            const key = cols[colIndex];
+                            valA = parseFloat(a.data[key]) || 0;
+                            valB = parseFloat(b.data[key]) || 0;
+                        } else {
+                            const cols = ['segment', 'possessions', 'points', 'ppp', 'fgm', 'fg_pct', 'fg3m', 'fg3_pct', 'three_point_rate', 'turnovers', 'to_pct'];
+                            const key = cols[colIndex];
+                            valA = parseFloat(a.data[key]) || 0;
+                            valB = parseFloat(b.data[key]) || 0;
+                        }
+                        
+                        if (direction === 'asc') return valA - valB;
+                        return valB - valA;
+                    });
+                    
+                    // Toggle direction
+                    sortDirection[colIndex] = direction === 'asc' ? 'desc' : 'asc';
+                    
+                    // Update arrow indicators
+                    headerRow.querySelectorAll('th').forEach((h, i) => {
+                        const arrow = h.querySelector('span');
+                        if (i === colIndex) {
+                            arrow.textContent = sortDirection[colIndex] === 'asc' ? '▼' : '▲';
+                            h.style.fontWeight = 'bold';
+                        } else {
+                            arrow.textContent = '▼';
+                            h.style.fontWeight = 'normal';
+                        }
+                    });
+                    
+                    renderTableBody();
+                });
+                
+                headerRow.appendChild(th);
+            });
+            
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+            table.appendChild(tbody);
+            
+            renderTableBody();
+            tableSection.appendChild(table);
+            container.appendChild(tableSection);
+            
+            // Add Comprehensive Play Breakdown (for Play Calls and BLOB/SLOB)
+            if (idPrefix === 'playCall' || idPrefix === 'blobSlob') {
+                const playSelector = document.createElement('div');
+                playSelector.className = 'chart-container';
+                playSelector.style.marginTop = '30px';
+                playSelector.innerHTML = `<h3 style="margin-top: 0;">${idPrefix === 'playCall' ? 'Play' : 'BLOB/SLOB'} Breakdown</h3>`;
+                
+                const selectorDiv = document.createElement('div');
+                selectorDiv.style.marginBottom = '20px';
+                
+                const label = document.createElement('label');
+                label.textContent = 'Select a Play: ';
+                label.style.fontWeight = 'bold';
+                label.style.marginRight = '10px';
+                label.style.fontSize = '16px';
+                
+                const select = document.createElement('select');
+                select.style.padding = '12px 20px';
+                select.style.fontSize = '16px';
+                select.style.borderRadius = '6px';
+                select.style.border = '2px solid #667eea';
+                select.style.cursor = 'pointer';
+                select.style.minWidth = '250px';
+                select.style.background = 'white';
+                
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = '-- Choose a play --';
+                select.appendChild(defaultOption);
+                
+                sortedSegments.forEach(playName => {
+                    const option = document.createElement('option');
+                    option.value = playName;
+                    option.textContent = playName;
+                    select.appendChild(option);
+                });
+                
+                const playDetailsContainer = document.createElement('div');
+                playDetailsContainer.style.marginTop = '20px';
+                
+                select.addEventListener('change', function() {
+                    const selectedPlay = this.value;
+                    playDetailsContainer.innerHTML = '';
+                    if (selectedPlay && offensiveData[selectedPlay]) {
+                        displayPlayDetails(selectedPlay, offensiveData[selectedPlay], playDetailsContainer);
+                    }
+                });
+                
+                selectorDiv.appendChild(label);
+                selectorDiv.appendChild(select);
+                playSelector.appendChild(selectorDiv);
+                playSelector.appendChild(playDetailsContainer);
+                
+                container.appendChild(playSelector);
+            }
+            
+            // Add BLOB/SLOB section after Play Call (separate section)
+            if (idPrefix === 'playCall' && offensiveByBlobSlob && Object.keys(offensiveByBlobSlob).length > 0 && blobSlobRows) {
+                // Create BLOB/SLOB Possession Frequency Chart
+                const blobSlobSection = document.createElement('div');
+                blobSlobSection.className = 'chart-container';
+                blobSlobSection.style.marginTop = '40px';
+                
+                const blobSlobHeaderDiv = document.createElement('div');
+                blobSlobHeaderDiv.style.display = 'flex';
+                blobSlobHeaderDiv.style.justifyContent = 'space-between';
+                blobSlobHeaderDiv.style.alignItems = 'center';
+                blobSlobHeaderDiv.style.marginBottom = '20px';
+                
+                const blobSlobTitle = document.createElement('h3');
+                blobSlobTitle.style.margin = '0';
+                blobSlobTitle.textContent = 'BLOB/SLOB Play Call Efficiency';
+                
+                // Create toggle container
+                const toggleContainer = document.createElement('div');
+                toggleContainer.style.display = 'flex';
+                toggleContainer.style.alignItems = 'center';
+                toggleContainer.style.gap = '10px';
+                
+                const toggleLabel = document.createElement('label');
+                toggleLabel.style.fontSize = '14px';
+                toggleLabel.style.color = '#666';
+                toggleLabel.textContent = 'Primary Actions Only:';
+                
+                const toggleSwitch = document.createElement('label');
+                toggleSwitch.style.position = 'relative';
+                toggleSwitch.style.display = 'inline-block';
+                toggleSwitch.style.width = '50px';
+                toggleSwitch.style.height = '24px';
+                toggleSwitch.style.cursor = 'pointer';
+                
+                const toggleInput = document.createElement('input');
+                toggleInput.type = 'checkbox';
+                toggleInput.style.opacity = '0';
+                toggleInput.style.width = '0';
+                toggleInput.style.height = '0';
+                
+                const toggleSlider = document.createElement('span');
+                toggleSlider.style.position = 'absolute';
+                toggleSlider.style.cursor = 'pointer';
+                toggleSlider.style.top = '0';
+                toggleSlider.style.left = '0';
+                toggleSlider.style.right = '0';
+                toggleSlider.style.bottom = '0';
+                toggleSlider.style.backgroundColor = '#ccc';
+                toggleSlider.style.transition = '0.4s';
+                toggleSlider.style.borderRadius = '24px';
+                
+                const toggleButton = document.createElement('span');
+                toggleButton.style.position = 'absolute';
+                toggleButton.style.content = '';
+                toggleButton.style.height = '18px';
+                toggleButton.style.width = '18px';
+                toggleButton.style.left = '3px';
+                toggleButton.style.bottom = '3px';
+                toggleButton.style.backgroundColor = 'white';
+                toggleButton.style.transition = '0.4s';
+                toggleButton.style.borderRadius = '50%';
+                
+                toggleSlider.appendChild(toggleButton);
+                toggleSwitch.appendChild(toggleInput);
+                toggleSwitch.appendChild(toggleSlider);
+                toggleContainer.appendChild(toggleLabel);
+                toggleContainer.appendChild(toggleSwitch);
+                
+                blobSlobHeaderDiv.appendChild(blobSlobTitle);
+                blobSlobHeaderDiv.appendChild(toggleContainer);
+                blobSlobSection.appendChild(blobSlobHeaderDiv);
+                
+                // Create containers for chart and table that will be updated
+                const blobSlobChartContainer = document.createElement('div');
+                blobSlobChartContainer.style.marginBottom = '20px';
+                blobSlobChartContainer.id = 'blobSlobChartContainer';
+                blobSlobSection.appendChild(blobSlobChartContainer);
+                
+                const blobSlobTableContainer = document.createElement('div');
+                blobSlobTableContainer.id = 'blobSlobTableContainer';
+                blobSlobSection.appendChild(blobSlobTableContainer);
+                
+                container.appendChild(blobSlobSection);
+                
+                // Function to render BLOB/SLOB data
+                function renderBlobSlobData(primaryOnly) {
+                    // Process data based on filter
+                    const filteredBlobSlobData = processBlobSlobData(blobSlobRows, primaryOnly);
+                    
+                    // Clear existing content
+                    blobSlobChartContainer.innerHTML = '';
+                    blobSlobTableContainer.innerHTML = '';
+                    
+                    if (Object.keys(filteredBlobSlobData).length === 0) {
+                        blobSlobChartContainer.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No data available for this filter.</p>';
+                        return;
+                    }
+                    
+                    // Create canvas for chart
+                    const blobSlobCanvas = document.createElement('canvas');
+                    blobSlobCanvas.id = 'blobSlobFrequencyChart_' + (primaryOnly ? 'primary' : 'all');
+                    blobSlobChartContainer.appendChild(blobSlobCanvas);
+                    
+                    // Sort BLOB/SLOB plays by possessions
+                    const sortedBlobSlob = Object.keys(filteredBlobSlobData).sort((a, b) => filteredBlobSlobData[b].possessions - filteredBlobSlobData[a].possessions);
+                    
+                    // Use Palette 4 colors
+                    const colorPalette = ['#d62828', '#f77f00', '#fcbf49', '#003049', '#57cc99', '#80b918', '#c9184a', '#ff9b85', '#6a4c93', '#1b998b', '#e76f51', '#2a9d8f', '#90a955', '#bc6c25', '#264653'];
+                    const blobSlobColors = sortedBlobSlob.map((seg, idx) => colorPalette[idx % colorPalette.length]);
+                    
+                    const labels = sortedBlobSlob;
+                    const counts = sortedBlobSlob.map(play => filteredBlobSlobData[play].possessions);
+                    
+                    allCharts.push(new Chart(blobSlobCanvas, {
+                        type: 'bar',
+                        data: { labels: labels, datasets: [{ label: 'Possessions', data: counts, backgroundColor: blobSlobColors, borderColor: blobSlobColors, borderWidth: 2 }] },
+                        options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'BLOB/SLOB Possession Frequency' + (primaryOnly ? ' (Primary Actions)' : ''), font: { size: 18 } }, legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 5 }, title: { display: true, text: 'Possessions' } }, x: { title: { display: true, text: 'Play Call' } } } }
+                    }));
+                    
+                    // Create BLOB/SLOB Efficiency Breakdown Table
+                    const blobSlobTableSection = document.createElement('div');
+                    blobSlobTableSection.className = 'chart-container';
+                    blobSlobTableSection.innerHTML = '<h3 style="margin-top: 0;">BLOB/SLOB Efficiency Breakdown' + (primaryOnly ? ' (Primary Actions)' : '') + '</h3>';
+                    
+                    const blobSlobTable = document.createElement('table');
+                    blobSlobTable.style.width = '100%';
+                    blobSlobTable.style.borderCollapse = 'collapse';
+                    blobSlobTable.style.marginTop = '20px';
+                    
+                    const blobSlobThead = document.createElement('thead');
+                    const blobSlobHeaderRow = document.createElement('tr');
+                    blobSlobHeaderRow.style.background = '#f8f9fa';
+                    blobSlobHeaderRow.style.borderBottom = '2px solid #dee2e6';
+                    
+                    const blobSlobHeaders = ['Play Call', 'Poss', 'PTS', 'PPP', 'FGM-FGA', 'FG%', '3FGM-3FGA', '3P%', '3P-R', 'FD', 'FT-R', 'TO', 'TO%'];
+                    
+                    let blobSlobSortDirection = {};
+                    blobSlobHeaders.forEach((header, colIndex) => {
+                        blobSlobSortDirection[colIndex] = 'asc';
+                    });
+                    
+                    const blobSlobTableData = sortedBlobSlob.map(play => ({ segment: play, data: filteredBlobSlobData[play] }));
+                    const blobSlobTbody = document.createElement('tbody');
+                    
+                    function renderBlobSlobTableBody() {
+                        blobSlobTbody.innerHTML = '';
+                        blobSlobTableData.forEach((item, index) => {
+                            const row = document.createElement('tr');
+                            row.style.borderBottom = '1px solid #dee2e6';
+                            if (index % 2 === 0) { row.style.background = '#f8f9fa'; }
+                            
+                            row.innerHTML = `<td style="padding: 12px; font-weight: bold;">${item.segment}</td><td style="padding: 12px; text-align: center;">${item.data.possessions}</td><td style="padding: 12px; text-align: center; font-weight: bold;">${item.data.points}</td><td style="padding: 12px; text-align: center;">${item.data.ppp}</td><td style="padding: 12px; text-align: center; font-size: 13px;">${item.data.fgm}-${item.data.fga}</td><td style="padding: 12px; text-align: center;">${item.data.fg_pct}%</td><td style="padding: 12px; text-align: center; font-size: 13px;">${item.data.fg3m}-${item.data.fg3a}</td><td style="padding: 12px; text-align: center;">${item.data.fg3_pct}%</td><td style="padding: 12px; text-align: center;">${item.data.three_point_rate}%</td><td style="padding: 12px; text-align: center;">${item.data.foulsDrawn}</td><td style="padding: 12px; text-align: center;">${item.data.ft_rate}%</td><td style="padding: 12px; text-align: center;">${item.data.turnovers}</td><td style="padding: 12px; text-align: center;">${item.data.to_pct}%</td>`;
+                            blobSlobTbody.appendChild(row);
+                        });
+                    }
+                    
+                    blobSlobHeaders.forEach((header, colIndex) => {
+                        const th = document.createElement('th');
+                        th.style.padding = '12px';
+                        th.style.textAlign = colIndex === 0 ? 'left' : 'center';
+                        th.style.fontSize = '12px';
+                        th.style.textTransform = 'uppercase';
+                        th.style.color = '#666';
+                        th.style.cursor = 'pointer';
+                        th.style.userSelect = 'none';
+                        th.style.position = 'relative';
+                        th.style.transition = 'background 0.2s';
+                        th.innerHTML = `${header} <span style="font-size: 10px;">▼</span>`;
+                        
+                        th.addEventListener('mouseenter', function() {
+                            this.style.background = '#e9ecef';
+                        });
+                        
+                        th.addEventListener('mouseleave', function() {
+                            this.style.background = 'transparent';
+                        });
+                        
+                        th.addEventListener('click', function() {
+                            const direction = blobSlobSortDirection[colIndex];
+                            
+                            // Sort the data
+                            blobSlobTableData.sort((a, b) => {
+                                let valA, valB;
+                                
+                                if (colIndex === 0) {
+                                    valA = a.segment.toLowerCase();
+                                    valB = b.segment.toLowerCase();
+                                    if (direction === 'asc') return valA > valB ? 1 : -1;
+                                    return valA < valB ? 1 : -1;
+                                }
+                                
+                                const cols = ['segment', 'possessions', 'points', 'ppp', 'fgm', 'fg_pct', 'fg3m', 'fg3_pct', 'three_point_rate', 'foulsDrawn', 'ft_rate', 'turnovers', 'to_pct'];
+                                const key = cols[colIndex];
+                                valA = parseFloat(a.data[key]) || 0;
+                                valB = parseFloat(b.data[key]) || 0;
+                                
+                                if (direction === 'asc') return valA - valB;
+                                return valB - valA;
+                            });
+                            
+                            // Toggle direction
+                            blobSlobSortDirection[colIndex] = direction === 'asc' ? 'desc' : 'asc';
+                            
+                            // Update arrow indicators
+                            blobSlobHeaderRow.querySelectorAll('th').forEach((h, i) => {
+                                const arrow = h.querySelector('span');
+                                if (i === colIndex) {
+                                    arrow.textContent = blobSlobSortDirection[colIndex] === 'asc' ? '▼' : '▲';
+                                    h.style.fontWeight = 'bold';
+                                } else {
+                                    arrow.textContent = '▼';
+                                    h.style.fontWeight = 'normal';
+                                }
+                            });
+                            
+                            renderBlobSlobTableBody();
+                        });
+                        
+                        blobSlobHeaderRow.appendChild(th);
+                    });
+                    
+                    blobSlobThead.appendChild(blobSlobHeaderRow);
+                    blobSlobTable.appendChild(blobSlobThead);
+                    blobSlobTable.appendChild(blobSlobTbody);
+                    
+                    renderBlobSlobTableBody();
+                    blobSlobTableSection.appendChild(blobSlobTable);
+                    blobSlobTableContainer.appendChild(blobSlobTableSection);
+                }
+                
+                // Initial render with all actions
+                renderBlobSlobData(false);
+                
+                // Toggle event listener
+                toggleInput.addEventListener('change', function() {
+                    if (this.checked) {
+                        toggleSlider.style.backgroundColor = '#667eea';
+                        toggleButton.style.transform = 'translateX(26px)';
+                        renderBlobSlobData(true);
+                    } else {
+                        toggleSlider.style.backgroundColor = '#ccc';
+                        toggleButton.style.transform = 'translateX(0)';
+                        renderBlobSlobData(false);
+                    }
+                });
+                
+                // Create separate Player Usage section after BLOB/SLOB (only for Play Call section)
+                if (idPrefix === 'playCall' && offensiveByPlayCall && Object.keys(offensiveByPlayCall).length > 0) {
+                    const playerUsageSection = document.createElement('div');
+                    playerUsageSection.className = 'chart-container';
+                    playerUsageSection.style.marginTop = '40px';
+                    
+                    const usageTitle = document.createElement('h3');
+                    usageTitle.style.margin = '0 0 20px 0';
+                    usageTitle.textContent = 'Player Usage';
+                    playerUsageSection.appendChild(usageTitle);
+                    
+                    // Collect player usage from all First Play rows (offensiveByPlayCall)
+                    const playerUsage = {};
+                    let totalActions = 0;
+                    
+                    Object.keys(offensiveByPlayCall).forEach(playCall => {
+                        const playData = offensiveByPlayCall[playCall];
+                        if (playData.details) {
+                            playData.details.forEach(detail => {
+                                if (detail.playerActions) {
+                                    detail.playerActions.forEach(action => {
+                                        const player = action.player;
+                                        if (!player) return;
+                                        
+                                        if (!playerUsage[player]) {
+                                            playerUsage[player] = {
+                                                shotAttempts: 0,
+                                                foulsDrawn: 0,
+                                                turnovers: 0,
+                                                total: 0
+                                            };
+                                        }
+                                        
+                                        // Count by action type
+                                        if (action.action === 'shotAttempt') {
+                                            playerUsage[player].shotAttempts += 1;
+                                        } else if (action.action === 'foulDrawn') {
+                                            playerUsage[player].foulsDrawn += 1;
+                                        } else if (action.action === 'turnover') {
+                                            playerUsage[player].turnovers += 1;
+                                        }
+                                        
+                                        playerUsage[player].total += 1;
+                                        totalActions += 1;
+                                    });
+                                }
+                            });
+                        }
+                    });
+                    
+                    // Map player names to jersey numbers
+                    const playerToJersey = {
+                        'Rachel Mutombo': '#0',
+                        'Xamiya Walton': '#1',
+                        'Sandra Moreno': '#10',
+                        'Angelina Hodgens': '#11',
+                        'Casey Harter': '#12',
+                        'Sammy White': '#14',
+                        'Grace Sullivan': '#22',
+                        'Tayla Thomas': '#23',
+                        'DaiJa Turner': '#24',
+                        'Claire Keswick': '#3',
+                        'Amparo Lopez': '#33',
+                        'Tate Walters': '#4',
+                        'Caroline Lau': '#7',
+                        'Kat Righeimer': '#8',
+                        'Crystal Wang': '#9'
+                    };
+                    
+                    // Create usage chart if we have data
+                    if (Object.keys(playerUsage).length > 0 && totalActions > 0) {
+                        const usageChartContainer = document.createElement('div');
+                        const canvasId = 'playerUsageChart';
+                        usageChartContainer.innerHTML = `<canvas id="${canvasId}"></canvas>`;
+                        playerUsageSection.appendChild(usageChartContainer);
+                        
+                        // Append to container BEFORE creating chart
+                        container.appendChild(playerUsageSection);
+                        
+                        // Sort players by total actions (highest first)
+                        const sortedPlayers = Object.entries(playerUsage).sort((a, b) => {
+                            return b[1].total - a[1].total;
+                        });
+                        
+                        // Add jersey numbers to player labels
+                        const playerLabels = sortedPlayers.map(([player, _]) => {
+                            const jersey = playerToJersey[player] || '';
+                            return jersey ? `${jersey} ${player}` : player;
+                        });
+                        const shotAttemptsData = sortedPlayers.map(([_, data]) => ((data.shotAttempts / totalActions) * 100).toFixed(1));
+                        const foulsDrawnData = sortedPlayers.map(([_, data]) => ((data.foulsDrawn / totalActions) * 100).toFixed(1));
+                        const turnoversData = sortedPlayers.map(([_, data]) => ((data.turnovers / totalActions) * 100).toFixed(1));
+                        
+                        // Store actual counts for tooltips
+                        const shotAttemptsCount = sortedPlayers.map(([_, data]) => data.shotAttempts);
+                        const foulsDrawnCount = sortedPlayers.map(([_, data]) => data.foulsDrawn);
+                        const turnoversCount = sortedPlayers.map(([_, data]) => data.turnovers);
+                        
+                        // Verify canvas exists before creating chart
+                        const canvas = document.getElementById(canvasId);
+                        if (!canvas) {
+                            console.error('Canvas element not found:', canvasId);
+                            return;
+                        }
+                        
+                        allCharts.push(new Chart(canvas, {
+                            type: 'bar',
+                            data: {
+                                labels: playerLabels,
+                                datasets: [
+                                    {
+                                        label: 'Shot Attempt',
+                                        data: shotAttemptsData,
+                                        backgroundColor: '#667eea',
+                                        borderColor: '#667eea',
+                                        borderWidth: 1,
+                                        counts: shotAttemptsCount
+                                    },
+                                    {
+                                        label: 'Foul Drawn',
+                                        data: foulsDrawnData,
+                                        backgroundColor: '#4ecdc4',
+                                        borderColor: '#4ecdc4',
+                                        borderWidth: 1,
+                                        counts: foulsDrawnCount
+                                    },
+                                    {
+                                        label: 'Turnover',
+                                        data: turnoversData,
+                                        backgroundColor: '#ff6b6b',
+                                        borderColor: '#ff6b6b',
+                                        borderWidth: 1,
+                                        counts: turnoversCount
+                                    }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: true,
+                                plugins: {
+                                    title: {
+                                        display: true,
+                                        text: 'Player Usage in Play Calls (%)',
+                                        font: {
+                                            size: 18,
+                                            weight: 'bold'
+                                        }
+                                    },
+                                    legend: {
+                                        display: true,
+                                        position: 'top'
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function(context) {
+                                                const count = context.dataset.counts[context.dataIndex];
+                                                const percentage = context.parsed.y;
+                                                return context.dataset.label + ': ' + count + ' (' + percentage + '%)';
+                                            }
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    x: {
+                                        stacked: true,
+                                        title: {
+                                            display: true,
+                                            text: 'Player'
+                                        }
+                                    },
+                                    y: {
+                                        stacked: true,
+                                        beginAtZero: true,
+                                        title: {
+                                            display: true,
+                                            text: 'Usage Percentage'
+                                        },
+                                        ticks: {
+                                            callback: function(value) {
+                                                return value + '%';
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }));
+                    } else {
+                        // Still append section even if no chart data
+                        container.appendChild(playerUsageSection);
+                    }
+                }
+                
+                // Create Play-by-Play Log section (expandable) - after Player Usage
+                if (idPrefix === 'playCall' && offensiveByPlayCall && Object.keys(offensiveByPlayCall).length > 0) {
+                    
+                    // Map player names to jersey numbers
+                    const playerToJersey = {
+                        'Rachel Mutombo': '#0',
+                        'Xamiya Walton': '#1',
+                        'Sandra Moreno': '#10',
+                        'Angelina Hodgens': '#11',
+                        'Casey Harter': '#12',
+                        'Sammy White': '#14',
+                        'Grace Sullivan': '#22',
+                        'Tayla Thomas': '#23',
+                        'DaiJa Turner': '#24',
+                        'Claire Keswick': '#3',
+                        'Amparo Lopez': '#33',
+                        'Tate Walters': '#4',
+                        'Caroline Lau': '#7',
+                        'Kat Righeimer': '#8',
+                        'Crystal Wang': '#9'
+                    };
+                    
+                    // Collect all play-by-play data from allFirstPlayDetails (includes ALL rows)
+                    const allPlays = [];
+                    
+                    console.log('allFirstPlayDetails count:', allFirstPlayDetails ? allFirstPlayDetails.length : 0);
+                    
+                    if (allFirstPlayDetails && allFirstPlayDetails.length > 0) {
+                        allFirstPlayDetails.forEach((detail, idx) => {
+                            console.log(`Detail ${idx}:`, detail);
+                            
+                            // Get the primary player who took action
+                            let primaryPlayer = '';
+                            let resultText = '';
+                            
+                            if (detail.playerActions && detail.playerActions.length > 0) {
+                                const shotAction = detail.playerActions.find(a => a.action === 'shotAttempt');
+                                const turnoverAction = detail.playerActions.find(a => a.action === 'turnover');
+                                const foulAction = detail.playerActions.find(a => a.action === 'foulDrawn');
+                                
+                                if (shotAction) {
+                                    primaryPlayer = shotAction.player;
+                                    if (detail.fgm > 0) {
+                                        resultText = detail.fg3m > 0 ? '+3' : '+2';
+                                    } else {
+                                        resultText = detail.fg3a > 0 ? '-3' : '-2';
+                                    }
+                                    
+                                    if (foulAction && detail.playFT) {
+                                        resultText += ', Foul Drawn';
+                                    }
+                                } else if (turnoverAction) {
+                                    primaryPlayer = turnoverAction.player;
+                                    resultText = 'Turnover';
+                                } else if (foulAction) {
+                                    primaryPlayer = foulAction.player;
+                                    resultText = 'Foul Drawn';
+                                }
+                            } else {
+                                primaryPlayer = 'N/A';
+                                resultText = 'N/A';
+                            }
+                            
+                            // Process Play FT
+                            let processedPlayFT = '';
+                            let ftMakes = 0;
+                            let ftMisses = 0;
+                            
+                            if (detail.playFT && detail.playFT.trim() !== '') {
+                                const ftMatches = detail.playFT.match(/([+-]\d+)\s*FT/gi);
+                                if (ftMatches) {
+                                    ftMatches.forEach(ft => {
+                                        if (ft.startsWith('+')) {
+                                            ftMakes++;
+                                        } else {
+                                            ftMisses++;
+                                        }
+                                    });
+                                    processedPlayFT = ftMakes > 0 ? `+${ftMakes}` : `+0`;
+                                }
+                            }
+                            
+                            const play = {
+                                poss: detail.instanceNumber || 0,
+                                playCall: detail.playCall || 'N/A',
+                                player: primaryPlayer,
+                                result: resultText,
+                                playFT: processedPlayFT,
+                                shotClock: detail.shotClock || '',
+                                shotLocation: detail.shotLocation || '',
+                                shotQuality: detail.shotQuality || '',
+                                shotType: detail.shotType || '',
+                                playExecution: detail.playExecution || '',
+                                quarter: detail.quarter || 'Q1',
+                                instanceNumber: detail.instanceNumber || 0,
+                                hasMissedFT: ftMisses > 0,
+                                ftMakes: ftMakes
+                            };
+                            allPlays.push(play);
+                        });
+                    }
+                    
+                    // Sort by instance number to get chronological order
+                    allPlays.sort((a, b) => a.instanceNumber - b.instanceNumber);
+                    
+                    console.log('Total plays collected:', allPlays.length);
+                    console.log('All plays (sorted):', allPlays);
+                    
+                    const playByPlaySection = document.createElement('div');
+                    playByPlaySection.className = 'chart-container';
+                    playByPlaySection.style.marginTop = '40px';
+                    
+                    // Header with expand/collapse button
+                    const headerDiv = document.createElement('div');
+                    headerDiv.style.display = 'flex';
+                    headerDiv.style.justifyContent = 'space-between';
+                    headerDiv.style.alignItems = 'center';
+                    headerDiv.style.marginBottom = '20px';
+                    headerDiv.style.cursor = 'pointer';
+                    
+                    const playByPlayTitle = document.createElement('h3');
+                    playByPlayTitle.style.margin = '0';
+                    playByPlayTitle.textContent = 'Play-by-Play Log';
+                    
+                    const expandButton = document.createElement('button');
+                    expandButton.textContent = '▼ Expand';
+                    expandButton.style.padding = '8px 16px';
+                    expandButton.style.fontSize = '14px';
+                    expandButton.style.borderRadius = '6px';
+                    expandButton.style.border = '2px solid #667eea';
+                    expandButton.style.background = 'white';
+                    expandButton.style.color = '#667eea';
+                    expandButton.style.cursor = 'pointer';
+                    expandButton.style.fontWeight = 'bold';
+                    
+                    headerDiv.appendChild(playByPlayTitle);
+                    headerDiv.appendChild(expandButton);
+                    playByPlaySection.appendChild(headerDiv);
+                    
+                    // Content container (initially hidden)
+                    const contentContainer = document.createElement('div');
+                    contentContainer.style.display = 'none';
+                    
+                    // Quarter toggle buttons
+                    const quarterToggleContainer = document.createElement('div');
+                    quarterToggleContainer.style.display = 'flex';
+                    quarterToggleContainer.style.gap = '10px';
+                    quarterToggleContainer.style.marginBottom = '20px';
+                    quarterToggleContainer.style.flexWrap = 'wrap';
+                    
+                    const quarters = ['All', 'Q1', 'Q2', 'Q3', 'Q4'];
+                    let selectedQuarter = 'All';
+                    const quarterButtons = {};
+                    
+                    quarters.forEach((quarter) => {
+                        const btn = document.createElement('button');
+                        btn.textContent = quarter;
+                        btn.style.padding = '10px 20px';
+                        btn.style.fontSize = '14px';
+                        btn.style.borderRadius = '6px';
+                        btn.style.border = '2px solid #667eea';
+                        btn.style.cursor = 'pointer';
+                        btn.style.fontWeight = 'bold';
+                        btn.style.transition = 'all 0.3s';
+                        
+                        if (quarter === 'All') {
+                            btn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                            btn.style.color = 'white';
+                        } else {
+                            btn.style.background = 'white';
+                            btn.style.color = '#667eea';
+                        }
+                        
+                        quarterButtons[quarter] = btn;
+                        quarterToggleContainer.appendChild(btn);
+                    });
+                    
+                    contentContainer.appendChild(quarterToggleContainer);
+                    
+                    // Table container
+                    const tableContainer = document.createElement('div');
+                    tableContainer.style.overflowX = 'auto';
+                    contentContainer.appendChild(tableContainer);
+                    
+                    // Function to determine row background color
+                    function getRowColor(play) {
+                        const result = play.result;
+                        const playFT = play.playFT;
+                        const ftMakes = play.ftMakes;
+                        
+                        // Check for turnover first
+                        if (result === 'Turnover') {
+                            return '#f8d7da'; // Red for turnover
+                        }
+                        
+                        // Green: Any made field goal (+2 or +3) regardless of FTs
+                        if (result.includes('+2') || result.includes('+3')) {
+                            return '#d4edda'; // Green for made field goals
+                        }
+                        
+                        // For Foul Drawn situations, check FT makes
+                        if (result === 'Foul Drawn') {
+                            if (ftMakes === 2) {
+                                return '#d4edda'; // Green for 2/2 FT
+                            } else if (ftMakes === 1) {
+                                return '#fff3cd'; // Yellow for 1/2 FT (partial)
+                            } else {
+                                return '#ffffff'; // White for 0/2 FT
+                            }
+                        }
+                        
+                        // For missed shots with FTs
+                        if ((result.includes('-2') || result.includes('-3')) && ftMakes > 0) {
+                            return '#fff3cd'; // Yellow for missed shot but made some FTs
+                        }
+                        
+                        return '#ffffff'; // White for everything else (misses with no FT)
+                    }
+                    
+                    // Function to render table based on selected quarter
+                    function renderPlayByPlayTable(filterQuarter) {
+                        tableContainer.innerHTML = '';
+                        
+                        const filteredPlays = filterQuarter === 'All' 
+                            ? allPlays 
+                            : allPlays.filter(play => play.quarter === filterQuarter);
+                        
+                        if (filteredPlays.length === 0) {
+                            tableContainer.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No plays found for this quarter.</p>';
+                            return;
+                        }
+                        
+                        const table = document.createElement('table');
+                        table.style.width = '100%';
+                        table.style.borderCollapse = 'collapse';
+                        table.style.fontSize = '13px';
+                        
+                        // Header
+                        const thead = document.createElement('thead');
+                        const headerRow = document.createElement('tr');
+                        headerRow.style.background = '#f8f9fa';
+                        headerRow.style.borderBottom = '2px solid #dee2e6';
+                        
+                        const headers = ['Poss', 'Play Call', 'Player', 'Result', 'Play FT', 'Shot Clock', 'Shot Location', 'Shot Quality', 'Shot Type', 'Action'];
+                        
+                        headers.forEach(header => {
+                            const th = document.createElement('th');
+                            th.style.padding = '12px 8px';
+                            th.style.textAlign = 'left';
+                            th.style.fontSize = '11px';
+                            th.style.textTransform = 'uppercase';
+                            th.style.color = '#666';
+                            th.style.fontWeight = 'bold';
+                            th.textContent = header;
+                            headerRow.appendChild(th);
+                        });
+                        
+                        thead.appendChild(headerRow);
+                        table.appendChild(thead);
+                        
+                        // Body
+                        const tbody = document.createElement('tbody');
+                        
+                        filteredPlays.forEach((play) => {
+                            const row = document.createElement('tr');
+                            row.style.borderBottom = '1px solid #dee2e6';
+                            row.style.background = getRowColor(play);
+                            
+                            // Poss
+                            const possCell = document.createElement('td');
+                            possCell.style.padding = '10px 8px';
+                            possCell.style.fontWeight = 'bold';
+                            possCell.textContent = play.poss;
+                            row.appendChild(possCell);
+                            
+                            // Play Call
+                            const playCallCell = document.createElement('td');
+                            playCallCell.style.padding = '10px 8px';
+                            playCallCell.style.fontWeight = 'bold';
+                            playCallCell.textContent = play.playCall;
+                            row.appendChild(playCallCell);
+                            
+                            // Player (with jersey number)
+                            const playerCell = document.createElement('td');
+                            playerCell.style.padding = '10px 8px';
+                            const playerJersey = playerToJersey[play.player] || '';
+                            playerCell.textContent = playerJersey ? `${playerJersey} ${play.player}` : play.player;
+                            row.appendChild(playerCell);
+                            
+                            // Result
+                            const resultCell = document.createElement('td');
+                            resultCell.style.padding = '10px 8px';
+                            resultCell.style.fontWeight = 'bold';
+                            resultCell.textContent = play.result;
+                            row.appendChild(resultCell);
+                            
+                            // Play FT
+                            const ftCell = document.createElement('td');
+                            ftCell.style.padding = '10px 8px';
+                            ftCell.textContent = play.playFT;
+                            row.appendChild(ftCell);
+                            
+                            // Shot Clock
+                            const clockCell = document.createElement('td');
+                            clockCell.style.padding = '10px 8px';
+                            clockCell.textContent = play.shotClock;
+                            row.appendChild(clockCell);
+                            
+                            // Shot Location
+                            const locationCell = document.createElement('td');
+                            locationCell.style.padding = '10px 8px';
+                            locationCell.textContent = play.shotLocation;
+                            row.appendChild(locationCell);
+                            
+                            // Shot Quality
+                            const qualityCell = document.createElement('td');
+                            qualityCell.style.padding = '10px 8px';
+                            qualityCell.textContent = play.shotQuality;
+                            row.appendChild(qualityCell);
+                            
+                            // Shot Type
+                            const typeCell = document.createElement('td');
+                            typeCell.style.padding = '10px 8px';
+                            typeCell.textContent = play.shotType;
+                            row.appendChild(typeCell);
+                            
+                            // Action (Primary/Secondary)
+                            const actionCell = document.createElement('td');
+                            actionCell.style.padding = '10px 8px';
+                            actionCell.textContent = play.playExecution;
+                            row.appendChild(actionCell);
+                            
+                            tbody.appendChild(row);
+                        });
+                        
+                        table.appendChild(tbody);
+                        tableContainer.appendChild(table);
+                        
+                        // Add summary section below the table (only for specific quarters, not "All")
+                        if (filterQuarter !== 'All') {
+                            const summarySection = document.createElement('div');
+                            summarySection.style.marginTop = '30px';
+                            summarySection.style.padding = '20px';
+                            summarySection.style.background = '#f8f9fa';
+                            summarySection.style.borderRadius = '8px';
+                            summarySection.style.border = '2px solid #667eea';
+                            
+                            const summaryTitle = document.createElement('h4');
+                            summaryTitle.style.margin = '0 0 20px 0';
+                            summaryTitle.style.color = '#333';
+                            summaryTitle.style.fontSize = '18px';
+                            summaryTitle.style.borderBottom = '2px solid #667eea';
+                            summaryTitle.style.paddingBottom = '10px';
+                            summaryTitle.textContent = `${filterQuarter} Summary`;
+                            summarySection.appendChild(summaryTitle);
+                            
+                            // Calculate statistics
+                            const playCallCounts = {};
+                            const playCallPoints = {};
+                            let totalPoints = 0;
+                            let totalPossessions = filteredPlays.length;
+                            
+                            filteredPlays.forEach(play => {
+                                const playCall = play.playCall;
+                                
+                                // Skip "No Play" and N/A
+                                if (!playCall || playCall === 'N/A' || playCall === 'No Play') {
+                                    return;
+                                }
+                                
+                                // Count play calls
+                                playCallCounts[playCall] = (playCallCounts[playCall] || 0) + 1;
+                                
+                                // Initialize points if not exists
+                                if (!playCallPoints[playCall]) {
+                                    playCallPoints[playCall] = 0;
+                                }
+                                
+                                // Count field goal points
+                                if (play.result === '+2') {
+                                    playCallPoints[playCall] += 2;
+                                    totalPoints += 2;
+                                } else if (play.result === '+3') {
+                                    playCallPoints[playCall] += 3;
+                                    totalPoints += 3;
+                                } else if (play.result.includes('+2')) {
+                                    // Handle "+2, Foul Drawn" case
+                                    playCallPoints[playCall] += 2;
+                                    totalPoints += 2;
+                                } else if (play.result.includes('+3')) {
+                                    // Handle "+3, Foul Drawn" case
+                                    playCallPoints[playCall] += 3;
+                                    totalPoints += 3;
+                                }
+                                
+                                // Add FT points
+                                if (play.ftMakes > 0) {
+                                    playCallPoints[playCall] += play.ftMakes;
+                                    totalPoints += play.ftMakes;
+                                }
+                            });
+                            
+                            // Sort by frequency (descending)
+                            const sortedByFreq = Object.entries(playCallCounts).sort((a, b) => b[1] - a[1]);
+                            const sortedByPoints = Object.entries(playCallPoints).sort((a, b) => b[1] - a[1]);
+                            
+                            // Create summary grid
+                            const summaryGrid = document.createElement('div');
+                            summaryGrid.style.display = 'grid';
+                            summaryGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
+                            summaryGrid.style.gap = '20px';
+                            
+                            // Most Run Plays box (all plays, not just top 5)
+                            const mostRunBox = document.createElement('div');
+                            mostRunBox.style.background = 'white';
+                            mostRunBox.style.padding = '15px';
+                            mostRunBox.style.borderRadius = '6px';
+                            mostRunBox.style.border = '2px solid #667eea';
+                            
+                            const mostRunTitle = document.createElement('div');
+                            mostRunTitle.style.fontWeight = 'bold';
+                            mostRunTitle.style.marginBottom = '10px';
+                            mostRunTitle.style.color = '#667eea';
+                            mostRunTitle.style.fontSize = '14px';
+                            mostRunTitle.textContent = 'MOST RUN PLAYS';
+                            mostRunBox.appendChild(mostRunTitle);
+                            
+                            sortedByFreq.forEach(([playCall, count]) => {
+                                const item = document.createElement('div');
+                                item.style.display = 'flex';
+                                item.style.justifyContent = 'space-between';
+                                item.style.padding = '8px 0';
+                                item.style.borderBottom = '1px solid #e0e0e0';
+                                item.innerHTML = `<span>${playCall}</span><span style="font-weight: bold;">${count}</span>`;
+                                mostRunBox.appendChild(item);
+                            });
+                            summaryGrid.appendChild(mostRunBox);
+                            
+                            // Highest Scoring Plays box (all plays, not just top 5)
+                            const highestScoringBox = document.createElement('div');
+                            highestScoringBox.style.background = 'white';
+                            highestScoringBox.style.padding = '15px';
+                            highestScoringBox.style.borderRadius = '6px';
+                            highestScoringBox.style.border = '2px solid #4ecdc4';
+                            
+                            const highestScoringTitle = document.createElement('div');
+                            highestScoringTitle.style.fontWeight = 'bold';
+                            highestScoringTitle.style.marginBottom = '10px';
+                            highestScoringTitle.style.color = '#4ecdc4';
+                            highestScoringTitle.style.fontSize = '14px';
+                            highestScoringTitle.textContent = 'HIGHEST SCORING PLAYS';
+                            highestScoringBox.appendChild(highestScoringTitle);
+                            
+                            // Filter out plays with 0 points
+                            const sortedByPointsFiltered = sortedByPoints.filter(([playCall, points]) => points > 0);
+                            
+                            sortedByPointsFiltered.forEach(([playCall, points]) => {
+                                const item = document.createElement('div');
+                                item.style.display = 'flex';
+                                item.style.justifyContent = 'space-between';
+                                item.style.padding = '8px 0';
+                                item.style.borderBottom = '1px solid #e0e0e0';
+                                item.innerHTML = `<span>${playCall}</span><span style="font-weight: bold;">${points} PTS</span>`;
+                                highestScoringBox.appendChild(item);
+                            });
+                            summaryGrid.appendChild(highestScoringBox);
+                            
+                            // Overall Stats box
+                            const overallStatsBox = document.createElement('div');
+                            overallStatsBox.style.background = 'white';
+                            overallStatsBox.style.padding = '15px';
+                            overallStatsBox.style.borderRadius = '6px';
+                            overallStatsBox.style.border = '2px solid #f093fb';
+                            
+                            const overallStatsTitle = document.createElement('div');
+                            overallStatsTitle.style.fontWeight = 'bold';
+                            overallStatsTitle.style.marginBottom = '10px';
+                            overallStatsTitle.style.color = '#f093fb';
+                            overallStatsTitle.style.fontSize = '14px';
+                            overallStatsTitle.textContent = 'OVERALL STATS';
+                            overallStatsBox.appendChild(overallStatsTitle);
+                            
+                            const ppp = totalPossessions > 0 ? (totalPoints / totalPossessions).toFixed(2) : '0.00';
+                            
+                            const statsItems = [
+                                { label: 'Total Possessions', value: totalPossessions },
+                                { label: 'Total Points', value: totalPoints },
+                                { label: 'Points Per Possession', value: ppp }
+                            ];
+                            
+                            statsItems.forEach(stat => {
+                                const item = document.createElement('div');
+                                item.style.display = 'flex';
+                                item.style.justifyContent = 'space-between';
+                                item.style.padding = '8px 0';
+                                item.style.borderBottom = '1px solid #e0e0e0';
+                                item.innerHTML = `<span>${stat.label}</span><span style="font-weight: bold;">${stat.value}</span>`;
+                                overallStatsBox.appendChild(item);
+                            });
+                            summaryGrid.appendChild(overallStatsBox);
+                            
+                            summarySection.appendChild(summaryGrid);
+                            tableContainer.appendChild(summarySection);
+                        }
+                    }
+                    
+                    // Initial render
+                    renderPlayByPlayTable('All');
+                    
+                    // Quarter button click handlers
+                    quarters.forEach((quarter) => {
+                        quarterButtons[quarter].addEventListener('click', function() {
+                            selectedQuarter = quarter;
+                            
+                            // Update button styles
+                            quarters.forEach((q) => {
+                                if (q === quarter) {
+                                    quarterButtons[q].style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                                    quarterButtons[q].style.color = 'white';
+                                } else {
+                                    quarterButtons[q].style.background = 'white';
+                                    quarterButtons[q].style.color = '#667eea';
+                                }
+                            });
+                            
+                            renderPlayByPlayTable(quarter);
+                        });
+                    });
+                    
+                    playByPlaySection.appendChild(contentContainer);
+                    container.appendChild(playByPlaySection);
+                    
+                    // Expand/collapse functionality
+                    let isExpanded = false;
+                    headerDiv.addEventListener('click', function() {
+                        isExpanded = !isExpanded;
+                        if (isExpanded) {
+                            contentContainer.style.display = 'block';
+                            expandButton.textContent = '▲ Collapse';
+                        } else {
+                            contentContainer.style.display = 'none';
+                            expandButton.textContent = '▼ Expand';
+                        }
+                    });
+                }
+            }
+        }
+        
+        function displayPlayDetails(playName, playData, container) {
+            if (!playData.details || playData.details.length === 0) {
+                return;
+            }
+            
+            // Create main play section container
+            const playSection = document.createElement('div');
+            playSection.className = 'chart-container';
+            playSection.style.marginTop = '30px';
+            playSection.style.background = 'white';
+            playSection.style.borderLeft = '6px solid #667eea';
+            
+            // Play Header
+            const playHeader = document.createElement('h3');
+            playHeader.style.margin = '0 0 20px 0';
+            playHeader.style.color = '#333';
+            playHeader.style.fontSize = '24px';
+            playHeader.textContent = playName;
+            playSection.appendChild(playHeader);
+            
+            // Toggle Buttons
+            const toggleContainer = document.createElement('div');
+            toggleContainer.style.display = 'flex';
+            toggleContainer.style.gap = '10px';
+            toggleContainer.style.marginBottom = '20px';
+            
+            const toggleButtons = [
+                { id: 'all', label: 'All Actions', filter: null },
+                { id: 'primary', label: 'Primary Action', filter: 'Primary Action' },
+                { id: 'secondary', label: 'Secondary Action', filter: 'Secondary Action' }
+            ];
+            
+            let currentFilter = null;
+            
+            const contentContainer = document.createElement('div');
+            
+            toggleButtons.forEach((btn, index) => {
+                const button = document.createElement('button');
+                button.textContent = btn.label;
+                button.style.padding = '10px 20px';
+                button.style.fontSize = '14px';
+                button.style.borderRadius = '6px';
+                button.style.border = '2px solid #667eea';
+                button.style.cursor = 'pointer';
+                button.style.fontWeight = 'bold';
+                button.style.transition = 'all 0.3s';
+                
+                if (index === 0) {
+                    button.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    button.style.color = 'white';
+                } else {
+                    button.style.background = 'white';
+                    button.style.color = '#667eea';
+                }
+                
+                button.addEventListener('click', function() {
+                    // Update button styles
+                    toggleContainer.querySelectorAll('button').forEach(b => {
+                        b.style.background = 'white';
+                        b.style.color = '#667eea';
+                    });
+                    button.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    button.style.color = 'white';
+                    
+                    // Update filter and re-render content
+                    currentFilter = btn.filter;
+                    renderPlayContent(playName, playData, contentContainer, currentFilter);
+                });
+                
+                toggleContainer.appendChild(button);
+            });
+            
+            playSection.appendChild(toggleContainer);
+            playSection.appendChild(contentContainer);
+            
+            // Initial render with all actions
+            renderPlayContent(playName, playData, contentContainer, null);
+            
+            container.appendChild(playSection);
+        }
+        
+        function renderPlayContent(playName, playData, container, actionFilter) {
+            container.innerHTML = '';
+            
+            // Filter details based on action type
+            let filteredDetails = playData.details;
+            if (actionFilter) {
+                filteredDetails = playData.details.filter(detail => detail.playExecution === actionFilter);
+            }
+            
+            if (filteredDetails.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No data available for this action type.</p>';
+                return;
+            }
+            
+            // Recalculate stats based on filtered data
+            let filteredPossessions = filteredDetails.length;
+            let filteredPoints = 0;
+            let filteredFgm = 0;
+            let filteredFga = 0;
+            let filteredFg3m = 0;
+            let filteredFg3a = 0;
+            let filteredTurnovers = 0;
+            
+            filteredDetails.forEach(detail => {
+                filteredPoints += detail.playerPts;
+                filteredFgm += detail.fgm || 0;
+                filteredFga += detail.fga || 0;
+                filteredFg3m += detail.fg3m || 0;
+                filteredFg3a += detail.fg3a || 0;
+                filteredTurnovers += detail.turnovers || 0;
+            });
+            
+            const filteredPpp = filteredPossessions > 0 ? (filteredPoints / filteredPossessions).toFixed(3) : '0.000';
+            const filteredFgPct = filteredFga > 0 ? ((filteredFgm / filteredFga) * 100).toFixed(1) : '0.0';
+            const filteredFg3Pct = filteredFg3a > 0 ? ((filteredFg3m / filteredFg3a) * 100).toFixed(1) : '0.0';
+            const filteredThreePointRate = filteredFga > 0 ? ((filteredFg3a / filteredFga) * 100).toFixed(1) : '0.0';
+            const filteredToPct = filteredPossessions > 0 ? ((filteredTurnovers / filteredPossessions) * 100).toFixed(1) : '0.0';
+            
+            // General Stats Summary (from efficiency table)
+            const summaryGrid = document.createElement('div');
+            summaryGrid.style.display = 'grid';
+            summaryGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(100px, 1fr))';
+            summaryGrid.style.gap = '15px';
+            summaryGrid.style.marginBottom = '30px';
+            
+            // Create summary stat boxes
+            const summaryStats = [
+                { label: 'Possessions', value: filteredPossessions, highlight: true },
+                { label: 'Points', value: filteredPoints, highlight: true },
+                { label: 'PPP', value: filteredPpp, highlight: true },
+                { label: 'FGM-FGA', value: `${filteredFgm}-${filteredFga}` },
+                { label: 'FG%', value: `${filteredFgPct}%` },
+                { label: '3PM-3PA', value: `${filteredFg3m}-${filteredFg3a}` },
+                { label: '3P%', value: `${filteredFg3Pct}%` },
+                { label: '3P Rate', value: `${filteredThreePointRate}%` },
+                { label: 'TO', value: filteredTurnovers },
+                { label: 'TO%', value: `${filteredToPct}%` }
+            ];
+            
+            summaryStats.forEach(stat => {
+                const box = document.createElement('div');
+                box.className = 'stat-box';
+                if (stat.highlight) box.classList.add('highlight');
+                box.innerHTML = `
+                    <div class="label">${stat.label}</div>
+                    <div class="value">${stat.value}</div>
+                `;
+                summaryGrid.appendChild(box);
+            });
+            
+            container.appendChild(summaryGrid);
+            
+            // Aggregate detailed data
+            let playerScoring = {};
+            let shotLocations = {};
+            let shotTypes = {};
+            let shotQualities = {};
+            let shotClocks = {};
+            let totalPlayerPts = 0;
+            let totalPlayerAssists = 0;
+            let paintTouchCount = 0;
+            
+            filteredDetails.forEach(detail => {
+                // Aggregate scoring by player
+                if (detail.scoringPlayers && detail.scoringPlayers.length > 0) {
+                    detail.scoringPlayers.forEach(scorer => {
+                        playerScoring[scorer.name] = (playerScoring[scorer.name] || 0) + scorer.points;
+                    });
+                }
+                
+                const fgm = detail.fgm || 0;
+                const fga = detail.fga || 0;
+                
+                // Aggregate locations with FG tracking (exclude N/A and empty)
+                if (detail.shotLocation && detail.shotLocation !== 'N/A' && detail.shotLocation.trim() !== '') {
+                    if (!shotLocations[detail.shotLocation]) {
+                        shotLocations[detail.shotLocation] = { fgm: 0, fga: 0 };
+                    }
+                    shotLocations[detail.shotLocation].fgm += fgm;
+                    shotLocations[detail.shotLocation].fga += fga;
+                }
+                
+                // Aggregate types with FG tracking (exclude N/A and empty)
+                if (detail.shotType && detail.shotType !== 'N/A' && detail.shotType.trim() !== '') {
+                    if (!shotTypes[detail.shotType]) {
+                        shotTypes[detail.shotType] = { fgm: 0, fga: 0 };
+                    }
+                    shotTypes[detail.shotType].fgm += fgm;
+                    shotTypes[detail.shotType].fga += fga;
+                }
+                
+                // Aggregate qualities with FG tracking (exclude N/A and empty)
+                if (detail.shotQuality && detail.shotQuality !== 'N/A' && detail.shotQuality.trim() !== '') {
+                    if (!shotQualities[detail.shotQuality]) {
+                        shotQualities[detail.shotQuality] = { fgm: 0, fga: 0 };
+                    }
+                    shotQualities[detail.shotQuality].fgm += fgm;
+                    shotQualities[detail.shotQuality].fga += fga;
+                }
+                
+                // Aggregate clocks with FG tracking (exclude N/A and empty)
+                if (detail.shotClock && detail.shotClock !== 'N/A' && detail.shotClock.trim() !== '') {
+                    if (!shotClocks[detail.shotClock]) {
+                        shotClocks[detail.shotClock] = { fgm: 0, fga: 0 };
+                    }
+                    shotClocks[detail.shotClock].fgm += fgm;
+                    shotClocks[detail.shotClock].fga += fga;
+                }
+                
+                // Totals
+                totalPlayerPts += detail.playerPts;
+                totalPlayerAssists += detail.playerAssists;
+                paintTouchCount += detail.paintTouchCount || 0;
+            });
+            
+            // Key Metrics Row
+            const metricsGrid = document.createElement('div');
+            metricsGrid.style.display = 'grid';
+            metricsGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(200px, 1fr))';
+            metricsGrid.style.gap = '15px';
+            metricsGrid.style.marginBottom = '30px';
+            
+            // Player Assists Card
+            const assistsCard = document.createElement('div');
+            assistsCard.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            assistsCard.style.padding = '20px';
+            assistsCard.style.borderRadius = '8px';
+            assistsCard.style.textAlign = 'center';
+            assistsCard.style.color = 'white';
+            assistsCard.innerHTML = `
+                <div style="font-size: 12px; text-transform: uppercase; opacity: 0.9; margin-bottom: 8px;">Total Assists</div>
+                <div style="font-size: 32px; font-weight: bold;">${totalPlayerAssists}</div>
+            `;
+            metricsGrid.appendChild(assistsCard);
+            
+            // Paint Touches Card
+            const paintCard = document.createElement('div');
+            paintCard.style.background = 'linear-gradient(135deg, #4ecdc4 0%, #44a4a6 100%)';
+            paintCard.style.padding = '20px';
+            paintCard.style.borderRadius = '8px';
+            paintCard.style.textAlign = 'center';
+            paintCard.style.color = 'white';
+            paintCard.innerHTML = `
+                <div style="font-size: 12px; text-transform: uppercase; opacity: 0.9; margin-bottom: 8px;">Paint Touches</div>
+                <div style="font-size: 32px; font-weight: bold;">${paintTouchCount}</div>
+            `;
+            metricsGrid.appendChild(paintCard);
+            
+            container.appendChild(metricsGrid);
+            
+            // Player Scoring Breakdown
+            if (Object.keys(playerScoring).length > 0) {
+                const playerSection = document.createElement('div');
+                playerSection.style.marginBottom = '25px';
+                
+                const playerTitle = document.createElement('h4');
+                playerTitle.style.fontSize = '16px';
+                playerTitle.style.color = '#333';
+                playerTitle.style.marginBottom = '15px';
+                playerTitle.style.borderBottom = '2px solid #667eea';
+                playerTitle.style.paddingBottom = '8px';
+                playerTitle.textContent = 'Player Scoring';
+                playerSection.appendChild(playerTitle);
+                
+                const playerGrid = document.createElement('div');
+                playerGrid.style.display = 'grid';
+                playerGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(150px, 1fr))';
+                playerGrid.style.gap = '12px';
+                
+                // Sort players by points
+                const sortedPlayers = Object.entries(playerScoring).sort((a, b) => b[1] - a[1]);
+                
+                sortedPlayers.forEach(([player, points]) => {
+                    const playerBox = document.createElement('div');
+                    playerBox.style.background = '#f8f9fa';
+                    playerBox.style.padding = '15px';
+                    playerBox.style.borderRadius = '6px';
+                    playerBox.style.border = '2px solid #e0e0e0';
+                    playerBox.innerHTML = `
+                        <div style="font-size: 12px; color: #666; margin-bottom: 5px;">${player}</div>
+                        <div style="font-size: 24px; font-weight: bold; color: #333;">${points} pts</div>
+                    `;
+                    playerGrid.appendChild(playerBox);
+                });
+                
+                playerSection.appendChild(playerGrid);
+                container.appendChild(playerSection);
+            }
+            
+            // Detailed Breakdowns Grid
+            const breakdownsTitle = document.createElement('h4');
+            breakdownsTitle.style.fontSize = '16px';
+            breakdownsTitle.style.color = '#333';
+            breakdownsTitle.style.marginBottom = '15px';
+            breakdownsTitle.style.marginTop = '25px';
+            breakdownsTitle.style.borderBottom = '2px solid #667eea';
+            breakdownsTitle.style.paddingBottom = '8px';
+            breakdownsTitle.textContent = 'Shot Breakdown';
+            container.appendChild(breakdownsTitle);
+            
+            const breakdownGrid = document.createElement('div');
+            breakdownGrid.style.display = 'grid';
+            breakdownGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(280px, 1fr))';
+            breakdownGrid.style.gap = '20px';
+            breakdownGrid.style.marginTop = '15px';
+            
+            // Helper function to create breakdown sections
+            function createBreakdownSection(title, data, colorScheme) {
+                const section = document.createElement('div');
+                section.style.background = '#f8f9fa';
+                section.style.padding = '20px';
+                section.style.borderRadius = '8px';
+                section.style.border = `3px solid ${colorScheme}`;
+                
+                const sectionTitle = document.createElement('div');
+                sectionTitle.style.fontWeight = 'bold';
+                sectionTitle.style.marginBottom = '15px';
+                sectionTitle.style.fontSize = '14px';
+                sectionTitle.style.color = colorScheme;
+                sectionTitle.style.textTransform = 'uppercase';
+                sectionTitle.textContent = title;
+                section.appendChild(sectionTitle);
+                
+                // Sort by FGA descending (most attempts first)
+                const sortedData = Object.entries(data).sort((a, b) => b[1].fga - a[1].fga);
+                
+                sortedData.forEach(([key, stats]) => {
+                    const fgm = stats.fgm;
+                    const fga = stats.fga;
+                    const fgPct = fga > 0 ? (fgm / fga) * 100 : 0;
+                    
+                    // Determine background color based on efficiency
+                    let bgColor = '#ffffff';
+                    if (fga > 0) {
+                        if (fgPct >= 50) {
+                            bgColor = '#d4edda'; // Green for good (50%+)
+                        } else if (fgPct >= 35) {
+                            bgColor = '#fff3cd'; // Yellow for average (35-49%)
+                        } else {
+                            bgColor = '#f8d7da'; // Red for poor (<35%)
+                        }
+                    }
+                    
+                    const item = document.createElement('div');
+                    item.style.display = 'flex';
+                    item.style.justifyContent = 'space-between';
+                    item.style.alignItems = 'center';
+                    item.style.padding = '12px';
+                    item.style.fontSize = '13px';
+                    item.style.borderBottom = '1px solid #e0e0e0';
+                    item.style.background = bgColor;
+                    item.style.borderRadius = '4px';
+                    item.style.marginBottom = '8px';
+                    
+                    const keySpan = document.createElement('span');
+                    keySpan.style.color = '#333';
+                    keySpan.style.fontWeight = '600';
+                    keySpan.textContent = key;
+                    
+                    const valueContainer = document.createElement('div');
+                    valueContainer.style.textAlign = 'right';
+                    
+                    const fgSpan = document.createElement('div');
+                    fgSpan.style.fontWeight = 'bold';
+                    fgSpan.style.color = '#333';
+                    fgSpan.style.fontSize = '15px';
+                    fgSpan.textContent = `${fgm}-${fga}`;
+                    
+                    const pctSpan = document.createElement('div');
+                    pctSpan.style.fontSize = '11px';
+                    pctSpan.style.color = '#666';
+                    pctSpan.style.marginTop = '2px';
+                    pctSpan.textContent = fga > 0 ? `${fgPct.toFixed(1)}%` : 'N/A';
+                    
+                    valueContainer.appendChild(fgSpan);
+                    valueContainer.appendChild(pctSpan);
+                    
+                    item.appendChild(keySpan);
+                    item.appendChild(valueContainer);
+                    section.appendChild(item);
+                });
+                
+                return section;
+            }
+            
+            // Shot Locations
+            if (Object.keys(shotLocations).length > 0) {
+                breakdownGrid.appendChild(createBreakdownSection('Shot Locations', shotLocations, '#667eea'));
+            }
+            
+            // Shot Types
+            if (Object.keys(shotTypes).length > 0) {
+                breakdownGrid.appendChild(createBreakdownSection('Shot Types', shotTypes, '#f093fb'));
+            }
+            
+            // Shot Qualities
+            if (Object.keys(shotQualities).length > 0) {
+                breakdownGrid.appendChild(createBreakdownSection('Shot Quality', shotQualities, '#4ecdc4'));
+            }
+            
+            // Shot Clock
+            if (Object.keys(shotClocks).length > 0) {
+                breakdownGrid.appendChild(createBreakdownSection('Shot Clock', shotClocks, '#ff6b6b'));
+            }
+            
+            container.appendChild(breakdownGrid);
+        }
+    </script>
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

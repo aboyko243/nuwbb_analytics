@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Analysis Test Harness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the message box */
+        .message-box {
+            background-color: #FEE2E2;
+            color: #991B1B;
+            border: 2px solid #FCA5A5;
+        }
+        /* Tab styling */
+        .tab-button.active {
+            border-bottom-width: 3px; 
+            font-weight: bold;
+        }
+        /* Style for sortable columns */
+        .sortable-header {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+        
+        /* Player Card Styling */
+        .player-card {
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        /* Hover effect will be injected inline in JS using the dynamic team color */
+        .player-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        /* Flex basis for small screens */
+        .player-card-mobile-flex {
+            flex: 1 1 45%; /* Allows 2-3 cards per row on small screens, adjusts nicely */
+        }
+
+        .headshot-img {
+            transition: opacity 0.1s ease-in-out; 
+        }
+        
+        /* --- Scorebug Responsive Fixes --- */
+        .scorebug-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex; /* Make it a flex container */
+            align-items: stretch; /* Stretch items vertically */
+        }
+        
+        /* Restrict width and center on desktop screens (md breakpoint and up) */
+        @media (min-width: 768px) {
+            .scorebug-container {
+                max-width: 700px; /* Max width for better desktop look */
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+        
+        /* Score Sections fill space */
+        .scorebug-score-section {
+            padding: 4px 8px; /* Mobile padding */
+            flex-grow: 1; 
+            display: flex; 
+            align-items: center;
+            transition: background-color 0.3s ease; 
+        }
+        /* Clock section is fixed width and centered */
+        .scorebug-clock-section {
+            padding: 4px 8px; /* Mobile padding */
+            text-align: center;
+            background-color: #1F2937; /* Dark background */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-width: 80px; 
+            flex-shrink: 0; /* Prevents shrinking */
+        }
+
+        @media (min-width: 640px) {
+            .scorebug-score-section {
+                padding: 16px; /* sm:p-4 */
+            }
+            .scorebug-clock-section {
+                padding: 16px; /* sm:p-4 */
+                min-width: 120px; /* sm:min-w-[120px] */
+            }
+        }
+        
+        /* --- Tab Button Responsive Fixes --- */
+        .tab-button {
+            /* Tighter padding and smaller font for mobile to prevent wrapping */
+            padding: 8px 10px; 
+            font-size: 0.75rem; /* text-xs for mobile */
+        }
+        @media (min-width: 640px) {
+            .tab-button {
+                /* Larger font and padding for desktop/tablet */
+                padding: 8px 12px; 
+                font-size: 0.875rem; /* sm:text-sm */
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        /* Retained nu-gray for neutral elements, but nu-purple is now dynamic */
+                        'nu-gray': '#9D979D', 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-purple-50 font-sans min-h-screen p-4">
+
+    <!-- Updated max-width for better desktop viewing, but remains full width on mobile -->
+    <div id="dashboard-container" class="w-full max-w-7xl mx-auto bg-white shadow-xl rounded-xl p-4 sm:p-8 transition-all duration-300">
+        <p class="text-center text-nu-gray">Awaiting game ID configuration...</p>
+    </div>
+
+    <script>
+
+        function getQueryParam(paramName) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(paramName);
+        }
+
+        // --- LIVE TEST HARNESS CONFIGURATION (CHANGE THESE) ---
+        const URL_GAME_ID = getQueryParam('gameId');
+        const URL_TEAM_ID = getQueryParam('teamId');
+
+        const TEST_GAME_ID = URL_GAME_ID || "401818664"; 
+        // Remove the || "77" here so we can calculate it dynamically later
+        const TEST_TEAM_ID = URL_TEAM_ID; 
+        const TEST_DATE = "2025-11-10"; 
+        const TEST_TIME = "10:00";
+
+
+        // --------------------------------------------------------
+
+        // --- FIXED NORTHWESTERN ROSTER DATA (OVERRIDE) ---
+        const NU_ROSTER_DATA = [
+            {"name": "Caroline Lau", "espnId": "5315599", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Caroline_Lau.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Xamiya Walton", "espnId": "4429074", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Xamiya_Walton.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Tate Lash", "espnId": "4429075", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Tate_Lash.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Claire Keswick", "espnId": "4429076", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Claire_Keswick.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Sammy White", "espnId": "4429077", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Sammy_White.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Amparó Lopez", "espnId": "4429078", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Amparo_Lo_pez.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Angelina Hodgens", "espnId": "4429079", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Angelina_Hodgens.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Casey Harter", "espnId": "4429080", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Casey_Harter.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Kat Righeimer", "espnId": "4429081", "position": "G", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Kat_Righeimer.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Sandra Moreno", "espnId": "4429082", "position": "F", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Sandra_Moreno.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Crystal Fuqu Wang", "espnId": "4429083", "position": "F", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Crystal_Wang.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Grace Sullivan", "espnId": "4429084", "position": "F", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Grace_Sullivan.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Tayla Thomas", "espnId": "4429085", "position": "F", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Tayla_Thomas.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "DaiJa Turner", "espnId": "4429086", "position": "F", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_DaiJa_Turner.jpg&width=100&height=100&gravity=north&type=webp"},
+            {"name": "Rachel Mutombo", "espnId": "4429087", "position": "F", "headshotUrl": "https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Rachel_Mutombo.jpg&width=100&height=100&gravity=north&type=webp"}
+        ];
+        // -----------------------------------------------------------------
+
+
+        // --- GLOBAL GAME DATA ---
+        const GAME_DATA = {
+            "gameId": TEST_GAME_ID, 
+            "date": TEST_DATE,
+            "time": TEST_TIME, 
+            "nuTeamId": TEST_TEAM_ID, 
+            "nuIsHome": true, 
+            // These will be dynamically populated from the API
+            "homeTeam": { "name": "Team A", "logoUrl": "", "abbreviation": "A", "shortDisplayName": "A", "color": "#4E2A84" },
+            "awayTeam": { "name": "Team B", "logoUrl": "", "abbreviation": "B", "shortDisplayName": "B", "color": "#9D979D" }
+        };
+
+        // --- Global Constants & State ---
+        const QUARTER_LENGTH_SECONDS = 10 * 60; 
+        const POLLING_INTERVAL_MS = 10000; 
+        const PLAYER_HEADSHOT_BASE_URL = "https://a.espncdn.com/combiner/i?img=/i/headshots/womens-college-basketball/players/full/";
+
+        window.GLOBAL = {
+            GAME_DATA: GAME_DATA, 
+            GAME_ID: GAME_DATA.gameId,
+            NU_TEAM_ID: GAME_DATA.nuTeamId,
+            
+            // Persistent data storage structures initialized here
+            TEAM_DATA: {}, 
+            PLAYER_DATA: {}, 
+
+            // --- NEW: Fixed Roster Data Structures ---
+            NU_ROSTER_MAP: new Map(), // Map for quick lookup
+            NU_DISPLAY_ORDER: [],     // Array for fixed display order
+            // -----------------------------------------
+
+            NU_ROSTER: new Map(), 
+            PLAYER_POSITION_MAP: new Map(), 
+            NU_PLAYER_NAMES: new Set(), 
+            SELECTED_STARTERS: [], 
+            ACTIVE_PLAYERS: [], 
+            LINEUP_STATS: {},
+            POSITIONAL_STATS: {}, 
+            
+            // Arrays for box score stats
+            INDIVIDUAL_PLAYER_STATS: [], // NU Stats
+            OPP_INDIVIDUAL_PLAYER_STATS: [], // Opponent Stats
+            
+            LAST_PROCESSED_PLAY_ID: null,
+            LAST_PLAY_SUMMARY: null, 
+            LAST_PERIOD_NUM: 1, 
+            LAST_CLOCK_SECONDS: QUARTER_LENGTH_SECONDS, 
+            TEMP_SUB_CACHE: { subs_in: [], subs_out: [] },
+            CURRENT_SCORE_DATA: null,
+            
+            // Independent sort state for all tables
+            SORT_STATE: { 
+                NU: { key: 'MIN', direction: 'desc' }, 
+                OPP: { key: 'MIN', direction: 'desc' },
+                LINEUP: { key: 'plusMinus', direction: 'desc' }, // Default sort for lineps
+                POSITIONAL: { key: 'plusMinus', direction: 'desc' }
+            }
+        };
+
+        function getPlusMinusGradientStyle(plusMinusValue, maxRange = 10) {
+            const value = parseFloat(plusMinusValue);
+            
+            // Clamp the value within the defined range [-maxRange, +maxRange]
+            const clampedValue = Math.max(-maxRange, Math.min(maxRange, value));
+            
+            // Calculate the intensity factor (0 to 1)
+            const intensity = Math.abs(clampedValue) / maxRange;
+            
+            let red, green;
+
+            if (clampedValue > 0) {
+                // Positive (Green): R=220, G=245, B=220 (Light Green)
+                // We modulate the transparency using the 'intensity' factor.
+                // A lower alpha value results in a lighter color blending with the white background.
+                // We'll use a fixed light color, and just increase the alpha (opacity) based on intensity.
+                return `background-color: rgba(187, 247, 208, ${intensity * 0.8});`; // Light Green
+            } else if (clampedValue < 0) {
+                // Negative (Red): R=254, G=226, B=226 (Light Red)
+                return `background-color: rgba(254, 202, 202, ${intensity * 0.8});`; // Light Red
+            } else {
+                // Zero or non-numeric: No background color
+                return '';
+            }
+        }
+
+        // --- NEW: Map Roster Data on load ---
+        function mapNuRosterData(rosterArray) {
+            const rosterMap = new Map();
+            const displayOrder = [];
+
+            rosterArray.forEach(player => {
+                rosterMap.set(player.name, {
+                    id: player.espnId,
+                    position: player.position,
+                    headshotUrl: player.headshotUrl,
+                    isExternal: true 
+                });
+                displayOrder.push(player.name);
+            });
+
+            GLOBAL.NU_ROSTER_MAP = rosterMap;
+            GLOBAL.NU_DISPLAY_ORDER = displayOrder;
+            // Also update GLOBAL.NU_PLAYER_NAMES for quick lineup processing logic
+            GLOBAL.NU_PLAYER_NAMES = new Set(displayOrder);
+        }
+
+        // Call immediately to set up the fixed roster data and display order
+        mapNuRosterData(NU_ROSTER_DATA);
+        // ------------------------------------
+
+        // --- UTILITY FUNCTIONS ---
+        
+        function getPositionPriority(position) {
+            // Priority: G(3) > F(2) > C(1) > U(0)
+            if (position.includes('G')) return 3;
+            if (position.includes('F')) return 2;
+            if (position.includes('C')) return 1;
+            return 0; // 'U' or other
+        }
+
+        /**
+         * Sorts players primarily by position priority (G, F, C, U) and secondarily by name (alphabetical).
+         */
+        function sortPlayersByPosition(playerA, playerB) {
+            const posA = GLOBAL.PLAYER_POSITION_MAP.get(playerA) || 'U';
+            const posB = GLOBAL.PLAYER_POSITION_MAP.get(playerB) || 'U';
+
+            const priorityA = getPositionPriority(posA);
+            const priorityB = getPositionPriority(posB);
+            
+            // Sort by Priority (descending: G, F, C, U)
+            if (priorityA !== priorityB) {
+                return priorityB - priorityA;
+            }
+            
+            // Then sort alphabetically (ascending)
+            return playerA.localeCompare(playerB);
+        }
+
+        function parseClockToSeconds(clockDisplayValue) {
+            if (!clockDisplayValue) return 0;
+            const parts = clockDisplayValue.split(':');
+            const minutes = parseInt(parts[0]);
+            const seconds = parseInt(parts[1]);
+            return (minutes * 60) + seconds;
+        }
+
+        function extractPlayerName(subText) {
+            let cleanName = subText.split('subbing')[0] || subText.split('fouling')[0];
+
+            if (cleanName) {
+                cleanName = cleanName.trim().replace(/^\d+\s+/, '').trim();
+                cleanName = cleanName.replace(/\s*\([\w\s]+\)$/, '').trim();
+                cleanName = cleanName.replace(/[\s,;]+$/, '').trim(); 
+                
+                if (cleanName.includes(' ') || cleanName.includes('.')) {
+                    return cleanName;
+                }
+            }
+            return null;
+        }
+
+
+        function isNorthwesternPlayer(playerName) {
+            return GLOBAL.NU_PLAYER_NAMES.has(playerName);
+        }
+
+        /**
+         * Uses positional sort (G, F, C) then alphabetical to create a consistent lineup key.
+         */
+        function getSortedLineupKey(playerArray) {
+            // The lineup key MUST be sorted positionally (G, F, C, then alpha) 
+            // to ensure consistent grouping regardless of rendering order, as requested.
+            const sortedPlayers = [...playerArray].sort(sortPlayersByPosition);
+            return sortedPlayers.join('_');
+        }
+
+        /**
+         * Calculates the positional key (e.g., 3G-2F, 2G-2F-1C), omitting zero counts.
+         */
+        function getPositionalKey() {
+            let guardCount = 0;
+            let forwardCount = 0;
+            let centerCount = 0;
+            
+            GLOBAL.ACTIVE_PLAYERS.forEach(player => {
+                const position = GLOBAL.PLAYER_POSITION_MAP.get(player) || 'U';
+                
+                if (position.includes('G')) {
+                    guardCount++;
+                } else if (position.includes('F')) {
+                    forwardCount++;
+                } else if (position.includes('C')) {
+                    centerCount++;
+                }
+            });
+
+            // Construct the key, only including non-zero counts
+            let parts = [];
+            if (guardCount > 0) parts.push(`${guardCount}G`);
+            if (forwardCount > 0) parts.push(`${forwardCount}F`);
+            if (centerCount > 0) parts.push(`${centerCount}C`);
+            
+            // Fallback for edge case (e.g., all 5 players are 'U' or positions were not populated)
+            if (parts.length === 0 && GLOBAL.ACTIVE_PLAYERS.length === 5) {
+                 return '5U';
+            }
+            
+            return parts.join('-');
+        }
+        
+        window.showPlayerDetails = function(playerName) { /* No-op, removed feature */ }
+        window.hidePlayerDetails = function() { /* No-op, removed feature */ }
+
+        // --- CORE PBP PROCESSING FUNCTIONS ---
+        
+        function calculateTimeElapsed(play) {
+            const currentPeriod = play.period.number;
+            const currentClockSeconds = parseClockToSeconds(play.clock.displayValue);
+
+            let timeElapsedSeconds = 0;
+
+            if (currentPeriod > GLOBAL.LAST_PERIOD_NUM) {
+                timeElapsedSeconds = GLOBAL.LAST_CLOCK_SECONDS; 
+                GLOBAL.LAST_PERIOD_NUM = currentPeriod;
+                GLOBAL.LAST_CLOCK_SECONDS = QUARTER_LENGTH_SECONDS; 
+            } else if (currentPeriod === GLOBAL.LAST_PERIOD_NUM) {
+                timeElapsedSeconds = GLOBAL.LAST_CLOCK_SECONDS - currentClockSeconds;
+                GLOBAL.LAST_CLOCK_SECONDS = currentClockSeconds;
+            }
+            
+            return Math.max(0, timeElapsedSeconds); 
+        }
+
+        function updateLineupTime(seconds) {
+            if (seconds <= 0 || GLOBAL.ACTIVE_PLAYERS.length !== 5) return;
+
+            const lineupKey = GLOBAL.CURRENT_LINEUP_KEY;
+            const positionalKey = getPositionalKey(); 
+            
+            GLOBAL.LINEUP_STATS[lineupKey] = GLOBAL.LINEUP_STATS[lineupKey] || { mins: 0, ptsFor: 0, ptsAgainst: 0 };
+            GLOBAL.LINEUP_STATS[lineupKey].mins += seconds / 60; 
+
+            GLOBAL.POSITIONAL_STATS[positionalKey] = GLOBAL.POSITIONAL_STATS[positionalKey] || { mins: 0, ptsFor: 0, ptsAgainst: 0 };
+            GLOBAL.POSITIONAL_STATS[positionalKey].mins += seconds / 60; 
+        }
+
+        function handleScoring(play) {
+            if (!play.scoringPlay || !play.scoreValue || GLOBAL.ACTIVE_PLAYERS.length !== 5) return;
+
+            const teamScoredID = play.team && play.team.id ? play.team.id : null;
+            const scoreValue = play.scoreValue;
+            
+            const lineupKey = GLOBAL.CURRENT_LINEUP_KEY;
+            const positionalKey = getPositionalKey();
+
+            GLOBAL.LINEUP_STATS[lineupKey] = GLOBAL.LINEUP_STATS[lineupKey] || { mins: 0, ptsFor: 0, ptsAgainst: 0 };
+            GLOBAL.POSITIONAL_STATS[positionalKey] = GLOBAL.POSITIONAL_STATS[positionalKey] || { mins: 0, ptsFor: 0, ptsAgainst: 0 };
+
+            if (teamScoredID === null) { return; }
+
+            const isNU_Score = String(teamScoredID) === GLOBAL.NU_TEAM_ID;
+
+            if (isNU_Score) {
+                GLOBAL.LINEUP_STATS[lineupKey].ptsFor += scoreValue;
+                GLOBAL.POSITIONAL_STATS[positionalKey].ptsFor += scoreValue;
+            } else {
+                GLOBAL.LINEUP_STATS[lineupKey].ptsAgainst += scoreValue;
+                GLOBAL.POSITIONAL_STATS[positionalKey].ptsAgainst += scoreValue;
+            }
+        }
+
+        function handleSubstitution(play) {
+            if (play.team && String(play.team.id) !== GLOBAL.NU_TEAM_ID) {
+                return;
+            }
+
+            const text = play.text;
+            const playerName = extractPlayerName(text);
+            const isSubOut = text.includes("subbing out");
+            const isSubIn = text.includes("subbing in");
+            
+            if (!playerName || !isNorthwesternPlayer(playerName)) { 
+                return; 
+            }
+
+            if (isSubOut) {
+                if (GLOBAL.ACTIVE_PLAYERS.includes(playerName) && !GLOBAL.TEMP_SUB_CACHE.subs_out.includes(playerName)) {
+                    GLOBAL.TEMP_SUB_CACHE.subs_out.push(playerName);
+                }
+            } else if (isSubIn) {
+                if (!GLOBAL.ACTIVE_PLAYERS.includes(playerName) && !GLOBAL.TEMP_SUB_CACHE.subs_in.includes(playerName)) {
+                    GLOBAL.TEMP_SUB_CACHE.subs_in.push(playerName);
+                }
+            }
+
+            if (GLOBAL.TEMP_SUB_CACHE.subs_in.length > 0 && 
+                GLOBAL.TEMP_SUB_CACHE.subs_in.length === GLOBAL.TEMP_SUB_CACHE.subs_out.length) {
+                
+                let newActivePlayers = [...GLOBAL.ACTIVE_PLAYERS];
+                let isValidSwap = true;
+                
+                // 1. Remove subs_out players
+                GLOBAL.TEMP_SUB_CACHE.subs_out.forEach(playerOut => {
+                    const index = newActivePlayers.indexOf(playerOut);
+                    if (index > -1) {
+                        newActivePlayers.splice(index, 1);
+                    } else {
+                        isValidSwap = false;
+                    }
+                });
+
+                // 2. Add subs_in players
+                GLOBAL.TEMP_SUB_CACHE.subs_in.forEach(playerIn => {
+                    if (!newActivePlayers.includes(playerIn)) {
+                        newActivePlayers.push(playerIn);
+                    }
+                });
+
+                // 3. Finalize
+                if (isValidSwap && newActivePlayers.length === 5) {
+                    GLOBAL.ACTIVE_PLAYERS = newActivePlayers;
+                    // Apply positional/alphabetical sort to ACTIVE_PLAYERS for rendering
+                    GLOBAL.ACTIVE_PLAYERS.sort(sortPlayersByPosition); 
+                    GLOBAL.CURRENT_LINEUP_KEY = getSortedLineupKey(GLOBAL.ACTIVE_PLAYERS); // Lineup key is now positionally-sorted for data grouping
+                    GLOBAL.TEMP_SUB_CACHE = { subs_in: [], subs_out: [] };
+                } else {
+                    GLOBAL.TEMP_SUB_CACHE = { subs_in: [], subs_out: [] };
+                }
+            }
+        }
+
+        function getScoreData(data) {
+            const competition = data.header && data.header.competitions && data.header.competitions[0];
+            if (!competition) return null;
+
+            const nuCompetitor = competition.competitors.find(c => String(c.id) === GLOBAL.NU_TEAM_ID);
+            const oppCompetitor = competition.competitors.find(c => String(c.id) !== GLOBAL.NU_TEAM_ID);
+            
+            if (!nuCompetitor || !oppCompetitor) return null;
+            
+            const homeCompetitor = competition.competitors.find(c => c.homeAway === 'home');
+            const awayCompetitor = competition.competitors.find(c => c.homeAway === 'away');
+            
+            // 1. Update global team data with details
+            GLOBAL.GAME_DATA.nuIsHome = nuCompetitor.homeAway === 'home';
+
+            [homeCompetitor, awayCompetitor].forEach(c => {
+                const team = c.homeAway === 'home' ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+                
+                const storedTeamData = GLOBAL.TEAM_DATA[c.team.abbreviation];
+                
+                if (storedTeamData) {
+                    team.name = storedTeamData.location;
+                    team.abbreviation = storedTeamData.abbreviation;
+                    team.shortDisplayName = storedTeamData.shortDisplayName; 
+                    team.color = storedTeamData.color.startsWith('#') ? storedTeamData.color : `#${storedTeamData.color}`; 
+                    team.logoUrl = storedTeamData.logo;
+                } else {
+                    team.name = c.team.location;
+                    team.abbreviation = c.team.abbreviation;
+                    team.shortDisplayName = c.team.shortDisplayName || c.team.abbreviation; 
+                    team.logoUrl = c.team.logo;
+                    team.color = c.team.color.startsWith('#') ? c.team.color : `#${c.team.color}`; 
+                }
+            });
+
+            // 2. Return score data
+            return {
+                nuName: nuCompetitor.team.abbreviation,
+                nuScore: nuCompetitor.score,
+                oppName: oppCompetitor.team.abbreviation,
+                oppScore: oppCompetitor.score
+            };
+        }
+        
+        /**
+         * Generic function to process a team's stats block and store it in a target array.
+         */
+        function processTeamStats(statsBlock, targetArray) {
+            const labels = statsBlock.labels; 
+            const athletes = statsBlock.athletes; 
+            const processedStats = [];
+            
+            if (!athletes || !Array.isArray(athletes)) {
+                targetArray.length = 0; 
+                return;
+            }
+
+            athletes.forEach(playerStatBlock => {
+                const playerName = playerStatBlock.athlete.displayName;
+                
+                const playerStats = { name: playerName };
+                    
+                playerStatBlock.stats.forEach((statValue, index) => {
+                    const label = labels[index];
+                    playerStats[label] = statValue;
+                });
+                
+                const minPlayed = parseFloat(playerStats.MIN) || 0;
+                // Include any player that has recorded stats or is a starter
+                if (minPlayed > 0 || playerStatBlock.starter) { 
+                    processedStats.push(playerStats);
+                }
+            });
+            
+            // Overwrite the global array with the newly processed stats
+            targetArray.splice(0, targetArray.length, ...processedStats);
+        }
+
+        /**
+         * Helper function to get the calculated stats array (Lineup or Positional) sorted
+         * by the current GLOBAL.SORT_STATE for that table.
+         * This prevents the unintended re-flipping of sort direction on poll.
+         */
+        function getSortedCalculatedStatsArray(tableKey) {
+            let dataArray;
+            const state = GLOBAL.SORT_STATE[tableKey];
+
+            if (tableKey === 'LINEUP') {
+                dataArray = Object.entries(GLOBAL.LINEUP_STATS).map(([key, stats]) => {
+                    // The 'key' is already positionally sorted due to the updated getSortedLineupKey
+                    const players = key.split('_').join(', '); 
+                    const plusMinus = stats.ptsFor - stats.ptsAgainst;
+                    const minsPlayed = stats.mins.toFixed(2);
+                    return { players, minsPlayed: parseFloat(minsPlayed), ptsFor: stats.ptsFor, ptsAgainst: stats.ptsAgainst, plusMinus };
+                });
+            } else if (tableKey === 'POSITIONAL') {
+                dataArray = Object.entries(GLOBAL.POSITIONAL_STATS).map(([key, stats]) => {
+                    const positionalBreakdown = key;
+                    const plusMinus = stats.ptsFor - stats.ptsAgainst;
+                    const minsPlayed = stats.mins.toFixed(2);
+                    return { positionalBreakdown, minsPlayed: parseFloat(minsPlayed), ptsFor: stats.ptsFor, ptsAgainst: stats.ptsAgainst, plusMinus };
+                });
+            } else {
+                return [];
+            }
+            
+            // Sort logic based on current persistent state
+            const sortedData = [...dataArray].sort((a, b) => {
+                const sortKey = state.key;
+                const direction = state.direction;
+                
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+                
+                // Ensure text fields are compared as strings
+                if (sortKey === 'players' || sortKey === 'positionalBreakdown') {
+                    valA = String(valA).toLowerCase();
+                    valB = String(valB).toLowerCase();
+                }
+
+                if (valA < valB) return direction === 'asc' ? -1 : 1;
+                if (valA > valB) return direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+            
+            return sortedData;
+        }
+
+        /**
+         * Generic sorting function for individual player tables (Box Score).
+         */
+        window.sortIndividualStats = function(key, teamAbbrev, statsArray) {
+            const teamSortState = GLOBAL.SORT_STATE[teamAbbrev];
+
+            const isNumeric = key !== 'name';
+            let direction = 'desc'; 
+
+            if (teamSortState.key === key) {
+                // Toggle direction if same key is clicked
+                direction = teamSortState.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+                // Default direction for new key
+                direction = isNumeric ? 'desc' : 'asc';
+            }
+
+            const sortedStats = [...statsArray].sort((a, b) => {
+                let valA = a[key];
+                let valB = b[key];
+
+                if (isNumeric) {
+                    valA = parseFloat(valA) || 0;
+                    valB = parseFloat(valB) || 0;
+                } else {
+                    valA = String(valA).toLowerCase();
+                    valB = String(valB).toLowerCase();
+                }
+
+                if (valA < valB) return direction === 'asc' ? -1 : 1;
+                if (valA > valB) return direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+            
+            // Update the correct global array and sort state
+            if (teamAbbrev === 'NU') {
+                GLOBAL.INDIVIDUAL_PLAYER_STATS = sortedStats;
+                GLOBAL.SORT_STATE.NU = { key: key, direction: direction };
+            } else if (teamAbbrev === 'OPP') {
+                GLOBAL.OPP_INDIVIDUAL_PLAYER_STATS = sortedStats;
+                GLOBAL.SORT_STATE.OPP = { key: key, direction: direction };
+            }
+
+            // Re-render the entire table set
+            renderIndividualStatsTable(); 
+        }
+
+        /**
+         * Generic sorting function for Lineup and Positional tables, called on user click.
+         */
+        window.sortCalculatedStats = function(tableKey, sortKey) {
+            const state = GLOBAL.SORT_STATE[tableKey];
+            
+            // 1. Determine new direction and update state
+            let direction = 'desc'; 
+            if (state.key === sortKey) {
+                direction = state.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+                // Default direction: Ascending for text, Descending for numbers
+                direction = sortKey === 'players' || sortKey === 'positionalBreakdown' ? 'asc' : 'desc';
+            }
+            state.key = sortKey;
+            state.direction = direction;
+
+            // 2. Get the newly sorted array and render it
+            const sortedData = getSortedCalculatedStatsArray(tableKey);
+            
+            if (tableKey === 'LINEUP') {
+                renderLineupTable(sortedData);
+            } else if (tableKey === 'POSITIONAL') {
+                renderPositionalTable(sortedData);
+            }
+        }
+        
+        function processAllData(data) {
+            GLOBAL.CURRENT_SCORE_DATA = getScoreData(data); 
+
+            // --- PBP Processing (Lineup Stats) ---
+            const plays = data.plays;
+            if (plays) {
+                const lastProcessedPlay = GLOBAL.LAST_PROCESSED_PLAY_ID 
+                    ? plays.find(p => p.id === GLOBAL.LAST_PROCESSED_PLAY_ID) : null;
+                const lastSeqNum = lastProcessedPlay ? parseInt(lastProcessedPlay.sequenceNumber) : 0;
+                let newPlays = plays.filter(p => parseInt(p.sequenceNumber) > lastSeqNum);
+                newPlays.sort((a, b) => parseInt(a.sequenceNumber) - parseInt(b.sequenceNumber));
+
+                for (const play of newPlays) {
+                    const timeElapsedSeconds = calculateTimeElapsed(play);
+                    updateLineupTime(timeElapsedSeconds); 
+                    
+                    if (play.type && play.type.text === "Substitution") {
+                        handleSubstitution(play);
+                    }
+                    
+                    if (play.scoringPlay) {
+                        handleScoring(play);
+                    }
+                }
+
+                const sortedAllPlays = [...plays].sort((a, b) => parseInt(a.sequenceNumber) - parseInt(b.sequenceNumber));
+                const lastPlay = sortedAllPlays[sortedAllPlays.length - 1];
+
+                if (lastPlay) {
+                    GLOBAL.LAST_PROCESSED_PLAY_ID = lastPlay.id; 
+                    
+                    let periodDisplay = `Q${lastPlay.period.number}`;
+                    if (lastPlay.period.number > 4) {
+                        periodDisplay = `OT${lastPlay.period.number - 4}`;
+                    }
+
+                    GLOBAL.LAST_PLAY_SUMMARY = {
+                        text: lastPlay.text,
+                        periodDisplay: periodDisplay,
+                        clock: lastPlay.clock.displayValue
+                    };
+                    
+                    GLOBAL.LAST_PERIOD_NUM = lastPlay.period.number;
+                    GLOBAL.LAST_CLOCK_SECONDS = parseClockToSeconds(lastPlay.clock.displayValue);
+                }
+            }
+
+
+            // --- Box Score Processing (Individual Stats) ---
+            const playersData = data.boxscore && data.boxscore.players ? data.boxscore.players : null;
+            
+            if (playersData && playersData.length > 0) {
+                const nuPlayerStatsContainer = playersData.find(p => String(p.team.id) === GLOBAL.NU_TEAM_ID);
+                const oppPlayerStatsContainer = playersData.find(p => String(p.team.id) !== GLOBAL.NU_TEAM_ID);
+
+                if (nuPlayerStatsContainer && nuPlayerStatsContainer.statistics && nuPlayerStatsContainer.statistics.length > 0) {
+                    processTeamStats(nuPlayerStatsContainer.statistics[0], GLOBAL.INDIVIDUAL_PLAYER_STATS);
+                }
+                
+                if (oppPlayerStatsContainer && oppPlayerStatsContainer.statistics && oppPlayerStatsContainer.statistics.length > 0) {
+                    processTeamStats(oppPlayerStatsContainer.statistics[0], GLOBAL.OPP_INDIVIDUAL_PLAYER_STATS);
+                }
+            }
+            
+            // --- Rendering Phase: Use current persistent sort state to render the new data ---
+            updateLiveAnalysisHeader();
+            renderLineupCards(); 
+            
+            // Call render functions with the calculated and persistently sorted arrays
+            renderLineupTable(getSortedCalculatedStatsArray('LINEUP'));
+            renderPositionalTable(getSortedCalculatedStatsArray('POSITIONAL'));
+            renderIndividualStatsTable(); 
+        }
+
+
+        // --- RENDERING FUNCTIONS ---
+        
+        function getPlayerInitials(name) {
+            const parts = name.split(' ');
+            if (parts.length > 1) {
+                // Returns J. Smith -> JS
+                return parts[0][0] + parts[parts.length - 1][0];
+            }
+            return name.substring(0, 2);
+        }
+
+        function getHeadshotPlaceholder(name, teamColor) {
+            const initials = getPlayerInitials(name);
+            // Ensure the color is cleaned of '#' for the URL path
+            const cleanColor = teamColor.replace('#', ''); 
+            // Text color is always white (FFFFFF) for contrast
+            return `https://placehold.co/50x50/${cleanColor}/FFFFFF?text=${initials}`;
+        }
+
+        
+        /**
+         * UPDATED: Uses responsive classes to hide team name on mobile.
+         */
+        function updateLiveAnalysisHeader() {
+            const summary = GLOBAL.LAST_PLAY_SUMMARY;
+            const score = GLOBAL.CURRENT_SCORE_DATA;
+            const header = document.getElementById('live-analysis-header');
+
+            if (!score || !header) return;
+            
+            const nuTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+            const oppTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.awayTeam : GLOBAL.GAME_DATA.homeTeam;
+            
+            // Determine who is leading
+            const nuScore = parseInt(score.nuScore);
+            const oppScore = parseInt(score.oppScore);
+            const nuLeading = nuScore > oppScore;
+            const oppLeading = oppScore > nuScore;
+            
+            // Dynamic Colors (from GLOBAL.GAME_DATA)
+            const nuColor = nuTeam.color || '#4E2A84';
+            const oppColor = oppTeam.color || '#9D979D';
+            const nuLogo = nuTeam.logoUrl || 'https://placehold.co/40x40/4E2A84/FFFFFF?text=NU';
+            const oppLogo = oppTeam.logoUrl || 'https://placehold.co/40x40/9D979D/FFFFFF?text=OPP';
+            
+            // Use shortDisplayName
+            const nuDisplayName = nuTeam.shortDisplayName || nuTeam.abbreviation;
+            const oppDisplayName = oppTeam.shortDisplayName || oppTeam.abbreviation;
+
+            // Define light backgrounds using 10% opacity (1A suffix)
+            const nuLightBg = nuColor + '1A';
+            const oppLightBg = oppColor + '1A';
+
+            const scoreBugHtml = `
+                <div class="scorebug-container bg-white border border-gray-200">
+                    <!-- NU Team Section (Left side) -->
+                    <div class="scorebug-score-section" 
+                         style="background-color: ${nuLeading ? nuLightBg : 'white'};">
+                        <!-- Logo size adjusted for mobile -->
+                        <img src="${nuLogo}" onerror="this.onerror=null;this.src='https://placehold.co/32x32/4E2A84/FFFFFF?text=NU';" class="h-8 w-8 sm:h-10 sm:w-10 mr-1 sm:mr-3 rounded-full" alt="${nuDisplayName} Logo">
+                        
+                        <!-- TEAM NAME: Hidden on mobile (default), shown on desktop (md:block) -->
+                        <div class="flex-grow hidden md:block">
+                            <span class="text-xs sm:text-sm font-semibold text-gray-700">${nuDisplayName}</span>
+                        </div>
+                        
+                        <!-- Score size adjusted for mobile -->
+                        <span class="text-2xl sm:text-3xl font-extrabold" style="color: ${nuLeading ? nuColor : '#1F2937'};">${nuScore}</span>
+                    </div>
+
+                    <!-- Clock/Period Section (Middle) -->
+                    <div class="scorebug-clock-section">
+                        <!-- Period and Clock sizes adjusted for mobile -->
+                        <span class="text-xs sm:text-sm font-bold">${summary ? summary.periodDisplay : 'Start'}</span>
+                        <span class="text-lg sm:text-2xl font-extrabold">${summary ? summary.clock : '10:00'}</span>
+                    </div>
+
+                    <!-- Opponent Team Section (Right side) -->
+                    <div class="scorebug-score-section justify-end" 
+                         style="background-color: ${oppLeading ? oppLightBg : 'white'};">
+                        <!-- Score size adjusted for mobile -->
+                        <span class="text-2xl sm:text-3xl font-extrabold" style="color: ${oppLeading ? oppColor : '#1F2937'};">${oppScore}</span>
+                        
+                        <!-- TEAM NAME: Hidden on mobile (default), shown on desktop (md:block) -->
+                        <div class="flex-grow text-right hidden md:block">
+                            <span class="text-xs sm:text-sm font-semibold text-gray-700">${oppDisplayName}</span>
+                        </div>
+
+                        <!-- Logo size adjusted for mobile -->
+                        <img src="${oppLogo}" onerror="this.onerror=null;this.src='https://placehold.co/32x32/9D979D/FFFFFF?text=OPP';" class="h-8 w-8 sm:h-10 sm:w-10 ml-1 sm:ml-3 rounded-full" alt="${oppDisplayName} Logo">
+                    </div>
+                </div>
+            `;
+            
+            const playSummaryHtml = `
+                <div class="mt-4 p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
+                    <p class="text-sm font-medium mb-1" style="color: ${nuColor};">Last Play:</p>
+                    <div class="text-sm text-gray-700 italic">
+                        ${summary ? summary.text : 'Awaiting first play...'}
+                    </div>
+                </div>
+            `;
+
+            header.innerHTML = scoreBugHtml + playSummaryHtml;
+        }
+        
+        /**
+         * Uses responsive classes for player cards.
+         */
+        function renderLineupCards() {
+            const container = document.getElementById('lineup-status-box');
+            // ACTIVE_PLAYERS is now maintained in positionally-sorted order.
+            const players = GLOBAL.ACTIVE_PLAYERS; 
+            
+            const nuTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+            const nuColor = nuTeam.color || '#4E2A84'; // Use NU Color
+            const nuLightHover = nuColor + '10'; // 10% opacity for hover effect
+
+            const playerCardHtml = players.map(name => {
+                const player = GLOBAL.NU_ROSTER.get(name);
+                const playerId = player ? player.id : null;
+                const position = player ? player.position : 'U';
+                const initials = getPlayerInitials(name);
+                
+                // Get headshot from persistent PLAYER_DATA
+                const headshotUrl = playerId && GLOBAL.PLAYER_DATA[playerId] 
+                    ? GLOBAL.PLAYER_DATA[playerId].headshot 
+                    : `${PLAYER_HEADSHOT_BASE_URL}${playerId}.png`; 
+
+                return `
+                    <div 
+                        class="player-card player-card-mobile-flex sm:w-1/5 bg-white border border-gray-300 rounded-lg p-2 text-center flex flex-col items-center"
+                        onmouseenter="this.style.backgroundColor='${nuLightHover}';"
+                        onmouseleave="this.style.backgroundColor='white';"
+                    >
+                        <img src="${headshotUrl}" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/50x50/4E2A84/FFFFFF?text=${initials}';" 
+                             class="headshot-img h-10 w-10 rounded-full border-2 object-cover" 
+                             style="border-color: ${nuColor};"
+                             alt="${name} Headshot">
+                        <span class="text-xs font-semibold text-gray-800 truncate w-full">${name}</span>
+                        <span class="text-xs font-bold" style="color: ${nuColor};">${position}</span>
+                    </div>
+                `;
+            }).join('');
+            // Added flex-wrap and justify-between for responsive layout
+            container.innerHTML = `
+                <div class="flex flex-wrap justify-between sm:flex-nowrap gap-3 mb-4">
+                    ${playerCardHtml}
+                </div>
+            `;
+        }
+        
+        /**
+         * UPDATED: Reduced padding (px-2) for better mobile fit, kept overflow-x-auto.
+         */
+         function renderLineupTable(sortedLineups) {
+            const container = document.getElementById('lineup-stats');
+            const nuTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+            const nuColor = nuTeam.color || '#4E2A84'; 
+            const sortState = GLOBAL.SORT_STATE.LINEUP;
+            
+
+            let tableHTML = `
+                <h4 class="text-xl font-semibold mb-3" style="color: ${nuColor};">Lineup Stats</h4>
+                <div class="overflow-x-auto shadow-md rounded-lg">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="text-white" style="background-color: ${nuColor};">
+                            <tr>
+                                <th scope="col" class="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'players' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('LINEUP', 'players')">On the Court</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'minsPlayed' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('LINEUP', 'minsPlayed')">Mins</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'ptsFor' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('LINEUP', 'ptsFor')">PF</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'ptsAgainst' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('LINEUP', 'ptsAgainst')">PA</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'plusMinus' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('LINEUP', 'plusMinus')">+/-</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+            `;
+            
+            if (sortedLineups.length === 0) {
+                tableHTML += `<tr><td colspan="5" class="px-2 py-4 text-center text-gray-500">No lineup data processed yet.</td></tr>`;
+            } else {
+                sortedLineups.forEach(lineup => {
+                    
+                    // 1. New: Call the helper function to get the background style string
+                    const plusMinusStyle = getPlusMinusGradientStyle(lineup.plusMinus);
+                    
+                    // 2. Removed: The old 'plusMinusClass' calculation is no longer needed
+
+                    tableHTML += `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-2 py-4 whitespace-normal text-sm font-medium text-gray-900">${lineup.players}</td>
+                            <td class="px-2 py-4 whitespace-nowrap text-sm text-right text-gray-500">${lineup.minsPlayed.toFixed(2)}</td>
+                            <td class="px-2 py-4 whitespace-nowrap text-sm text-right text-gray-500">${lineup.ptsFor}</td>
+                            <td class="px-2 py-4 whitespace-nowrap text-sm text-right text-gray-500">${lineup.ptsAgainst}</td>
+                            
+                            <td class="px-2 py-4 whitespace-nowrap text-sm text-right font-bold text-gray-800" style="${plusMinusStyle}">
+                                ${lineup.plusMinus}
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            tableHTML += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            container.innerHTML = tableHTML;
+        }
+
+        /**
+         * UPDATED: Reduced padding (px-2) for better mobile fit, kept overflow-x-auto.
+         */
+        function renderPositionalTable(sortedPositionalStats) {
+            const container = document.getElementById('positional-breakdown');
+            const nuTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+            const nuColor = nuTeam.color || '#4E2A84'; 
+            const sortState = GLOBAL.SORT_STATE.POSITIONAL;
+            
+            let tableHTML = `
+                <h4 class="text-xl font-semibold mb-3" style="color: ${nuColor};">Positional Lineup Breakdown</h4>
+                <div class="overflow-x-auto shadow-md rounded-lg">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="text-white" style="background-color: ${nuColor};">
+                            <tr>
+                                <th scope="col" class="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'positionalBreakdown' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('POSITIONAL', 'positionalBreakdown')">Breakdown</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'minsPlayed' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('POSITIONAL', 'minsPlayed')">Mins</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'ptsFor' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('POSITIONAL', 'ptsFor')">PF</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'ptsAgainst' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('POSITIONAL', 'ptsAgainst')">PA</th>
+                                <th scope="col" class="px-2 py-3 text-right text-xs font-medium uppercase tracking-wider sortable-header ${sortState.key === 'plusMinus' ? 'font-bold' : ''}"
+                                    onclick="sortCalculatedStats('POSITIONAL', 'plusMinus')">+/-</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+            `;
+            
+            if (sortedPositionalStats.length === 0) {
+                tableHTML += `<tr><td colspan="5" class="px-2 py-4 text-center text-gray-500">No positional data processed yet.</td></tr>`;
+            } else {
+            sortedPositionalStats.forEach(stats => {
+
+                // 1. FIXED: Calculate the style using the current item: stats.plusMinus
+                const plusMinusStyle = getPlusMinusGradientStyle(stats.plusMinus);
+                
+                // 2. REMOVED: The old 'plusMinusClass' calculation is no longer needed
+                
+                tableHTML += `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-2 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${stats.positionalBreakdown}</td>
+                        <td class="px-2 py-4 whitespace-nowrap text-sm text-right text-gray-500">${stats.minsPlayed.toFixed(2)}</td>
+                        <td class="px-2 py-4 whitespace-nowrap text-sm text-right text-gray-500">${stats.ptsFor}</td>
+                        <td class="px-2 py-4 whitespace-nowrap text-sm text-right text-gray-500">${stats.ptsAgainst}</td>
+                        
+                        <td class="px-2 py-4 whitespace-nowrap text-sm text-right font-bold text-gray-800" style="${plusMinusStyle}">
+                            ${stats.plusMinus}
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+            tableHTML += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            container.innerHTML = tableHTML;
+        }
+
+        function calculateTeamTotals(statsArray) {
+        if (statsArray.length === 0) {
+            return {};
+        }
+
+        // Keys that use the "Made-Attempted" format
+        const shootingKeys = new Set(['FG', '3PT', 'FT']);
+        
+        // Get all stat keys (excluding 'name') from the first player object
+        const statKeys = Object.keys(statsArray[0]).filter(key => key !== 'name');
+        
+        // Initialize totals object. Store split values for shooting stats.
+        const totals = { name: 'TEAM TOTALS' };
+        const splitTotals = {}; // { 'FG': { made: 0, attempts: 0 }, ... }
+
+        statKeys.forEach(key => {
+            if (shootingKeys.has(key)) {
+                splitTotals[key] = { made: 0, attempts: 0 };
+            } else {
+                totals[key] = 0;
+            }
+        });
+
+        // --- Aggregate Values ---
+        statsArray.forEach(player => {
+            statKeys.forEach(key => {
+                const value = player[key];
+
+                if (shootingKeys.has(key) && typeof value === 'string' && value.includes('-')) {
+                    // Handle split shooting stats (FG, 3PT, FT)
+                    const [made, attempts] = value.split('-').map(str => parseInt(str.trim()) || 0);
+                    splitTotals[key].made += made;
+                    splitTotals[key].attempts += attempts;
+                } else if (!shootingKeys.has(key)) {
+                    // Handle single numeric stats (MIN, PTS, REB, etc.)
+                    const numericValue = parseFloat(value) || 0;
+                    totals[key] += numericValue;
+                }
+            });
+        });
+
+        // --- Final Formatting and Combining Split Totals ---
+        
+        // 1. Combine split shooting totals back into "X-Y" format
+        shootingKeys.forEach(key => {
+            if (splitTotals[key]) {
+                totals[key] = `${splitTotals[key].made}-${splitTotals[key].attempts}`;
+            }
+        });
+
+        // 2. Format all other numeric totals (e.g., '6.0' -> '6')
+        statKeys.forEach(key => {
+            const totalValue = totals[key];
+            
+            // Skip shooting stats as they are already formatted as strings
+            if (shootingKeys.has(key)) return; 
+
+            if (!isNaN(totalValue)) {
+                if (key === 'PF' || key === 'TO') {
+                    // Fouls and Turnovers: show as integer
+                    totals[key] = Math.round(totalValue).toString();
+                } else {
+                    // All other main stats (PTS, REB, AST, etc.): show as integer
+                    totals[key] = Math.round(totalValue).toString();
+                }
+            }
+        });
+
+        return totals;
+    }
+        
+        /**
+         * Renders a single team's box score table with working bi-directional sorting.
+         */
+        function renderTeamBoxScore(stats, teamDetails, teamAbbrev) {
+            const teamName = teamDetails.name;
+            const teamColor = teamDetails.color;
+            const teamSortState = GLOBAL.SORT_STATE[teamAbbrev];
+
+            if (stats.length === 0) {
+                return `
+                    <h4 class="text-xl font-semibold mb-3" style="color: ${teamColor};">${teamName} Player Stats</h4>
+                    <p class="px-6 py-4 text-center text-gray-500">No individual player data processed yet (or no player has recorded stats).</p>
+                `;
+            }
+            
+            // To ensure the table renders the currently sorted data, we sort the array here
+            // based on the current GLOBAL.SORT_STATE for this team.
+            const teamTotals = calculateTeamTotals(stats);
+            const keys = Object.keys(stats[0]).filter(key => key !== 'name'); 
+            
+            let tableHTML = `
+                <h4 class="text-xl font-semibold mb-3" style="color: ${teamColor};">${teamName} Player Stats</h4>
+                <div class="overflow-x-auto shadow-md rounded-lg">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="text-white" style="background-color: ${teamColor};">
+                            <tr>
+                                <!-- Responsive Name Column Padding: Tight on mobile, normal on small screens up -->
+                                <th scope="col" class="px-2 sm:px-3 py-3 text-left text-xs font-medium uppercase tracking-wider sortable-header ${teamSortState.key === 'name' ? 'font-bold' : ''}" 
+                                    onclick="sortIndividualStats('name', '${teamAbbrev}', GLOBAL.${teamAbbrev === 'NU' ? 'INDIVIDUAL_PLAYER_STATS' : 'OPP_INDIVIDUAL_PLAYER_STATS'})">
+                                    Player
+                                </th>
+                                ${keys.map(key => {
+                                    const isActiveSort = teamSortState.key === key;
+                                    
+                                    // Use smaller padding for tight mobile fit on stat columns
+                                    return `
+                                        <th scope="col" class="px-1 sm:px-3 py-3 text-center text-xs font-medium uppercase tracking-wider sortable-header ${isActiveSort ? 'font-bold' : ''}"
+                                            onclick="sortIndividualStats('${key}', '${teamAbbrev}', GLOBAL.${teamAbbrev === 'NU' ? 'INDIVIDUAL_PLAYER_STATS' : 'OPP_INDIVIDUAL_PLAYER_STATS'})">
+                                            ${key}
+                                        </th>
+                                    `;
+                                }).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+            `;
+
+            stats.forEach(player => {
+                const pfValue = parseInt(player.PF) || 0;
+                const isFoulTrouble = pfValue >= 4;
+                const rowClass = isFoulTrouble ? 'bg-red-50/75 hover:bg-red-100' : 'hover:bg-gray-50';
+                
+                tableHTML += `
+                    <tr class="${rowClass}">
+                        <td class="px-2 sm:px-3 py-2 whitespace-nowrap text-sm font-medium text-gray-900">${player.name}</td>
+                        ${keys.map(key => {
+                            const value = player[key];
+                            const isPF = key === 'PF';
+                            const cellClass = isPF && isFoulTrouble ? 'text-red-600 font-bold' : 'text-gray-700';
+                             // Use smaller padding for tight mobile fit on stat columns
+                            return `<td class="px-1 sm:px-3 py-2 whitespace-nowrap text-sm text-center ${cellClass}">${value}</td>`;
+                        }).join('')}
+                    </tr>
+                `;
+            });
+
+            if (Object.keys(teamTotals).length > 1) {
+                tableHTML += `
+                    <tr class="bg-gray-100 hover:bg-gray-200 border-t-2 border-gray-400">
+                        <td class="px-2 sm:px-3 py-2 whitespace-nowrap text-sm font-extrabold text-gray-900">TOTALS</td>
+                        ${keys.map(key => {
+                            const value = teamTotals[key] !== undefined ? teamTotals[key] : '';
+                            // For the split keys (e.g., FGM-FGA), the value will be 0 from the simple aggregation. 
+                            // You can explicitly make these empty or N/A. Let's make it empty/0.
+                            const displayValue = key.includes('-') ? '' : value; 
+                            return `<td class="px-1 sm:px-3 py-2 whitespace-nowrap text-sm text-center font-extrabold text-gray-800">${displayValue}</td>`;
+                        }).join('')}
+                    </tr>
+                `;
+            }
+
+            tableHTML += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            return tableHTML;
+        }
+
+        /**
+         * Renders both NU and Opponent box score tables.
+         */
+        function renderIndividualStatsTable() {
+            const container = document.getElementById('individual-stats');
+            
+            const nuTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+            const oppTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.awayTeam : GLOBAL.GAME_DATA.homeTeam;
+            
+            // Render NU Stats
+            const nuBoxScoreHtml = renderTeamBoxScore(GLOBAL.INDIVIDUAL_PLAYER_STATS, { 
+                name: `${nuTeam.name} (${nuTeam.abbreviation})`, 
+                color: nuTeam.color 
+            }, 'NU');
+
+            // Render Opponent Stats
+            const oppBoxScoreHtml = renderTeamBoxScore(GLOBAL.OPP_INDIVIDUAL_PLAYER_STATS, { 
+                name: `${oppTeam.name} (${oppTeam.abbreviation})`, 
+                color: oppTeam.color 
+            }, 'OPP');
+            
+            // Combine both with a strong visual separator
+            container.innerHTML = nuBoxScoreHtml + `<div class="mt-8 pt-8 border-t-2 border-dashed border-gray-300"></div>` + oppBoxScoreHtml;
+        }
+
+
+        // --- DASHBOARD AND FLOW CONTROL FUNCTIONS ---
+
+        function displayMessage(messageText) {
+            document.getElementById('dashboard-container').innerHTML = `
+                <div class="message-box p-6 rounded-lg text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 inline-block mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h3 class="text-xl font-bold mb-2">Dashboard Inactive</h3>
+                    <p class="text-sm">${messageText}</p>
+                    <p class="mt-4 text-xs text-gray-600">Current system time: ${new Date().toLocaleString()}</p>
+                </div>
+            `;
+        }
+        
+        function checkGameWindow(gameDate, gameTime) {
+            return true; 
+        }
+
+        function initializeDashboard(gameData) {
+            const nuTeam = gameData.nuIsHome ? gameData.homeTeam : gameData.awayTeam;
+            const oppTeam = gameData.nuIsHome ? gameData.awayTeam : gameData.homeTeam;
+            const nuColor = nuTeam.color || '#4E2A84';
+
+            const content = `
+                <div class="border-b-4 pb-4 mb-6" style="border-color: ${nuColor};">
+                    <h1 class="text-2xl font-extrabold mb-1 text-center" style="color: ${nuColor};">
+                        ${nuTeam.name} vs. ${oppTeam.name}
+                    </h1>
+                    <p class="text-sm text-gray-600 text-center">
+                        <span class="ml-4 text-sm text-green-600 font-semibold">(Live Polling Active)</span>
+                    </p>
+                </div>
+                
+                <div id="live-analysis-header" class="mb-6">
+                    </div>
+                
+                <div id="lineup-status-box" class="py-4 border-b">
+                    </div>
+                    <!-- Empty div for detail display (removed content) -->
+                    <div id="lineup-detail-display" class="hidden"></div> 
+
+                <div id="live-stats-area" class="mt-6">
+                    <div id="api-status-area" class="p-4 bg-gray-200 rounded-t-lg text-sm text-gray-700 font-semibold">API Test Status: Awaiting fetch...</div>
+
+                    <!-- Responsive Tab Buttons: Using tighter sizing from custom CSS -->
+                    <div class="flex flex-wrap border-b border-gray-300">
+                        <button class="tab-button text-gray-600 active" style="border-color: ${nuColor};" onclick="openTab('lineup-stats')">Lineups</button>
+                        <button class="tab-button text-gray-600" onclick="openTab('individual-stats')">Box Scores</button>
+                        <button class="tab-button text-gray-600" onclick="openTab('positional-breakdown')">Positional Breakdown</button>
+                    </div>
+
+                    <div id="lineup-stats" class="tab-content py-4"></div>
+                    <div id="individual-stats" class="tab-content hidden py-4"></div>
+                    <div id="positional-breakdown" class="tab-content hidden py-4"></div>
+                </div>
+            `;
+            document.getElementById('dashboard-container').innerHTML = content;
+            updateLiveAnalysisHeader(); 
+            renderLineupCards(); 
+            
+            // Initial render using default sort keys
+            renderLineupTable(getSortedCalculatedStatsArray('LINEUP'));
+            renderPositionalTable(getSortedCalculatedStatsArray('POSITIONAL'));
+            
+            renderIndividualStatsTable(); 
+            openTab('lineup-stats');
+            startLiveAnalysis(); 
+        }
+
+        window.openTab = function(tabName) {
+            const nuTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+            const nuColor = nuTeam.color || '#4E2A84'; 
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+                button.style.borderColor = 'transparent';
+            });
+
+            document.getElementById(tabName).classList.remove('hidden');
+            const activeTabButton = document.querySelector(`.tab-button[onclick="openTab('${tabName}')"]`);
+            activeTabButton.classList.add('active');
+            activeTabButton.style.borderColor = nuColor;
+        }
+
+        function startLiveAnalysis() {
+            pollESPNData(true); 
+            setInterval(() => pollESPNData(false), POLLING_INTERVAL_MS); 
+        }
+        
+        function initializeGameData(data) {
+            if (!data.boxscore) return;
+
+            // 1. Store Team Data (Abbreviation, Colors, Logo, shortDisplayName)
+            if (data.boxscore.teams) {
+                data.boxscore.teams.forEach(teamData => {
+                    const team = teamData.team;
+                    const abbreviation = team.abbreviation;
+                    
+                    GLOBAL.TEAM_DATA[abbreviation] = {
+                        abbreviation: abbreviation,
+                        shortDisplayName: team.shortDisplayName, 
+                        location: team.location,
+                        color: team.color,
+                        alternateColor: team.alternateColor,
+                        logo: team.logo
+                    };
+                });
+            }
+
+            // 2. Store Player Data (ID, Position, Starter, Headshot) - FIXING 'U' ISSUE HERE
+            if (data.boxscore.players) {
+                data.boxscore.players.forEach(teamPlayers => {
+                    const athletes = teamPlayers.statistics[0].athletes;
+                    
+                    athletes.forEach(playerStat => {
+                        const athlete = playerStat.athlete;
+                        const playerId = athlete.id;
+                        
+                        // FIX: Extract position from athlete.position.abbreviation
+                        let positionAbbr = 'U';
+                        if (athlete.position && athlete.position.abbreviation) {
+                            positionAbbr = athlete.position.abbreviation;
+                        }
+
+                        const playerData = GLOBAL.PLAYER_DATA[playerId] || { position: positionAbbr, isStarter: playerStat.starter, headshot: `${PLAYER_HEADSHOT_BASE_URL}${playerId}.png` };
+                        
+                        // Use the correct position, or existing position if it was already set in the global map
+                        playerData.position = positionAbbr; 
+                        
+                        GLOBAL.PLAYER_DATA[playerId] = {
+                            teamAbbrev: teamPlayers.team.abbreviation,
+                            name: athlete.displayName,
+                            position: playerData.position,
+                            isStarter: playerData.isStarter, 
+                            headshot: playerData.headshot, 
+                            id: playerId
+                        };
+                    });
+                });
+            }
+            
+            // 3. Populate NU Roster and Starters
+            const teamStatsContainer = data.boxscore?.players?.find(p => String(p.team.id) === GLOBAL.NU_TEAM_ID);
+            if (!teamStatsContainer) return;
+
+            const athletes = teamStatsContainer.statistics[0].athletes;
+            const rosterMap = new Map();
+            const positionMap = new Map();
+            const nameSet = new Set();
+            let starters = [];
+            
+            athletes.forEach(a => {
+                const name = a.athlete.displayName;
+                const id = a.athlete.id;
+                
+                const playerData = GLOBAL.PLAYER_DATA[id] || { position: 'U', isStarter: false, headshot: `${PLAYER_HEADSHOT_BASE_URL}${id}.png` };
+
+                rosterMap.set(name, {
+                    id: id,
+                    position: playerData.position,
+                    headshotUrl: playerData.headshot,
+                    isStarter: playerData.isStarter
+                });
+                // Ensure position map uses the corrected position
+                positionMap.set(name, playerData.position); 
+                nameSet.add(name);
+
+                if (playerData.isStarter) {
+                    starters.push(name);
+                }
+            });
+            
+            GLOBAL.NU_ROSTER = rosterMap;
+            GLOBAL.PLAYER_POSITION_MAP = positionMap;
+            GLOBAL.NU_PLAYER_NAMES = nameSet;
+
+            // Fallback: use top 5 players by minutes if starters list is empty
+            if (starters.length !== 5 && starters.length === 0 && athletes.length > 0 && athletes[0].stats.length > 0) {
+                     starters = athletes
+                        .sort((a, b) => (parseFloat(b.stats[0]) || 0) - (parseFloat(a.stats[0]) || 0)) // Sort by MIN (index 0)
+                        .map(a => a.athlete.displayName)
+                        .slice(0, 5); 
+            }
+            
+            GLOBAL.SELECTED_STARTERS = starters;
+            // Apply positional sort to the initial active players array
+            GLOBAL.ACTIVE_PLAYERS = [...starters];
+            GLOBAL.ACTIVE_PLAYERS.sort(sortPlayersByPosition); 
+            GLOBAL.CURRENT_LINEUP_KEY = getSortedLineupKey(starters);
+        }
+
+        async function fetchStartersAndInitialize() {
+            const GAME_ID = GLOBAL.GAME_ID;
+            const API_URL = `https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/summary?event=${GAME_ID}`;
+            
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+
+                // --- NEW TEAM ID LOGIC ---
+                const competition = data.header.competitions[0];
+                const homeTeam = competition.competitors.find(c => c.homeAway === 'home');
+                const awayTeam = competition.competitors.find(c => c.homeAway === 'away');
+
+                let finalTeamId;
+
+                if (URL_TEAM_ID) {
+                    // 1. If specified in URL, use that
+                    finalTeamId = URL_TEAM_ID;
+                } else if (homeTeam.id === "77" || awayTeam.id === "77") {
+                    // 2. If not in URL, but 77 is playing, use 77
+                    finalTeamId = "77";
+                } else {
+                    // 3. Otherwise, default to the home team ID
+                    finalTeamId = homeTeam.id;
+                }
+
+                // Update Global state with the determined ID
+                GLOBAL.NU_TEAM_ID = String(finalTeamId);
+                GLOBAL.GAME_DATA.nuTeamId = String(finalTeamId);
+
+                // 1. Initialize persistent team and player data
+                initializeGameData(data); 
+
+                // 2. Set score data and update game details
+                GLOBAL.CURRENT_SCORE_DATA = getScoreData(data); 
+
+                // 3. Initialize UI
+                initializeDashboard(GLOBAL.GAME_DATA);
+
+            } catch (error) {
+                console.error("Starter Fetch Error:", error);
+                displayMessage(`Failed to fetch initial game data: ${error.message}. Check Game ID and network.`);
+            }
+        }
+
+        async function pollESPNData(isInitialFetch = false) {
+            const GAME_ID = GLOBAL.GAME_ID;
+            const API_URL = `https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/summary?event=${GAME_ID}`;
+            
+            const statusArea = document.getElementById('api-status-area');
+            if (statusArea) statusArea.innerHTML = 'Status: **Fetching data from ESPN...**';
+            
+            const nuTeam = GLOBAL.GAME_DATA.nuIsHome ? GLOBAL.GAME_DATA.homeTeam : GLOBAL.GAME_DATA.awayTeam;
+            const nuColor = nuTeam.color || '#4E2A84';
+
+
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                
+                processAllData(data);
+
+                if (statusArea) {
+                     statusArea.innerHTML = `
+                        <span class="font-bold" style="color: ${nuColor};">Running (10s Poll)</span>
+                        <span class="text-xs ml-4 text-gray-600">Last updated: ${new Date().toLocaleTimeString()}</span>
+                    `;
+                }
+
+            } catch (error) {
+                console.error("API Fetch/Process Error:", error);
+                if (statusArea) {
+                    statusArea.innerHTML = `
+                        <p class="font-bold text-red-700">❌ API Call or Processing Failed</p>
+                        <p class="text-xs">Check the Game ID, URL, or console for errors: ${error.message}</p>
+                    `;
+                }
+            }
+        }
+
+
+        // --- Main Execution Block ---
+        window.onload = function() {
+            mainFlow();
+        };
+
+        function mainFlow() {
+            if (!GAME_DATA || !GAME_DATA.date || !GAME_DATA.time) {
+                displayMessage("Error: Could not load essential game data structure.");
+                return;
+            }
+
+            fetchStartersAndInitialize(); 
+        }
+
+    </script>
+</body>
+</html>

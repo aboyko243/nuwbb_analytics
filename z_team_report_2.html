@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>Northwestern Women's Basketball: Team Scouting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="get_api_data.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4',
+                        'accent-purple': 'var(--team-primary, #33006f)',
+                        'accent-gold': '#B8860B',
+                        'card-bg': '#FFFFFF',
+                        'sticky-yellow': '#FEF9C3'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F7F4; }
+
+        :root {
+            --team-primary: #33006f; 
+        }
+    
+        /* Ensure the header uses the variable as well */
+        .report-header {
+            background-color: var(--team-primary) !important;
+        }
+
+        /* Smooth Lift Animation */
+        .interactive-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .interactive-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Percentile Bar Styling */
+        .bar-container {
+            height: 6px;
+            width: 100%;
+            background: #e5e7eb;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        /* Advanced Gauge with Dial */
+        .gauge-wrapper {
+            position: relative;
+            width: 160px;
+            height: 80px;
+            overflow: hidden;
+        }
+        .gauge-body {
+            position: absolute;
+            top: 0; left: 0;
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: 15px solid #4A148C;
+            border-bottom-color: #4A148C;
+            box-sizing: border-box;
+        }
+        .gauge-track {
+            position: absolute;
+            top: 0; left: 0;
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            border: 15px solid transparent;
+            border-top-color: #e5e7eb;
+            border-right-color: #e5e7eb;
+            transform: rotate(calc(-45deg + (var(--p) * 1.8deg)));
+            z-index: 2;
+        }
+
+        .gauge-needle {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            height: 70px;
+            background: #171717;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(calc(-90deg + (var(--p) * 1.8deg)));
+            transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10;
+            border-radius: 4px;
+        }
+        .gauge-center {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            background: #171717;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 11;
+        }
+
+        /* Navbar active state */
+        .nav-link { position: relative; }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 100%; height: 2px;
+            background-color: #B8860B;
+        }
+
+        /* Rotation Grid Styles */
+        .player-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid #f3f4f6;
+            display: block;
+        }
+        .badge-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: #f8f7f4;
+            border: 1px solid #e5e7eb;
+        }
+
+        .switch-input:checked + .switch-label { background-color: #4A148C; }
+        .switch-input:checked + .switch-label .switch-dot { transform: translateX(24px); }
+
+        /* Chart height control */
+        .chart-container { position: relative; height: 300px; width: 100%; }
+
+        .sticky-note {
+            padding: 1.5rem;
+            min-height: 200px;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.05);
+            transform: rotate(-1deg);
+            transition: transform 0.2s ease;
+        }
+        .sticky-note:nth-child(even) { transform: rotate(1.5deg); }
+        .sticky-note:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        /* .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .team-logo-link {
+            transition: all 0.3s ease;
+        }
+
+        .team-logo-link:hover {
+            transform: translateY(-5px);
+        } */
+
+        #team-selector-scroll {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .team-logo-link {
+            scroll-snap-align: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Optional: Subtle fade on the edges to make the "loop" look more professional */
+        .group::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0; width: 50px;
+            background: linear-gradient(to right, white, transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .group::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 0; bottom: 0; width: 50px;
+            background: linear-gradient(to left, white, transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-violet-900">
+                <a href="z_home_page.html">NUWBB<span class="text-accent-gold"> LIVE</span></a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Reports</a>
+                <a href="z_tbd.html" class="text-gray-700 hover:text-violet-900 transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        
+        <!-- HEADER -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 interactive-hover">
+            <div class="flex items-center space-x-8">
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                    <img src="" alt="Team Logo" class="team-logo w-24 h-24 object-contain">
+                </div>
+                <div>
+                    <h1 class="team-name text-5xl font-black text-accent-purple tracking-tighter"></h1>
+                    <div class="flex items-center space-x-4 mt-2">
+                        <div class="text-lg font-bold">
+                            <span class="team-meta text-gray-500 font-semibold uppercase tracking-wider text-sm"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 md:mt-0">
+                <button class="bg-accent-gold hover:bg-[#966d09] text-white px-8 py-3 rounded-xl font-bold text-sm tracking-widest shadow-lg transition-colors flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    COMING SOON
+                </button>
+            </div>
+        </div>
+
+        <!-- OVERALL TEAM ANALYSIS -->
+        <section id="summary" class="mb-16">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-2 h-8 bg-accent-purple rounded-full"></div>
+                <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">Overall Team Analysis</h2>
+            </div>
+
+            <!-- Key Efficiency Metrics -->
+            <div id="summary-stats-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 mb-10">
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover h-full">
+                        <h3 class="text-sm font-black text-accent-gold uppercase tracking-widest mb-4">Team Overview</h3>
+                        <p class="text-gray-500 leading-relaxed mt-4 text-sm">
+                            🚧 Under Construction 🚧
+                        </p>
+                        <p class="text-gray-500 leading-relaxed mt-4 text-sm">
+                            Future versions of this report will include a team-level free text summary of the key figures and play-style metrics as outputted by the automated scouting system.
+                        </p>
+                        <p class="text-gray-500 leading-relaxed mt-4 text-sm">
+                            The backend configuration of this report with that dataset has not been developed as of yet, but will be coming soon (anticipated for 1/26)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h3 class="text-xl font-black text-gray-800 uppercase tracking-tight">The Four Factors</h3>
+                        </div>
+                    </div>
+                    <div id="four-factors-grid" class="grid grid-cols-2 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rotation" class="mb-16">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-2 h-8 bg-accent-purple rounded-full"></div>
+                    <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">Rotation Overview</h2>
+                </div>
+            </div>
+        
+            <div class="mb-12">
+                <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-6 flex items-center">
+                    Projected Starting Five <span class="ml-4 h-px bg-gray-200 flex-1"></span>
+                </h3>
+                <div id="starters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                    </div>
+            </div>
+        
+            <div>
+                <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-6 flex items-center">
+                    Primary Rotation <span class="ml-4 h-px bg-gray-200 flex-1"></span>
+                </h3>
+                <div id="reserves-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    </div>
+            </div>
+        </section>
+
+        <section class="mb-16 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight">Cumulative Season Stats</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                        <tr>
+                            <th class="px-6 py-4">Player</th>
+                            <th class="text-center">MIN</th>
+                            <th class="text-center text-accent-purple">PTS</th>
+                            <th class="text-center">REB</th>
+                            <th class="text-center">AST</th>
+                            <th class="text-center">STL</th>
+                            <th class="text-center">BLK</th>
+                            <th class="text-center">FG%</th>
+                            <th class="text-center">3P%</th>
+                            <th class="text-center text-red-400">TO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="season-stats-body" class="text-sm">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- UNIT EFFICIENCY / LINEUPS -->
+        <section class="mb-16">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-2 h-8 bg-accent-purple rounded-full"></div>
+                <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">Unit Efficiency</h2>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover mb-8">
+                <h3 class="text-sm font-black text-accent-gold uppercase tracking-widest mb-4">🚧 Under Construction 🚧</h3>
+                <p class="text-gray-500 italic leading-relaxed">
+                    This is currently not implemented. Data will come from the Hudl InStat API. An example of what this will look like is provided below.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden interactive-hover">
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr class="bg-accent-purple text-white font-black uppercase tracking-widest">
+                            <th class="p-5">Lineup Combination</th>
+                            <th class="p-5 text-center">MIN</th>
+                            <th class="p-5 text-center">OFF RTG</th>
+                            <th class="p-5 text-center">DEF RTG</th>
+                            <th class="p-5 text-center">NET RTG</th>
+                            <th class="p-5 text-center">PACE</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <script>
+                            const lineups = [
+                                { mins: 145, off: 118.2, def: 102.4, net: 15.8, pace: 74.2 },
+                                { mins: 88, off: 112.5, def: 98.1, net: 14.4, pace: 71.5 },
+                                { mins: 62, off: 124.8, def: 115.2, net: 9.6, pace: 78.1 },
+                                { mins: 45, off: 105.4, def: 92.8, net: 12.6, pace: 68.4 },
+                                { mins: 32, off: 98.2, def: 112.5, net: -14.3, pace: 70.2 }
+                            ];
+                        
+                            lineups.forEach((l, i) => {
+                                document.write(`
+                                    <tr class="hover:bg-gray-50 transition-colors border-b border-gray-50">
+                                        <td class="p-4">
+                                            <div class="flex items-center">
+                                                <div class="flex flex-shrink-0"> ${Array(5).fill(0).map((_, j) => `
+                                                        <img src="https://a.espncdn.com/combiner/i?img=/i/headshots/nophoto.png&w=110&h=80&scale=crop" 
+                                                             class="w-8 h-8 rounded-full border-2 border-white shadow-sm flex-shrink-0 object-cover" 
+                                                             title="Player Name">
+                                                    `).join('')}
+                                                </div>
+                                                
+                                                <div class="pl-4 text-[10px] font-black text-gray-600 uppercase tracking-tighter leading-tight">
+                                                    Player 1, Player 2, Player 3, Player 4, Player 5
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4 text-center font-bold text-gray-500">${l.mins}</td>
+                                        <td class="p-4 text-center font-black text-accent-purple">${l.off}</td>
+                                        <td class="p-4 text-center font-black text-gray-400">${l.def}</td>
+                                        <td class="p-4 text-center">
+                                            <span class="px-2 py-1 rounded text-[10px] font-black ${l.net > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                                ${l.net > 0 ? '+' : ''}${l.net}
+                                            </span>
+                                        </td>
+                                        <td class="p-4 text-center font-medium text-gray-500">${l.pace}</td>
+                                    </tr>
+                                `);
+                            });
+                        </script>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-2 h-8 bg-accent-purple rounded-full"></div>
+                <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">Offensive Tendencies</h2>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover mb-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                    <div>
+                        <h3 class="text-lg font-black text-accent-purple uppercase">Play Call Analysis</h3>
+                        <p class="text-xs font-bold text-gray-400">Toggle metric to update visualization</p>
+                    </div>
+                    <!-- Toggle Switch -->
+                    <div class="flex items-center bg-gray-100 p-1 rounded-full border border-gray-200">
+                        <span class="px-4 text-[10px] font-black text-gray-400 uppercase">Frequency</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="offense-toggle" class="sr-only switch-input" onchange="updateOffenseChart()">
+                            <div class="w-12 h-6 bg-gray-300 rounded-full transition-colors switch-label">
+                                <div class="absolute top-1 left-1 bg-white w-4 h-4 rounded-full transition-transform switch-dot"></div>
+                            </div>
+                        </label>
+                        <span class="px-4 text-[10px] font-black text-gray-400 uppercase">Efficiency</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="chart-container">
+                        <canvas id="offenseChart"></canvas>
+                    </div>
+                    <div id="offense-analysis-text" class="space-y-4">
+                        <div class="bg-accent-purple/5 p-6 rounded-xl border-l-4 border-accent-purple">
+                            <h4 id="offense-title" class="font-black text-accent-purple uppercase text-sm mb-2">Text TBD</h4>
+                            <p id="offense-desc" class="text-gray-600 text-sm leading-relaxed font-medium">
+                                Future free text for this section will be provided from the automated scouting reports.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-[10px] font-black text-gray-400 uppercase">🚧 Under Construction 🚧</p>
+                                <p class="text-xl font-black text-gray-800">Content TBD</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-[10px] font-black text-gray-400 uppercase">🚧 Under Construction 🚧</p>
+                                <p class="text-xl font-black text-gray-800">Content TBD</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Play Type Deep Dive -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover">
+                    <div class="flex space-x-2 mb-6 overflow-x-auto pb-2">
+                        <button onclick="switchPlayType('off', 'pnr')" class="px-4 py-2 bg-accent-purple text-white text-[10px] font-black rounded-lg uppercase whitespace-nowrap">P&R Ball Handler</button>
+                        <button onclick="switchPlayType('off', 'spot')" class="px-4 py-2 bg-gray-100 text-gray-400 text-[10px] font-black rounded-lg uppercase whitespace-nowrap">Spot Up</button>
+                        <button onclick="switchPlayType('off', 'tran')" class="px-4 py-2 bg-gray-100 text-gray-400 text-[10px] font-black rounded-lg uppercase whitespace-nowrap">Transition</button>
+                    </div>
+                    <div id="off-play-text" class="text-sm text-gray-600 leading-relaxed font-medium">
+                        <h4>🚧 Under Construction 🚧</h4><br>Future free text for this section will be provided from the automated scouting reports.
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm interactive-hover overflow-hidden relative group">
+                    <img id="off-shot-map" src="https://secure.espncdn.com/redesign/assets/img/basketballv4//ncaaw/light.svg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute top-4 right-4 bg-black/50 text-white text-[9px] font-black px-2 py-1 rounded uppercase">Shot Distribution</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-2 h-8 bg-accent-purple rounded-full"></div>
+                <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">Defensive Profile</h2>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover mb-8">
+                <h3 class="text-sm font-black text-accent-gold uppercase tracking-widest mb-4">🚧 Under Construction 🚧</h3>
+                <p class="text-gray-500 italic leading-relaxed">
+                    This is currently not implemented. Data will come from the Hudl InStat API.
+                </p>
+            </div>
+
+            <!-- Code commented out, return when InStat data pipeline is created -->
+
+            <!-- <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover mb-8 border-t-4 border-t-red-500">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                    <div>
+                        <h3 class="text-lg font-black text-red-600 uppercase">Opponent Shot Profile</h3>
+                        <p class="text-xs font-bold text-gray-400">Defense vs. Specific Play Calls</p>
+                    </div>
+                    <div class="flex items-center bg-gray-100 p-1 rounded-full border border-gray-200">
+                        <span class="px-4 text-[10px] font-black text-gray-400 uppercase">Frequency</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="defense-toggle" class="sr-only switch-input" onchange="updateDefenseChart()">
+                            <div class="w-12 h-6 bg-gray-300 rounded-full transition-colors switch-label">
+                                <div class="absolute top-1 left-1 bg-white w-4 h-4 rounded-full transition-transform switch-dot"></div>
+                            </div>
+                        </label>
+                        <span class="px-4 text-[10px] font-black text-gray-400 uppercase">PPP Allowed</span>
+                    </div>
+                </div> -->
+
+                <!-- <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="chart-container">
+                        <canvas id="defenseChart"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-500">
+                            <h4 id="def-title" class="font-black text-red-700 uppercase text-sm mb-2">Defensive Lockdown: Isolations</h4>
+                            <p id="def-desc" class="text-gray-600 text-sm leading-relaxed font-medium">
+                                Opponents only attempt isolations 4.2% of the time. The Huskies force contested jumpers, resulting in an elite defensive rating in 1v1 situations.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-[10px] font-black text-gray-400 uppercase">Adjusted Efficiency</p>
+                                <p class="text-xl font-black text-gray-800">#4 Nationally</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-[10px] font-black text-gray-400 uppercase">Scheme</p>
+                                <p class="text-xl font-black text-red-600">Heavy Drop</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm interactive-hover order-2 lg:order-1">
+                    <div class="flex space-x-2 mb-6 overflow-x-auto pb-2">
+                        <button onclick="switchPlayType('def', 'iso')" class="px-4 py-2 bg-red-600 text-white text-[10px] font-black rounded-lg uppercase whitespace-nowrap">Iso Defense</button>
+                        <button onclick="switchPlayType('def', 'post')" class="px-4 py-2 bg-gray-100 text-gray-400 text-[10px] font-black rounded-lg uppercase whitespace-nowrap">Post-Ups</button>
+                        <button onclick="switchPlayType('def', 'cut')" class="px-4 py-2 bg-gray-100 text-gray-400 text-[10px] font-black rounded-lg uppercase whitespace-nowrap">Cuts/Lobs</button>
+                    </div>
+                    <div id="def-play-text" class="text-sm text-gray-600 leading-relaxed font-medium">
+                        The Huskies allow the 3rd lowest PPP on Isolation attempts. Mitchell and Drummond anchor a "no-middle" shell that forces high-difficulty fadeaways.
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm interactive-hover overflow-hidden relative group order-1 lg:order-2">
+                    <img id="def-shot-map" src="https://placehold.co/600x400/ef4444/ffffff?text=Defensive+Impact+Map" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute top-4 left-4 bg-black/50 text-white text-[9px] font-black px-2 py-1 rounded uppercase">Opponent Heatmap</div>
+                </div>
+            </div> -->
+        </section>
+
+        <!-- <section class="mb-16">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-2 h-8 bg-accent-purple rounded-full"></div>
+                <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">Bulletin Board</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-4">
+                <div class="sticky-note bg-sticky-yellow">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[10px] font-black text-yellow-800 uppercase">January 15th</span>
+                        <span class="px-2 py-0.5 bg-green-200 text-green-800 text-[8px] font-black rounded uppercase">Offense</span>
+                    </div>
+                    <p class="font-bold text-gray-700 leading-relaxed italic">"Williams is carving up the high-post entry. We need to keep feeding him the flash pass when they sit in that 2-3."</p>
+                    <div class="mt-6 text-[9px] font-black text-gray-400 uppercase">— Coach Henderson</div>
+                </div>
+                <div class="sticky-note bg-sticky-yellow">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[10px] font-black text-blue-800 uppercase">January 16th</span>
+                        <span class="px-2 py-0.5 bg-red-200 text-red-800 text-[8px] font-black rounded uppercase">Defense</span>
+                    </div>
+                    <p class="font-bold text-gray-700 leading-relaxed italic">"Transition defense starts with boxing out. We gave up 14 second-chance points yesterday. Unacceptable."</p>
+                    <div class="mt-6 text-[9px] font-black text-gray-400 uppercase">— Asst. Coach Miller</div>
+                </div>
+                <div class="sticky-note bg-sticky-yellow">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[10px] font-black text-pink-800 uppercase">January 19th</span>
+                        <span class="px-2 py-0.5 bg-gray-200 text-gray-800 text-[8px] font-black rounded uppercase">General</span>
+                    </div>
+                    <p class="font-bold text-gray-700 leading-relaxed italic">"Mitchell looks gapped by the 8-minute mark. Look to stagger Lee's minutes to keep the wing defensive pressure high."</p>
+                    <div class="mt-6 text-[9px] font-black text-gray-400 uppercase">— Player Dev</div>
+                </div>
+            </div>
+        </section> -->
+        <section class="mb-16">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-2 h-8 bg-accent-purple rounded-full"></div>
+                <h2 class="text-2xl font-black text-gray-800 tracking-tight uppercase">Bulletin Board</h2>
+            </div>
+            
+            <div id="bulletin-board-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 p-4">
+                </div>
+        </section>
+
+        <div class="container mx-auto max-w-7xl px-4 mb-4">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-[10px] font-black text-gray-800 uppercase tracking-[0.2em] mb-4 text-center">Change Team</h3>
+            
+            
+                <div class="relative overflow-hidden group">
+                    <div id="team-selector-scroll" class="flex space-x-12 overflow-x-auto py-2 px-8 no-scrollbar scroll-smooth items-center snap-x"></div>
+                </div>
+            </div>
+        </div> 
+    </div>
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+    <script>
+
+    async function initTeamSelector() {
+        const selectorContainer = document.getElementById('team-selector-scroll');
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentTeam = urlParams.get('team');
+
+        try {
+            const response = await fetch('teams.json');
+            const data = await response.json();
+            const entries = Object.entries(data);
+
+            // Create the HTML for one set of logos
+            const createLogos = (items) => items.map(([slug, team]) => {
+                const isActive = currentTeam === slug;
+                const logoUrl = `https://a.espncdn.com/i/teamlogos/ncaa/500/${team.espnId}.png`;
+                return `
+                    <a href="z_team_report_2.html?team=${slug}" 
+                    class="team-logo-link flex-shrink-0 snap-center ${isActive ? 'scale-125 opacity-100' : 'opacity-60 hover:opacity-100 hover:scale-110'}" 
+                    title="${team.name}">
+                        <img src="${logoUrl}" alt="${team.name}" class="w-12 h-12 object-contain">
+                    </a>
+                `;
+            }).join('');
+
+            // Inject three copies to simulate infinite loop
+            selectorContainer.innerHTML = createLogos(entries) + createLogos(entries) + createLogos(entries);
+
+            // Center the scroll on the middle set initially
+            setTimeout(() => {
+                const scrollWidth = selectorContainer.scrollWidth;
+                selectorContainer.scrollLeft = scrollWidth / 3;
+            }, 100);
+
+            // Logic to reset scroll when reaching ends
+            selectorContainer.addEventListener('scroll', () => {
+                const sl = selectorContainer.scrollLeft;
+                const sw = selectorContainer.scrollWidth;
+                if (sl <= 0) {
+                    selectorContainer.scrollLeft = sw / 3;
+                } else if (sl >= (sw * 2/3)) {
+                    selectorContainer.scrollLeft = sw / 3;
+                }
+            });
+
+        } catch (error) {
+            console.error("Error loading team selector:", error);
+        }
+    }
+
+    async function initializePage() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const teamKey = urlParams.get('team');
+
+        if (!teamKey) return;
+
+        try {
+            // Use the library to get all data
+            const { config, espn, instat, schedule, boxscore } = await getTeamData(teamKey);
+            
+            console.log("All Data Loaded:", { config, espn, instat, schedule, boxscore});
+
+            // 1. Update Brand Identity
+            document.querySelector('.team-logo').src = espn.team.logo;
+            document.querySelector('.team-logo').alt = espn.team.displayName;
+            document.querySelector('.team-name').innerText = espn.team.displayName;
+
+            // 2. Update Record and Standing
+        
+            // A. Get Overall Record & Standing from the top-level team object
+            const overallRecord = schedule.team.recordSummary; 
+            const standing = schedule.team.standingSummary;
+
+            // B. Get Conference Record from the most recent COMPLETED game
+            const completedGames = schedule.events.filter(e => 
+                e.competitions[0].status.type.completed
+            );
+
+            let confRecord = "";
+
+            if (completedGames.length > 0) {
+                const lastPlayedGame = completedGames[completedGames.length - 1];
+                
+                const teamInGame = lastPlayedGame.competitions[0].competitors.find(c => 
+                    c.team.id.toString() === config.espnId.toString()
+                );
+
+                const confRecordObj = teamInGame?.record?.find(r => r.type === 'vsconf');
+                
+                if (confRecordObj) {
+                    confRecord = confRecordObj.displayValue;
+                }
+            }
+
+            // C. Construct and Render the text
+            const metaText = `Record: ${overallRecord} (${confRecord} Conference) | ${standing}`;
+            document.querySelector('.team-meta').innerText = metaText;
+
+            // 3. Update Primary Color
+            if (espn.team.color) {
+                const primaryColor = `#${espn.team.color}`;
+                document.documentElement.style.setProperty('--team-primary', primaryColor);
+            }
+
+            // 4. Get Starters for Rotation Overview
+            // 1. Locate the correct team in the deep boxscore structure
+            const teamBoxData = boxscore.boxscore.players.find(p => p.team.id === config.espnId);
+            
+            if (!teamBoxData) throw new Error("Team not found in boxscore data.");
+
+            // 2. Get the list of athletes from the game boxscore to identify starters from most recent game
+            const gameAthletes = teamBoxData.statistics[0].athletes;
+            const starterIds = gameAthletes
+                .filter(a => a.starter)
+                .map(a => a.athlete.id);
+
+            const starters = [];
+            const reserves = [];
+
+            config.athletes.forEach(player => {
+                // Check if this player started in the most recent game
+                const isStarter = starterIds.includes(player.espnId);
+                
+                if (isStarter) {
+                    starters.push(player);
+                } else {
+                    reserves.push(player);
+                }
+            });
+
+            // 4. Sort and Order
+            // Order starters to match boxscore (reversed: PG to C)
+            const orderedStarters = starterIds
+                .map(id => starters.find(s => s.espnId === id))
+                .filter(p => p)
+                .reverse();
+
+            // Access the stats list once to use for sorting
+            const leaderList = espn?.results?.[0]?.leaders || [];
+
+            reserves.sort((a, b) => {
+                // Find the player data for both athletes
+                const playerA = leaderList.find(l => l.athlete.id.toString() === a.espnId.toString());
+                const playerB = leaderList.find(l => l.athlete.id.toString() === b.espnId.toString());
+
+                const ppgA = parseFloat(getStat(playerA, 'offensive', 'avgPoints'));
+                const ppgB = parseFloat(getStat(playerB, 'offensive', 'avgPoints'));
+
+                return ppgB - ppgA; // Sort High to Low
+            });
+
+            // 5. Render
+            renderRotationCards(orderedStarters, "starters-grid", true, espn);
+            renderRotationCards(reserves, "reserves-grid", false, espn);
+            renderSeasonTable(espn);
+
+            initCharts();
+            initTeamSelector();
+            initBulletinBoard(teamKey);
+
+            const getInstatVal = (name) => {
+                const param = instat.data.param.find(p => p.name === name);
+                return param ? param.value_sum : 0;
+            };
+
+            // --- A. Top Six Stat Cards ---
+            const games = getInstatVal("Games played") || 1; 
+            const poss = getInstatVal("Possessions");
+            const fgm = getInstatVal("Field goals made");
+            const pm3 = getInstatVal("3-pt field goals made");
+            const ast = getInstatVal("Assists");
+
+            // Metrics Calculation
+            const offRtg = getInstatVal("Offensive rating").toFixed(1);
+            const defRtg = getInstatVal("Defensive rating").toFixed(1);
+            const netRtg = getInstatVal("Net rating").toFixed(1);
+            const pace = (poss / games).toFixed(1);
+            const astPct = fgm ? ((ast / fgm) * 100).toFixed(1) : "0.0";
+            const rate3 = fgm ? ((pm3 / fgm) * 100).toFixed(1) : "0.0"; 
+
+            // Render Top Cards
+            const summaryGrid = document.getElementById('summary-stats-grid');
+            if (summaryGrid) {
+                summaryGrid.innerHTML = '';
+                renderStat(summaryGrid, "Off. Rating", offRtg, Math.round(offRtg / 125 * 100)); // Hard-Coded Values, not True Percentiles — Need to Updaet
+                renderStat(summaryGrid, "Def. Rating", defRtg, Math.round((110 - defRtg) / 41.6 * 100));
+                renderStat(summaryGrid, "Net Rating", (netRtg > 0 ? "+" : "") + netRtg, Math.round(2 * netRtg + 20));
+                renderStat(summaryGrid, "Pace", pace, Math.round(pace / 88 * 100));
+                renderStat(summaryGrid, "AST%", astPct + "%", Math.round(astPct / 73.5 * 100));
+                renderStat(summaryGrid, "3PT Rate", rate3 + "%", Math.round(rate3 / 50 * 100));
+            }
+
+            // --- B. Four Factors ---
+            const efg = getInstatVal("Effective field goal percentage").toFixed(1);
+            const orb = getInstatVal("Offensive rebounds, %").toFixed(1);
+            const tov = getInstatVal("Turnovers");
+            const fta = getInstatVal("Free throws attempted");
+            const fga = getInstatVal("Field goals attempted");
+            
+            // User Formulas
+            const tovPct = poss ? ((tov / poss) * 100).toFixed(1) : "0.0";
+            const ftr = fga ? (fta / fga).toFixed(2) : "0.00";
+
+            // Render Gauges
+            const fourFactorsGrid = document.getElementById('four-factors-grid');
+            if (fourFactorsGrid) fourFactorsGrid.innerHTML = '';
+
+            // Using hard coded limits for now
+            // In future, either calculate these ahead of time or store max/min
+            renderCustomGauge("eFG%", efg, 35, 60);
+            renderCustomGauge("TO%", tovPct, 12, 30, true); 
+            renderCustomGauge("ORB%", orb, 25, 50);
+            renderCustomGauge("FT Rate", ftr, 0.1, 0.3);
+
+            // --- C. Play Call Analysis Data ---
+            // Helper to get Freq (Per Game) and Efficiency (Make %)
+            const getPlayStats = (attName, madeName) => {
+                const attempts = getInstatVal(attName);
+                const made = getInstatVal(madeName);
+                return {
+                    freq: (attempts / games).toFixed(1), // Per Game
+                    pct: attempts ? ((made / attempts) * 100).toFixed(1) : 0 // Make %
+                };
+            };
+
+            // PnR Combined (Handlers + Rollers)
+            const pnrAtt = getInstatVal("PnR Handlers attempted") + getInstatVal("PnR Rollers attempted");
+            const pnrMade = getInstatVal("PnR Handlers made") + getInstatVal("PnR Rollers made");
+            const pnrData = {
+                freq: (pnrAtt / games).toFixed(1),
+                pct: pnrAtt ? ((pnrMade / pnrAtt) * 100).toFixed(1) : 0
+            };
+
+            const playStats = {
+                pnr: pnrData,
+                spot: getPlayStats("Catch and shoot attempted", "Catch and shoot made"),
+                trans: getPlayStats("Transitions attempted", "Transitions made"),
+                post: getPlayStats("Posts up attempted", "Posts up made"),
+                iso: getPlayStats("Isolations attempted", "Isolations made"),
+                cut: getPlayStats("Cuts attempted", "Cuts made"),
+                drive: getPlayStats("Drives with shot", "Drives made")
+            };
+
+            updateChartData(playStats);
+
+        } catch (err) {
+            console.error("Failed to initialize report:", err);
+        }
+    }
+
+    async function initBulletinBoard(teamSlug) {
+        const container = document.getElementById('bulletin-board-grid');
+        // Replace this with your actual Google Form link
+        const formLink = "z_form.html";
+
+        try {
+            const response = await fetch('/.netlify/functions/get-bulletin-board');
+            const data = await response.json();
+
+            if (!data || data.length === 0) throw new Error("No data found");
+
+            // 1. Normalize the slug (e.g., "maryland_eastern_shore" -> "maryland eastern shore")
+            const searchTerms = teamSlug.toLowerCase().replace(/_/g, ' ');
+
+            // 2. Filter Rows
+            // We skip the header (slice(1)) and check Column 3 (index 2)
+            const teamNotes = data.slice(1).filter(row => {
+                const sheetTeamName = row[2] ? row[2].toLowerCase() : '';
+                // Check if the sheet name INCLUDES our search term
+                return sheetTeamName.includes(searchTerms);
+            });
+
+            container.innerHTML = '';
+
+            // 3. Handle Empty State
+            if (teamNotes.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-1 md:col-span-3 text-center py-12 bg-white rounded-2xl border-2 border-dashed border-gray-200">
+                        <p class="text-gray-400 font-bold mb-4 uppercase text-xs tracking-widest">No notes found for ${searchTerms}</p>
+                        <a href="${formLink}" target="_blank" class="inline-block px-6 py-3 bg-accent-purple text-white text-[10px] font-black rounded-xl uppercase hover:bg-opacity-90 transition shadow-sm">
+                            Post Sticky Note
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            // 4. Render Notes
+            // We reverse() the array so the newest notes (bottom of sheet) show first
+            teamNotes.reverse().forEach(row => {
+                // Column Mapping: 0=Time, 1=Author, 2=Team, 3=Category, 4=Note
+                const [timestamp, author, team, category, note] = row;
+                
+                const dateObj = new Date(timestamp);
+                const dateStr = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+                // Dynamic Colors based on Category
+                let bgClass = 'bg-sticky-yellow';
+                let tagClass = 'bg-yellow-200 text-yellow-800';
+
+                const catLower = category ? category.toLowerCase() : '';
+                if (catLower.includes('offense')) {
+                    // bgClass = 'bg-[#f0fdf4] border border-green-100'; // Light Green
+                    tagClass = 'bg-green-100 text-green-700';
+                } else if (catLower.includes('defense')) {
+                    // bgClass = 'bg-[#fef2f2] border border-red-100'; // Light Red
+                    tagClass = 'bg-red-100 text-red-700';
+                } else {
+                    // Default Yellow Sticky Look
+                    bgClass = 'bg-[#FEF9C3] shadow-sm';
+                    tagClass = 'bg-yellow-200/50 text-yellow-800';
+                }
+
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="sticky-note ${bgClass} p-6 rounded-xl flex flex-col justify-between h-full min-h-[180px] transition-transform hover:scale-[1.02]">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider">${dateStr}</span>
+                                <span class="px-2 py-1 text-[8px] font-black rounded uppercase ${tagClass}">${category || 'General'}</span>
+                            </div>
+                            <p class="font-bold text-gray-800 leading-relaxed italic text-sm">${note}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-black/5 flex justify-between items-center">
+                            <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">— ${author}</span>
+                        </div>
+                    </div>
+                `);
+            });
+
+        } catch (err) {
+            console.error("Bulletin Error:", err);
+            // Fail silently or show a small error
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', initializePage);
+
+    // Function Dictionary
+    function getStat(playerData, catName, statName) {
+        if (!playerData || !playerData.statistics) return '0.0';
+        const category = playerData.statistics.find(c => c.name === catName);
+        const stat = category?.stats?.find(s => s.name === statName);
+        return stat?.displayValue || '0.0';
+    }
+
+    const renderStat = (container, label, value, pctl) => {
+        let color = pctl < 33 ? '#ef4444' : (pctl < 66 ? '#facc15' : '#22c55e');
+        
+        // Append the HTML string to the container
+        container.insertAdjacentHTML('beforeend', `
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 interactive-hover flex flex-col justify-between h-32">
+                <div>
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">${label}</p>
+                    <p class="text-2xl font-black text-accent-purple">${value}</p>
+                </div>
+                <div>
+                    <div class="bar-container"><div style="width: ${pctl}%; background-color: ${color}; height: 100%;"></div></div>
+                    <div class="flex justify-between items-center mt-1">
+                        <span class="text-[9px] font-bold text-gray-400 uppercase">Percentile</span>
+                        <span class="text-[10px] font-black" style="color: ${color}">${pctl}th</span>
+                    </div>
+                </div>
+            </div>
+        `);
+    };
+
+    const renderCustomGauge = (label, value, min, max, inverted = false) => {
+        // Calculate percentage (0 to 100) based on the hard limits
+        let percentage = ((value - min) / (max - min)) * 100;
+        
+        // Clamp between 5 and 95 so the needle stays visible
+        percentage = Math.max(5, Math.min(95, percentage));
+        
+        // Inverted logic (e.g. TO%) could be handled here if needed, 
+        // but usually gauges just show the mapped position.
+
+    const container = document.getElementById('four-factors-grid');
+        if(container) {
+            container.insertAdjacentHTML('beforeend', `
+                <div class="flex flex-col items-center">
+                    <div class="gauge-wrapper" style="--p: ${percentage};">
+                        <div class="border-accent-purple gauge-body"></div>
+                        <div class="gauge-track"></div>
+                        <div class="gauge-needle"></div>
+                        <div class="gauge-center"></div>
+                    </div>
+                    <div class="text-center mt-2">
+                        <p class="text-lg font-black text-accent-purple leading-none">${value}</p>
+                        <p class="text-[9px] font-black text-gray-400 uppercase tracking-tighter mt-1">${label}</p>
+                    </div>
+                </div>
+            `);
+        }
+    };
+
+    function renderRotationCards(players, targetId, isStarter, espn) {
+        const container = document.getElementById(targetId);
+        if (!container) return;
+        container.innerHTML = ''; 
+
+        const leaders = espn?.results?.[0]?.leaders || [];
+
+        players.forEach(p => {
+            // MATCHING LOGIC: Convert both to strings to prevent Type Mismatch
+            const playerData = leaders.find(l => l.athlete.id.toString() === p.espnId.toString());
+            // If playerData is found, get stats; otherwise default to 0.0
+            const ppg = playerData ? getStat(playerData, 'offensive', 'avgPoints') : "0.0";
+            const rpg = playerData ? getStat(playerData, 'general', 'avgRebounds') : "0.0";
+            const apg = playerData ? getStat(playerData, 'offensive', 'avgAssists') : "0.0";
+
+            container.insertAdjacentHTML('beforeend', `
+                <div class="player-card interactive-hover block bg-white shadow-sm rounded-lg overflow-hidden border border-gray-100 flex flex-col h-full">
+                    <div class="p-4 border-b border-gray-50">
+                        <h4 class="font-black text-accent-purple text-sm leading-none uppercase">${p.name}</h4>
+                        <p class="text-[10px] font-bold text-gray-400 mt-1 uppercase tracking-tighter">
+                            ${p.posAbbr} • #${p.jersey}
+                        </p>
+                    </div>
+
+                    <div class="relative bg-gray-50 h-48 overflow-hidden group">
+                        <img src="${p.headshot}"
+                        onerror="this.onerror=null; this.src='https://a.espncdn.com/combiner/i?img=/i/headshots/nophoto.png';"
+                        class="w-full h-full object-cover transition-all duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent">
+                            <span class="text-[9px] font-black text-white uppercase tracking-widest">
+                                ${isStarter ? 'Starter' : 'Reserve'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
+                        <div class="flex justify-between items-center text-[11px] font-bold text-gray-700 mb-3">
+                            <span>${ppg} <span class="text-gray-400 font-normal text-[9px]">PPG</span></span>
+                            <span>${rpg} <span class="text-gray-400 font-normal text-[9px]">RPG</span></span>
+                            <span>${apg} <span class="text-gray-400 font-normal text-[9px]">APG</span></span>
+                        </div>
+                        <a href="z_tbd.html?id=${p.espnId}" class="block text-center py-2 bg-white border border-gray-200 rounded text-[10px] font-black uppercase text-accent-purple hover:bg-accent-purple hover:text-white transition-colors">
+                            Full Scouting Profile →
+                        </a>
+                    </div>
+                </div>
+            `);
+        });
+    }
+
+    // Uses TBD page as external link — Update when player reports are dynamic
+
+    function renderSeasonTable(espn) {
+        const tableBody = document.getElementById('season-stats-body');
+        if (!tableBody) return;
+        tableBody.innerHTML = '';
+
+        const leaders = espn?.results?.[0]?.leaders || [];
+
+        // Sort by value (PPG) before rendering
+        const sortedLeaders = [...leaders].sort((a, b) => b.value - a.value);
+
+        sortedLeaders.forEach(leader => {
+            const p = leader.athlete;
+            
+            // Cumulative Stats Mapping
+            const stats = {
+                min: getStat(leader, 'general', 'avgMinutes'),
+                pts: getStat(leader, 'offensive', 'avgPoints'),
+                reb: getStat(leader, 'general', 'avgRebounds'),
+                ast: getStat(leader, 'offensive', 'avgAssists'),
+                stl: getStat(leader, 'defensive', 'avgSteals'),
+                blk: getStat(leader, 'defensive', 'avgBlocks'),
+                fg:  getStat(leader, 'offensive', 'fieldGoalPct'),
+                tp:  getStat(leader, 'offensive', 'threePointFieldGoalPct'),
+                to:  getStat(leader, 'offensive', 'avgTurnovers')
+            };
+
+            tableBody.innerHTML += `
+                <tr class="hover:bg-gray-50 transition border-b border-gray-100">
+                    <td class="px-6 py-4 font-bold text-gray-900">${p.displayName}</td>
+                    <td class="text-center text-gray-500">${stats.min}</td>
+                    <td class="text-center font-black text-accent-purple">${stats.pts}</td>
+                    <td class="text-center text-gray-700 font-semibold">${stats.reb}</td>
+                    <td class="text-center text-gray-700">${stats.ast}</td>
+                    <td class="text-center text-gray-500">${stats.stl}</td>
+                    <td class="text-center text-gray-500">${stats.blk}</td>
+                    <td class="text-center text-gray-400 font-mono text-xs">${stats.fg}%</td>
+                    <td class="text-center text-gray-400 font-mono text-xs">${stats.tp}%</td>
+                    <td class="text-center text-red-500 font-bold text-xs">${stats.to}</td>
+                </tr>
+            `;
+        });
+    }
+
+
+        let offenseChart, defenseChart;
+
+        // const defData = {
+        //     labels: ['Spot Up', 'P&R Roll', 'Transition', 'Isolation', 'Putbacks'],
+        //     freq: [25.0, 20.0, 15.0, 10.0, 30.0],
+        //     ppp: [0.88, 0.72, 1.05, 0.65, 0.95]
+        // };
+
+        function initCharts() {
+            const offCanvas = document.getElementById('offenseChart');
+            if (!offCanvas) return;
+
+            if (offenseChart instanceof Chart) {
+                offenseChart.destroy();
+            }
+
+            const offCtx = offCanvas.getContext('2d');
+            offenseChart = new Chart(offCtx, {
+                type: 'pie',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: [],
+                        borderWidth: 1,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: { 
+                    maintainAspectRatio: false, 
+                    plugins: { 
+                        legend: { 
+                            position: 'left',
+                            labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } 
+                        } 
+                    } 
+                }
+            });
+        }
+
+        let offData = {
+            labels: ['P&R', 'Spot Up', 'Transition', 'Post Up', 'Iso', 'Cuts', 'Drives'],
+            freq: [0, 0, 0, 0, 0, 0, 0], 
+            pct: [0, 0, 0, 0, 0, 0, 0]
+        };
+
+
+        // Helper to generate shades based on the ESPN primary color
+        function getDynamicShades(hex, count) {
+            // Simple helper to darken/lighten. 
+            // If the color is too dark (black), we'll shift towards gray to show shades.
+            const hsl = hexToHSL(hex);
+            let shades = [];
+            for (let i = 0; i < count; i++) {
+                // Adjust lightness: highest values get the "true" color (or slightly darker), 
+                let l = Math.min(90, hsl.l + (i * (80 / count))); 
+                shades.push(`hsl(${hsl.h}, ${hsl.s}%, ${l}%)`);
+            }
+            return shades;
+        }
+
+        // Helper to convert Hex to HSL for easier shading
+        function hexToHSL(hex) {
+            let r = parseInt(hex.substring(1,3), 16) / 255;
+            let g = parseInt(hex.substring(3,5), 16) / 255;
+            let b = parseInt(hex.substring(5,7), 16) / 255;
+            let max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            if (max == min) { h = s = 0; } else {
+                let d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            return { h: h * 360, s: s * 100, l: l * 100 };
+        }
+
+        function updateChartData(stats) {
+            // 1. Create an array of objects so we can sort them and keep labels attached
+            const rawData = [
+                { label: 'P&R', freq: stats.pnr.freq, pct: stats.pnr.pct },
+                { label: 'Spot Up', freq: stats.spot.freq, pct: stats.spot.pct },
+                { label: 'Transition', freq: stats.trans.freq, pct: stats.trans.pct },
+                { label: 'Post Up', freq: stats.post.freq, pct: stats.post.pct },
+                { label: 'Iso', freq: stats.iso.freq, pct: stats.iso.pct },
+                { label: 'Cuts', freq: stats.cut.freq, pct: stats.cut.pct },
+                { label: 'Drives', freq: stats.drive.freq, pct: stats.drive.pct }
+            ];
+
+            // Store this globally so the toggle can re-sort based on active metric
+            window.currentStatsData = rawData;
+
+            if(offenseChart) {
+                updateOffenseChart(); 
+            }
+        }
+
+        function updateOffenseChart() {
+            const isEff = document.getElementById('offense-toggle').checked;
+            const title = document.getElementById('offense-title');
+            const desc = document.getElementById('offense-desc');
+            const teamColor = getComputedStyle(document.documentElement).getPropertyValue('--team-primary').trim() || '#33006f';
+
+            // 2. Sort data based on the active view
+            const metric = isEff ? 'pct' : 'freq';
+            const sortedData = [...window.currentStatsData].sort((a, b) => b[metric] - a[metric]);
+
+            // 3. Generate Colors (Darkest for first/highest, Lightest for last)
+            const dynamicColors = getDynamicShades(teamColor, sortedData.length);
+
+            // 4. Apply to Chart
+            offenseChart.data.labels = sortedData.map(d => d.label);
+            offenseChart.data.datasets[0].data = sortedData.map(d => d[metric]);
+            offenseChart.data.datasets[0].backgroundColor = dynamicColors;
+
+            if (isEff) {
+                // Bar Chart View
+                offenseChart.config.type = 'bar';
+                offenseChart.options.plugins.legend.display = false; // Remove legend for bar
+                offenseChart.options.scales = { 
+                    y: { display: true, beginAtZero: true, title: { display: true, text: 'FG %' } },
+                    x: { display: true }
+                };
+                title.innerText = "Shooting Efficiency";
+                desc.innerText = "Field goal percentage per play type.";
+            } else {
+                // Pie Chart View
+                offenseChart.config.type = 'pie';
+                offenseChart.options.plugins.legend.display = true;
+                offenseChart.options.plugins.legend.position = 'left'; // Move legend to left
+                offenseChart.options.scales = { y: { display: false }, x: { display: false } };
+                title.innerText = "Play Frequency";
+                desc.innerText = "Average attempts per game by play type.";
+            }
+            
+            offenseChart.update();
+        }
+
+        // Used for defensive volume & efficiency widget
+        // Remove commenting out once InStat data pipeline is set up
+
+        // function updateDefenseChart() {
+        //     const isEff = document.getElementById('defense-toggle').checked;
+        //     const title = document.getElementById('def-title');
+        //     const desc = document.getElementById('def-desc');
+
+        //     if (isEff) {
+        //         defenseChart.config.type = 'bar';
+        //         defenseChart.data.datasets[0].data = defData.ppp;
+        //         defenseChart.options.scales = { y: { beginAtZero: true, title: { display: true, text: 'PPP Allowed' } } };
+        //         title.innerText = "Defensive Impact: P&R Roll Man";
+        //         desc.innerText = "Washington limits roll men to a staggering 0.72 PPP. Their 'Ice' coverage forces guards into contested long-range mid-rangers.";
+        //     } else {
+        //         defenseChart.config.type = 'pie';
+        //         defenseChart.data.datasets[0].data = defData.freq;
+        //         defenseChart.options.scales = { y: { display: false }, x: { display: false } };
+        //         title.innerText = "Defensive Lockdown: Isolations";
+        //         desc.innerText = "Opponents only attempt isolations 10.0% of the time. The Huskies force contested jumpers, resulting in elite individual metrics.";
+        //     }
+        //     defenseChart.update();
+        // }
+
+        function switchPlayType(side, type) {
+            const sideColor = side === 'off' ? '#4A148C' : '#ef4444';
+            const img = document.getElementById(`${side}-shot-map`);
+            const text = document.getElementById(`${side}-play-text`);
+            const buttons = document.querySelectorAll(`button[onclick^="switchPlayType('${side}'"]`);
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-accent-purple', 'bg-red-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-400');
+            });
+
+            event.currentTarget.classList.remove('bg-gray-100', 'text-gray-400');
+            event.currentTarget.classList.add(side === 'off' ? 'bg-accent-purple' : 'bg-red-600', 'text-white');
+
+            img.src = `https://secure.espncdn.com/redesign/assets/img/basketballv4//ncaaw/light.svg`;
+            
+            if(type === 'pnr') text.innerText = "Future free text for this section will be provided from the automated scouting reports.";
+            if(type === 'spot') text.innerText = "Future free text for this section will be provided from the automated scouting reports.";
+            if(type === 'iso') text.innerText = "Future free text for this section will be provided from the automated scouting reports.";
+        }
+
+    </script>
+</body>
+</html>

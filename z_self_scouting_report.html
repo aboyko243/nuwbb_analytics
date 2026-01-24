@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>Player Self-Scouting Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="get_api_data.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', // Soft Off-White/Creme
+                        'accent-purple': '#4A148C', // Dark Purple
+                        'accent-gold': '#B8860B', // Darker Gold for secondary emphasis
+                        'card-bg': '#FFFFFF',
+                        'performance-good': '#10B981', // Green for success
+                        'performance-bad': '#EF4444',  // Red for poor performance
+                        'performance-neutral': '#FBBF24', // Amber/Yellow for average
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        /* Custom scrollbar for a cleaner look (from home page) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+
+        /* Custom interaction style (from home page) */
+        .interactive-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Navbar Sticky Styling */
+        .navbar-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        /* Style for the advanced tables */
+        .scouting-table th, .scouting-table td {
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        .scouting-table th {
+            background-color: #f3f4f6;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .scouting-table th:hover {
+            background-color: #e5e7eb;
+        }
+        .scouting-table tbody tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        /* Styling for the Volume/Efficiency Bars */
+        .bar-label {
+            color: #1F2937; /* Dark Gray */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-page-bg font-sans text-gray-900 antialiased">
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-accent-purple">
+                <a href="z_home_page.html"><span class="text-accent-gold">THE</span> COURT REPORT</a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Reports</a>
+                <a href="z_dashboard_shell.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Dashboard</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        
+        <section class="mb-10 interactive-card bg-card-bg rounded-xl shadow-lg p-6 border border-gray-100">
+            <div class="flex flex-col md:flex-row gap-6 items-start">
+                
+                <div class="flex flex-row items-center gap-6 md:w-2/5">
+                    <img src="https://a.espncdn.com/combiner/i?img=/i/headshots/womens-college-basketball/players/full/4704252.png" class="w-28 h-28 md:w-36 md:h-36 object-cover rounded-full shadow-md border-4 border-accent-purple">
+                    <div>
+                        <p class="text-sm font-semibold text-accent-gold uppercase tracking-wider mb-1">#4</p>
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-accent-purple mb-1">Tate Lash</h1>
+                        <p class="text-lg text-gray-700">Guard | 5'9" | Senior</p>
+                    </div>
+                </div>
+
+                <div class="md:w-3/5 bg-gray-50 rounded-lg p-3 grid grid-cols-4 gap-4 border border-gray-200">
+                    <div class="col-span-4 text-center text-xs font-bold text-accent-purple uppercase tracking-widest pb-2 border-b border-gray-200">Season Averages (2025-26)</div>
+                    <div class="stat-item flex flex-col items-center">
+                        <div class="stat-value text-3xl font-extrabold text-gray-900">8.1</div>
+                        <div class="stat-label text-xs text-gray-500 font-semibold uppercase">PTS</div>
+                    </div>
+                    <div class="stat-item flex flex-col items-center">
+                        <div class="stat-value text-3xl font-extrabold text-gray-900">3.4</div>
+                        <div class="stat-label text-xs text-gray-500 font-semibold uppercase">REB</div>
+                    </div>
+                    <div class="stat-item flex flex-col items-center">
+                        <div class="stat-value text-3xl font-extrabold text-gray-900">3.4</div>
+                        <div class="stat-label text-xs text-gray-500 font-semibold uppercase">AST</div>
+                    </div>
+                    <div class="stat-item flex flex-col items-center">
+                        <div class="stat-value text-3xl font-extrabold text-gray-900">36.0%</div>
+                        <div class="stat-label text-xs text-gray-500 font-semibold uppercase">FG%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="sticky top-20 z-40 bg-page-bg md:top-24">
+            <nav id="secondary-nav" class="flex flex-wrap gap-2 md:gap-4 border-b border-gray-300 pb-2 mb-8">
+                <a href="#overview" data-target="overview" class="tab-btn bg-accent-purple text-white font-medium py-2 px-4 rounded-full text-sm shadow-md transition duration-150">Summary</a>
+                <a href="#offense" data-target="offense" class="tab-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Offense</a>
+                <a href="#defense" data-target="defense" class="tab-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Defense</a>
+                <a href="#analysis" data-target="analysis" class="tab-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Advanced Stats</a>
+                <a href="#practice" data-target="practice" class="tab-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 font-medium py-2 px-4 rounded-full text-sm transition duration-150">Practice</a>
+            </nav>
+        </div>
+        
+        <section id="overview" class="content-section mb-10">
+            <div class="lg:col-span-3 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                <h3 class="text-xl font-semibold text-accent-purple mb-4">🚧 Under Construction 🚧</h3>
+                <p class="text-gray-700 leading-relaxed">This is a scaffolding page, to outline how future player-specific self scouting reports will look like. At this time, all information is for rendering and planning purposes only. Statistics will not be accurate</p>
+                <p class="text-sm text-gray-500 mt-3">The data structuring is in place — ETA 1/27 for dynamic stats</p>
+            </div><br>
+
+            <h2 class="text-2xl font-bold mb-6 border-b-2 border-accent-gold pb-2 text-gray-800">Summary</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-1 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4">Core Box Score Per Game</h3>
+                    <table class="w-full text-left scouting-table border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="py-2 text-left">Metric</th>
+                                <th class="py-2">Value</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr><td class="text-left font-medium">Minutes</td><td>25.7</td></tr>
+                            <tr><td class="text-left font-medium">FG% / 3P%</td><td>36.0 / 16.7</td></tr>
+                            <tr><td class="text-left font-medium">Assists / Turnovers</td><td>3.4 / 2.1</td></tr>
+                            <tr><td class="text-left font-medium">Steals + Blocks</td><td>0.8</td></tr>
+                            <tr><td class="text-left font-medium">Usage Rate</td><td>20.5%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lg:col-span-2 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4">Recent Games</h3>
+                    <table class="w-full text-center scouting-table border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="py-2 text-left w-1/5" data-sort="game">Opponent <span class="text-xs">▾</span></th>
+                                <th class="py-2" data-sort="date">Date</th>
+                                <th class="py-2" data-sort="pts">PTS</th>
+                                <th class="py-2" data-sort="reb">REB</th>
+                                <th class="py-2" data-sort="ast">AST</th>
+                                <th class="py-2" data-sort="fg">FG%</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100" id="game-log-body">
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/254.png" class="w-5 h-5" alt="UTAH Logo">
+                                    Utah <span class="text-red-600">(L)</span>
+                                </td>
+                                <td>12/14</td>
+                                <td class="font-bold">11</td>
+                                <td>4</td>
+                                <td>3</td>
+                                <td>46%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/194.png" class="w-5 h-5" alt="Michigan State Logo">
+                                    Ohio State <span class="text-red-600">(L)</span>
+                                </td>
+                                <td>12/7</td>
+                                <td class="font-bold">4</td>
+                                <td>3</td>
+                                <td>5</td>
+                                <td>26%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2305.png" class="w-5 h-5" alt="Illinois Logo">
+                                    Kansas <span class="text-red-600">(L)</span>
+                                </td>
+                                <td>12/3</td>
+                                <td class="font-bold">6</td>
+                                <td>3</td>
+                                <td>1</td>
+                                <td>20%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/142.png" class="w-5 h-5" alt="Purdue Logo">
+                                    Missouri <span class="text-red-600">(L)</span>
+                                </td>
+                                <td>11/29</td>
+                                <td class="font-bold">10</td>
+                                <td>2</td>
+                                <td>8</td>
+                                <td>50%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2000.png" class="w-5 h-5" alt="Iowa Logo">
+                                    ACU <span class="text-green-600">(W)</span>
+                                </td>
+                                <td>11/28</td>
+                                <td class="font-bold">12</td>
+                                <td>2</td>
+                                <td>3</td>
+                                <td>38%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="offense" class="content-section mb-10">
+            <h2 class="text-2xl font-bold mb-6 border-b-2 border-accent-gold pb-2 text-gray-800">Offense</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Scoring Profile</h3>
+                    <div class="performance-gauge-chart space-y-4" id="offense-chart">
+                        </div>
+                </div>
+
+                <div class="lg:col-span-2 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Advanced & Shooting Splits</h3>
+                    <div class="flex gap-6">
+                        <div class="w-1/2">
+                            <h4 class="font-bold text-gray-700 mb-3">Key Efficiency Metrics</h4>
+                            <table class="w-full text-left scouting-table border-collapse">
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr><td class="text-left font-medium">True Shooting % (TS%)</td><td class="text-performance-bad font-bold">45.1%</td></tr>
+                                    <tr><td class="text-left font-medium">Effective FG% (eFG%)</td><td class="text-performance-bad font-bold">38.7%</td></tr>
+                                    <tr><td class="text-left font-medium">Turnover % (TOV%)</td><td>19.0%</td></tr>
+                                    <tr><td class="text-left font-medium">Free Throw Rate (FTR)</td><td class="text-performance-good font-bold">.413</td></tr>
+                                    <tr><td class="text-left font-medium">Off. Rating (Per 100)</td><td>86.0</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="w-1/2">
+                            <h4 class="font-bold text-gray-700 mb-3">Shooting Splits (2P/3P/FT)</h4>
+                            <div class="text-4xl font-extrabold text-accent-purple tracking-wider mt-3">
+                                36% / 17% / 74%
+                            </div>
+                            <p class="text-sm text-gray-500 mt-4">Nunc aliquet bibendum enim facilisis gravida neque convallis a. Purus sit amet luctus venenatis lectus magna. Semper quis lectus nulla at volutpat diam ut.</p>
+                            <p class="text-sm text-gray-500 mt-2">Quam lacus suspendisse faucibus interdum posuere lorem ipsum.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-1 interactive-card bg-card-bg rounded-xl shadow-md p-4 border border-gray-100">
+                        <h3 class="text-xl font-semibold text-accent-purple mb-4">Shot Chart</h3>
+                        <img src="download.png" alt="Shot Chart Placeholder" class="w-full h-auto">
+                    </div>
+                    <div class="md:col-span-2 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                        <h3 class="text-xl font-semibold text-accent-purple mb-4">Offensive Strategy</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            <span class="font-bold text-accent-purple">Lorem ipsum dolor sit amet consectetuer adipiscing elit</span>, Nunc aliquet bibendum enim facilisis gravida neque convallis a. Purus sit amet luctus venenatis lectus magna. Semper quis lectus nulla at volutpat diam ut.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed"><br>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="defense" class="content-section mb-10">
+            <h2 class="text-2xl font-bold mb-6 border-b-2 border-accent-gold pb-2 text-gray-800">Defense</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Defensive Profile</h3>
+                    <div class="performance-gauge-chart space-y-4" id="defense-chart">
+                        </div>
+                </div>
+
+                <div class="lg:col-span-2 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Key Defensive & Rebounding Metrics</h3>
+                    <div class="flex gap-6">
+                        <div class="w-1/2">
+                            <h4 class="font-bold text-gray-700 mb-3">Advanced Defense</h4>
+                            <table class="w-full text-left scouting-table border-collapse">
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr><td class="text-left font-medium">Def. Rating (Per 100)</td><td>74.0</td></tr>
+                                    <tr><td class="text-left font-medium">Steal %</td><td>1.5%</td></tr>
+                                    <tr><td class="text-left font-medium">Block %</td><td>0.4%</td></tr>
+                                    <tr><td class="text-left font-medium">Foul Rate (Per 100)</td><td class="text-performance-bad font-bold">7.6</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="w-1/2">
+                            <h4 class="font-bold text-gray-700 mb-3">Rebounding Metrics</h4>
+                            <table class="w-full text-left scouting-table border-collapse">
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr><td class="text-left font-medium">Def. Rebound %</td><td>8.5%</td></tr>
+                                    <tr><td class="text-left font-medium">Off. Rebound %</td><td>5.7%</td></tr>
+                                    <tr><td class="text-left font-medium">Contests Per Game</td><td class="text-performance-good font-bold">9.5</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Defensive Strategy</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        <span class="font-bold text-performance-good">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span> Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                    <p class="text-sm text-gray-500 mt-3">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="analysis" class="content-section mb-10">
+            <h2 class="text-2xl font-bold mb-6 border-b-2 border-accent-gold pb-2 text-gray-800">Advanced Stats</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">On/Off Court Net Rating (Min. 50 Possessions)</h3>
+                    <table class="w-full text-left scouting-table border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="py-2 text-left w-1/4">Teammate <span class="text-xs">▾</span></th>
+                                <th class="py-2">Diff. OffRtg</th>
+                                <th class="py-2">Diff. DefRtg</th>
+                                <th class="py-2">Net Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Grace_Sullivan.jpg&width=200&height=200&gravity=north&type=webp" class="w-5 h-5 rounded-full" alt="Teammate 1">
+                                    G. Sullivan
+                                </td>
+                                <td>+2.1</td>
+                                <td><span class="text-performance-bad font-bold">+5.5</span></td>
+                                <td><span class="text-performance-bad font-bold">-3.4</span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Caroline_Lau.jpg&width=200&height=200&gravity=north&type=webp" class="w-5 h-5 rounded-full" alt="Teammate 2">
+                                    C. Lau
+                                </td>
+                                <td><span class="text-performance-good font-bold">-1.2</span></td>
+                                <td>-0.5</td>
+                                <td>+0.7</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left flex items-center gap-2">
+                                    <img src="https://images.sidearmdev.com/crop?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fnusports.com%2Fimages%2F2025%2F10%2F27%2FNU_WBB_Headshots_Xamiya_Walton.jpg&width=200&height=200&gravity=north&type=webp" class="w-5 h-5 rounded-full" alt="Teammate 3">
+                                    X. Walton
+                                </td>
+                                <td>+0.8</td>
+                                <td>-1.8</td>
+                                <td>+2.6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-xs text-gray-500 mt-4 italic">These are not real statistics, this is to show how this type of data can be displayed</p>
+                </div>
+                
+                <div class="interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Performance vs. Defensive Coverages</h3>
+                    <div id="scheme-performance" class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg">
+                            <button class="w-full flex justify-between items-center p-4 bg-gray-50 font-semibold text-gray-700 hover:bg-gray-100 transition duration-150" onclick="toggleDetails(this)">
+                                Against Zone Defense (2-3/3-2) <span class="text-performance-good font-bold">1.25 PPP <span class="text-xs">▾</span></span>
+                            </button>
+                            <div class="details-content p-4 text-sm text-gray-600 hidden border-t border-gray-200">
+                                <p><strong>Analysis:</strong> Excellent. Player is effectively relocating to the gaps and capitalizing on open mid-range opportunities. Passing efficiency in the high post is key.</p>
+                                <p class="mt-2"><strong>Focus:</strong> Maintain patience; avoid forcing passes into the paint.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg">
+                            <button class="w-full flex justify-between items-center p-4 bg-gray-50 font-semibold text-gray-700 hover:bg-gray-100 transition duration-150" onclick="toggleDetails(this)">
+                                Against Full Court Press <span class="text-performance-bad font-bold">0.88 PPP <span class="text-xs">▾</span></span>
+                            </button>
+                            <div class="details-content p-4 text-sm text-gray-600 hidden border-t border-gray-200">
+                                <p><strong>Analysis:</strong> Poor. Too many unforced turnovers when pressured near the sideline. Needs better court vision and quick outlet passing.</p>
+                                <p class="mt-2"><strong>Focus:</strong> Use hard dribble to split the press; utilize the middle lane for relief.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4">Praesent libero. Sed cursus ante dapibus diam. Sed nisi.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="practice" class="content-section mb-10">
+            <h2 class="text-2xl font-bold mb-6 border-b-2 border-accent-gold pb-2 text-gray-800">Practice</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-1 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Last Week of Practice</h3>
+                    <table class="w-full text-left scouting-table border-collapse">
+                        <tbody class="divide-y divide-gray-100">
+                            <tr><td class="text-left font-medium">Scoring Average</td><td>18.5 pts</td></tr>
+                            <tr><td class="text-left font-medium">3P% (Volume)</td><td class="text-performance-good font-bold">41.2% (7.0 att)</td></tr>
+                            <tr><td class="text-left font-medium">Assist:Turnover</td><td>3.5 : 1</td></tr>
+                            <tr><td class="text-left font-medium">Deflections</td><td>4.0 / Scrimmage</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="md:col-span-2 interactive-card bg-card-bg rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-accent-purple mb-4">Practice vs. Game Shot Charts</h3>
+                    <img src="https://placehold.co/400x200/4A148C/FFFFFF/png?text=PRACTICE+VS+GAME+SHOT+CHART+COMPARE" alt="Practice Shot Chart Placeholder" class="w-full h-auto rounded-lg border-2 border-accent-purple">
+                </div>
+            </div>
+        </section>
+
+        <section id="related-articles" class="content-section mb-10">
+            <h2 class="text-2xl font-bold mb-6 border-b-2 border-accent-gold pb-2 text-gray-800">Related Information</h2>
+
+            <div class="space-y-4">
+                <article class="interactive-card flex bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <img src="https://st3.depositphotos.com/1187563/32518/i/450/depositphotos_325186370-stock-photo-basketball-tactics-concept-basketball-ball.jpg" class="w-24 h-24 object-cover hidden sm:block">
+                    <div class="p-3 flex flex-col justify-between w-full">
+                        <div>
+                            <h3 class="text-md font-bold hover:text-accent-purple transition duration-150 cursor-pointer">Study: Pace Analysis</h3>
+                            <p class="text-gray-600 text-sm mt-1 line-clamp-2">The goal of this study was to get a better sense of how important pace is in today’s college basketball landscape ... </p>
+                        </div>
+                        <p class="text-xs text-gray-400">Published: December 10, 2025</p>
+                    </div>
+                </article>
+
+                <article class="interactive-card flex bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/275.png" class="w-24 h-24 object-cover hidden sm:block">
+                    <div class="p-3 flex flex-col justify-between w-full">
+                        <div>
+                            <h3 class="text-md font-bold hover:text-accent-purple transition duration-150 cursor-pointer">Game Report: NU 66, Wisconsin 61</h3>
+                            <p class="text-gray-600 text-sm mt-1 line-clamp-2">Text TBD</p>
+                        </div>
+                        <p class="text-xs text-gray-400">Published: December 16, 2025</p>
+                    </div>
+                </article>
+
+                <article class="interactive-card flex bg-card-bg rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/356.png" class="w-24 h-24 object-cover hidden sm:block">
+                    <div class="p-3 flex flex-col justify-between w-full">
+                        <div>
+                            <h3 class="text-md font-bold hover:text-accent-purple transition duration-150 cursor-pointer">Scouting Report: Illinois Fighting Illini</h3>
+                            <p class="text-gray-600 text-sm mt-1 line-clamp-2">Text TBD</p>
+                        </div>
+                        <p class="text-xs text-gray-400">Published: December 15, 2025</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+    </main>
+    
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2025 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+
+    async function initializePage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const teamKey = urlParams.get('team');
+            const playerKey = urlParams.get('player');
+
+            if (!playerKey) return;
+
+            try {
+                // Use the library to get all data
+                const {espn, gamelog} = await getPlayerData(teamKey, playerKey);
+                
+                console.log("🚀 All Data Loaded:", {espn, gamelog});
+            
+                } catch (err) {
+                // Instead of a status div, we'll just log it or alert
+                console.error("Failed to initialize report:", err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initializePage);
+
+
+
+        // --- 1. Horizontal Chart Logic (Reused and adapted from z_player_report.html) ---
+
+        // Helper function: Gradient for Efficiency
+        function getHorizontalProgressColor(value, max) {
+            const ratio = Math.min(Math.max(value / max, 0), 1);
+            
+            // Low (Red/Purple) to High (Gold/Yellow)
+            if (ratio < 0.5) {
+                // Blend from Dark Purple (Low) towards Amber (Neutral)
+                const r = Math.round(74 + (251 - 74) * ratio * 2);
+                const g = Math.round(20 + (191 - 20) * ratio * 2);
+                const b = Math.round(140 + (36 - 140) * ratio * 2);
+                return `rgb(${r}, ${g}, ${b})`;
+            } else {
+                // Blend from Amber (Neutral) towards Green (High)
+                const r = Math.round(251 - (251 - 16) * (ratio - 0.5) * 2);
+                const g = Math.round(191 + (185 - 191) * (ratio - 0.5) * 2);
+                const b = Math.round(36 + (129 - 36) * (ratio - 0.5) * 2);
+                return `rgb(${r}, ${g}, ${b})`;
+            }
+        }
+        
+        function renderHorizontalChart(containerId, data, maxEfficiency) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = ''; 
+
+            const maxVolume = Math.max(...data.map(item => item.metric1.value)) * 1.1; // 10% buffer
+            
+            data.forEach(item => {
+                const widthPercentage = (item.metric1.value / maxVolume) * 100; // Volume determines bar width
+                const color = getHorizontalProgressColor(item.metric2.value, maxEfficiency); // Efficiency determines color
+
+                const row = document.createElement('div');
+                row.className = 'horizontal-bar-row';
+                row.innerHTML = `
+                    <div class="bar-header flex justify-between items-center text-sm">
+                        <span class="bar-label">${item.label}</span>
+                        <span class="text-xs font-medium text-gray-500" title="Volume: ${item.metric1.value.toFixed(1)} Possessions | Efficiency: ${item.metric2.value.toFixed(2)} PPP">
+                            <span class="font-bold" style="color:${color};">${item.metric2.value.toFixed(2)} PPP</span>
+                            (${item.metric1.value.toFixed(0)} Attempts)
+                        </span>
+                    </div>
+                    <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full" style="width: ${widthPercentage}%; background-color: ${color}; transition: width 1s ease-out, background-color 0.5s;"></div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+        
+        // 2. Offense Data 
+        const offenseData = [
+            { label: "P&R Ball Handling", metric1: { value: 80 }, metric2: { value: 0.65 } },
+            { label: "Catch and Shoot", metric1: { value: 32 }, metric2: { value: 1.02 } },
+            { label: "Transition", metric1: { value: 20 }, metric2: { value: 0.8 } },
+            { label: "Isolation", metric1: { value: 8 }, metric2: { value: 1.0 } }, // High efficiency, low volume (Key Focus)
+            { label: "Off of Cuts", metric1: { value: 6 }, metric2: { value: 1.0 } },
+        ];
+        renderHorizontalChart('offense-chart', offenseData, 1.5); // Max efficiency for scoring is set to 1.5 PPP
+
+        // 3. Defense Data 
+        // NOTE: For defense, LOWER PPP is BETTER, so the color function will be inverted
+        function getDefensiveProgressColor(value, max) {
+            // max is 1.5 (worst), min is 0.5 (best)
+            // Reverse the ratio for coloring: lower value = higher ratio (closer to green)
+            const ratio = 1 - Math.min(Math.max((value - 0.5) / (max - 0.5), 0), 1); 
+            
+            // Now ratio is 1 for the best defense (0.5 PPP) and 0 for the worst (1.5 PPP)
+            
+            // Blend from Red/Purple (0) to Green (1)
+            const r = Math.round(239 + (16 - 239) * ratio); // Start high red, end low red
+            const g = Math.round(68 + (185 - 68) * ratio); // Start low green, end high green
+            const b = Math.round(68 + (129 - 68) * ratio); // Start low blue, end neutral
+
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+    
+        const defenseData = [
+            { label: "Drives", metric1: { value:  36}, metric2: { value: 0.83 } },
+            { label: "Catch and Shoot", metric1: { value: 49}, metric2: { value: 0.66 } }, // Worst mark (Key Focus)
+            { label: "Transition", metric1: { value: 43 }, metric2: { value: 1.16 } }, // Best mark (Elite)
+            { label: "Isolation", metric1: { value: 8 }, metric2: { value: 1.0 } },
+            { label: "Off of Cuts", metric1: { value: 14 }, metric2: { value: 1.14 } },
+        ];
+        // Set max efficiency allowed at 1.5 PPP, min at 0.5 PPP
+        renderHorizontalChart('defense-chart', defenseData, 1.5, 0.5); 
+
+        // --- 4. Quality of Life Features ---
+        
+        // 4a. Collapsible Analysis Details
+        function toggleDetails(button) {
+            const details = button.nextElementSibling;
+            details.classList.toggle('hidden');
+            const icon = button.querySelector('span:last-child');
+            if (details.classList.contains('hidden')) {
+                icon.innerHTML = '▾';
+            } else {
+                icon.innerHTML = '▴';
+            }
+        }
+        
+        // 4b. Sticky/Active Navigation Link Behavior
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.content-section');
+            const navLinks = document.querySelectorAll('.tab-btn');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -50% 0px', // Trigger when section is halfway up/down the viewport
+                threshold: 0.0 // 0.0 means as soon as the element enters
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.id;
+                        
+                        // Remove active class from all
+                        navLinks.forEach(link => {
+                            link.classList.remove('bg-accent-purple', 'text-white');
+                            link.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-300', 'hover:bg-gray-100');
+                        });
+
+                        // Add active class to the visible section's link
+                        const activeLink = document.querySelector(`.tab-btn[data-target="${targetId}"]`);
+                        if (activeLink) {
+                            activeLink.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-300', 'hover:bg-gray-100');
+                            activeLink.classList.add('bg-accent-purple', 'text-white');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+        
+    </script>
+</body>
+</html>

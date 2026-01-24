@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>Article Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4',
+                        'accent-purple': '#33006f',
+                        'accent-gold': '#B8860B',
+                        'card-bg': '#FFFFFF',
+                        'research-red': '#ef4444',
+                        'research-green': '#22c55e'
+                    },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F7F4; scroll-behavior: smooth; }
+        .gt-table th { cursor: pointer; transition: background 0.2s; }
+        .gt-table th:hover { background-color: #f3f4f6; }
+        .heatmap-cell { font-weight: 600; text-align: center; }
+        .section-anchor { scroll-margin-top: 100px; }
+    </style>
+</head>
+<body class="text-gray-900 leading-relaxed">
+
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-accent-purple">
+                <a href="z_home_page.html"><span class="text-accent-gold">THE</span> COURT REPORT</a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Reports</a>
+                <a href="z_dashboard_shell.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Dashboard</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-12 max-w-4xl">
+        
+        <!-- ARTICLE TOP -->
+        <header class="mb-12 border-b border-gray-200 pb-10">
+            <h1 class="text-4xl md:text-5xl font-black text-accent-purple tracking-tight mb-4 leading-tight">
+                Pace Analysis: Report Name TBD
+            </h1>
+            <div class="flex items-center space-x-4 text-sm font-bold text-gray-400 uppercase tracking-widest">
+                <span>By Lucas McDonough</span>
+                <span class="h-1 w-1 bg-gray-300 rounded-full"></span>
+                <span>December 18, 2025</span>
+                <span class="h-1 w-1 bg-gray-300 rounded-full"></span>
+                <span class="text-accent-gold">Research Study</span>
+            </div>
+        </header>
+
+        <!-- JUMP NAVIGATION -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-12 flex flex-wrap gap-2 sticky top-20 z-40">
+            <span class="text-[10px] font-black text-gray-400 uppercase w-full mb-1 ml-1">Contents</span>
+            <a href="#introduction" class="px-4 py-2 bg-gray-50 hover:bg-accent-purple hover:text-white rounded-lg text-xs font-bold transition-all">1. Introduction</a>
+            <a href="#data-viz" class="px-4 py-2 bg-gray-50 hover:bg-accent-purple hover:text-white rounded-lg text-xs font-bold transition-all">2. Visual Analysis</a>
+            <a href="#raw-data" class="px-4 py-2 bg-gray-50 hover:bg-accent-purple hover:text-white rounded-lg text-xs font-bold transition-all">3. Tabular Results</a>
+            <a href="#conclusion" class="px-4 py-2 bg-gray-50 hover:bg-accent-purple hover:text-white rounded-lg text-xs font-bold transition-all">4. Conclusion</a>
+        </div>
+
+        <!-- CONTENT SECTIONS -->
+        <article class="space-y-20">
+
+            <!-- Section 1: Write-up Style -->
+            <section id="introduction" class="section-anchor">
+                <div class="flex items-center space-x-4 mb-6">
+                    <h2 class="text-2xl font-black text-gray-800 uppercase tracking-tight">Introduction</h2>
+                </div>
+                <div class="text-gray-700 space-y-4">
+                    <p>The goal of this study was to get a better sense of how important pace is in today’s college basketball landscape. Pace has been rising in modern basketball, but the question is whether playing faster actually leads to more winning. To explore this, I pulled data from the Hudl InStat API and focused on women’s college basketball over the last five seasons, last season, and this season so far. Most of the analysis centers on the Big Ten and what happens specifically during conference play. For this project, pace is defined as the number of possessions a team has in a game, using the formula FGA + TO – OR + 0.44 × FTA.</p>
+                    <p>I looked at a wide range of questions throughout the study. One area of interest was how teams perform when they outpace their opponents compared to when they get outpaced. I also explored the relationship between pace, pace differential, and point differential. I checked whether there is a pace bucket that seems to lead to more success. I created a pace identity chart to see which teams usually play fast and which ones tend to slow things down. I examined pace sensitivity to understand how much it helps or hurts a team to gain an extra possession. I compared how teams perform in fast games versus slow ones. I looked at whether pace has any link to offensive rating. I even analyzed whether pace influences the likelihood of an upset. The goal was to build a complete picture of how pace shapes winning in the Big Ten.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Chart Scaffolding -->
+            <section id="data-viz" class="section-anchor">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-12 h-12 rounded-full bg-card-bg flex-shrink-0 flex items-center justify-center">
+                        <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/77.png" class="w-8 h-8">
+                    </div>
+                    <h2 class="text-2xl font-black text-gray-800 uppercase tracking-tight">Volume Distribution</h2>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="h-[400px]">
+                        <canvas id="researchChart"></canvas>
+                    </div>
+                    <p class="mt-6 text-xs text-gray-400 italic text-center">Figure 1.1: Figure text TBD</p>
+                </div>
+            </section>
+
+            <!-- Section 3: GT-Style Table -->
+            <section id="raw-data" class="section-anchor">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-12 h-12 rounded-full bg-gray-800 flex-shrink-0 flex items-center justify-center">
+                        <img src="https://img.icons8.com/?size=100&id=82751&format=png&color=FFFFFF" class="w-6 h-6">
+                    </div>
+                    <h2 class="text-2xl font-black text-gray-800 uppercase tracking-tight">Tabular Breakdown</h2>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div id="table-container"></div>
+                </div>
+                <p class="mt-4 text-xs text-gray-400 italic">Sorted by minutes played. Gradient scale applied to 'Net Rating' column.</p>
+            </section>
+
+            <section id="raw-data" class="section-anchor">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-12 h-12 rounded-full bg-gray-800 flex-shrink-0 flex items-center justify-center">
+                        <img src="https://img.icons8.com/?size=100&id=82751&format=png&color=FFFFFF" class="w-6 h-6">
+                    </div>
+                    <h2 class="text-2xl font-black text-gray-800 uppercase tracking-tight">Caroline Lau</h2>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div id="table-container"></div>
+                </div>
+                <p class="mt-4 text-xs text-gray-400 italic">Sorted by minutes played. Gradient scale applied to 'Net Rating' column.</p>
+            </section>
+
+            <section id="raw-data" class="section-anchor">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-12 h-12 rounded-full bg-gray-800 flex-shrink-0 flex items-center justify-center">
+                        <img src="https://img.icons8.com/?size=100&id=82751&format=png&color=FFFFFF" class="w-6 h-6">
+                    </div>
+                    <h2 class="text-2xl font-black text-gray-800 uppercase tracking-tight">Claire Keswick</h2>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div id="table-container"></div>
+                </div>
+                <p class="mt-4 text-xs text-gray-400 italic">Sorted by minutes played. Gradient scale applied to 'Net Rating' column.</p>
+            </section>
+            
+            <!-- Section 4: Conclusion -->
+            <section id="conclusion" class="section-anchor">
+                <div class="flex items-center space-x-4 mb-6">
+                    <h2 class="text-2xl font-black text-gray-800 uppercase tracking-tight">Conclusion</h2>
+                </div>
+                <div class="bg-gray-100 p-8 rounded-2xl border-l-8 border-accent-purple">
+                    <p class="text-gray-600">Across all of this analysis, the overall takeaway is that pace really does not have much of a correlation with winning. As pace increases, there is not much of an impact on points, point differential, or offensive rating. If anything, the relationship leans slightly negative, but not in a way that is statistically meaningful. Even though pace does not appear to drive winning on its own, it is still a useful way to understand how teams like to play. When you look at teams individually, you can spot certain tendencies, strengths, and weaknesses. For Northwestern, the data over the years suggests that we perform better in slower games. Because of that, even though we are one of the slowest teams in Division I this season, there is no real reason to make drastic changes. Where this becomes helpful is in matchups. Seeing how our opponents perform at different paces can help guide game planning. If a team struggles at a certain pace, it gives us a chance to try to push them into those types of possessions.</p>
+                </div>
+            </section>
+
+        </article>
+    </div>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2025 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // (1) TABLE LOGIC (GT Style)
+        const researchData = [
+            { Lineup: "7 C. Lau, 22 G. Sullivan, 23 T. Thomas, 12 C. Harter, 4 T. Lash", Minutes: "90:48", ORTG: "74.9", DRTG: "69.5", Net: "5.4" },
+            { Lineup: "7 C. Lau, 22 G. Sullivan, 23 T. Thomas, 1 X. Walton, 12 C. Harter", Minutes: "40:06", ORTG: "66.0", DRTG: "81.1", Net: "-15.1" },
+            { Lineup: "22 G. Sullivan, 23 T. Thomas, 1 X. Walton, 12 C. Harter, 4 T. Lash", Minutes: "22:14", ORTG: "60.0", DRTG: "63.0", Net: "-3.0" },
+            { Lineup: "7 C. Lau, 22 G. Sullivan, 23 T. Thomas, 1 X. Walton, 4 T. Lash", Minutes: "17:04", ORTG: "90.9", DRTG: "56.8", Net: "34.1" },
+            { Lineup: "7 C. Lau, 22 G. Sullivan, 1 X. Walton, 12 C. Harter, 3 C. Keswick", Minutes: "17:01", ORTG: "53.7", DRTG: "111.1", Net: "-57.5" }
+        ];
+
+        function renderGTTable(data, targetId, heatmapKey) {
+            const container = document.getElementById(targetId);
+            const keys = Object.keys(data[0]);
+            
+            // Determine range for heatmap
+            const values = data.map(d => d[heatmapKey]);
+            const min = Math.min(...values);
+            const max = Math.max(...values);
+
+            let html = `<table class="w-full text-xs gt-table"><thead class="bg-gray-50 border-b border-gray-100"><tr>`;
+            keys.forEach(k => html += `<th class="p-4 text-left font-black text-gray-400 uppercase tracking-widest" onclick="sortData('${k}')">${k}</th>`);
+            html += `</tr></thead><tbody class="divide-y divide-gray-50">`;
+
+            data.forEach(row => {
+                html += `<tr class="hover:bg-gray-50/50">`;
+                keys.forEach(k => {
+                    if (k === heatmapKey) {
+                        const val = row[k];
+                        // Calculate color: Red (low) -> White (mid) -> Green (high)
+                        let bg = '#ffffff';
+                        if (val > 0) {
+                            const ratio = val / max;
+                            bg = `rgba(34, 197, 94, ${ratio * 0.4})`; // Greenish
+                        } else if (val < 0) {
+                            const ratio = val / min;
+                            bg = `rgba(239, 68, 68, ${ratio * 0.4})`; // Reddish
+                        }
+                        html += `<td class="p-4 heatmap-cell" style="background-color: ${bg}">${val}</td>`;
+                    } else {
+                        html += `<td class="p-4 font-medium">${row[k]}</td>`;
+                    }
+                });
+                html += `</tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        }
+
+        // Simple sorting for the template
+        function sortData(key) {
+            researchData.sort((a, b) => (a[key] > b[key] ? 1 : -1));
+            renderGTTable(researchData, 'table-container', 'Net');
+        }
+
+        // (2) CHART LOGIC
+        function initChart() {
+            const ctx = document.getElementById('researchChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Label 1', 'Label 2', 'Label 3', 'Label 4', 'Label 5'],
+                    datasets: [{
+                        label: 'Y Value',
+                        data: [15, 25, 30, 10, 20],
+                        backgroundColor: '#33006f',
+                        borderRadius: 6,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { borderDash: [5, 5] }, title: { display: true, text: 'Y Value', font: { weight: 'bold' } } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        window.onload = () => {
+            renderGTTable(researchData, 'table-container', 'Net');
+            initChart();
+        };
+    </script>
+</body>
+</html>

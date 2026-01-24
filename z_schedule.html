@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=UrU9z5o78ILW&format=png&color=7950F2.ico" type="image/x-icon">
+    <title>The Court Report: Schedule</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="get_api_data.js"></script>
+    <script>
+        // Tailwind Configuration from z_home_page.html
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', // Soft Off-White/Creme
+                        'accent-purple': '#4A148C', // Dark Purple
+                        'accent-gold': '#B8860B', // Darker Gold for secondary emphasis
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Font Import */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+        
+        body {
+            background-color: #F8F7F4; /* Use 'page-bg' */
+            font-family: 'Poppins', sans-serif;
+            color: #1f2937;
+        }
+
+        /* Refined Card Styling */
+        .game-card {
+            display: grid;
+            grid-template-columns: 8px 1fr; /* Indicator + Content */
+            background: #FFFFFF;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Softer shadow */
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .game-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }  
+
+        .indicator {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        
+        .card-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr; /* Opponent | Date/Time | Actions */
+            align-items: center;
+            padding: 1rem 1.5rem;
+            gap: 1rem;
+        }
+        
+        .team-logo {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 1px solid #e5e7eb;
+            margin-right: 1rem;
+        }
+        
+        /* Filter Button Group */
+        .filter-button {
+            transition: all 0.2s;
+            border-radius: 9999px;
+        }
+        .filter-button.active {
+            background-color: #4A148C;
+            color: #FFFFFF;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .card-content {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            .card-opponent {
+                order: 1;
+            }
+            .card-datetime {
+                order: 2;
+                text-align: left;
+            }
+            .card-actions {
+                order: 3;
+                flex-direction: column;
+                align-items: stretch;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Site Title / Logo -->
+            <div class="text-2xl font-extrabold tracking-tight text-violet-900">
+                <a href="z_home_page.html">NUWBB<span class="text-accent-gold"> LIVE</span></a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Reports</a>
+                <a href="z_tbd.html" class="text-gray-700 hover:text-violet-900 transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-violet-900 transition duration-150">Live Analytics</a>
+            </div>
+
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden p-2 text-gray-700 hover:text-accent-purple rounded-md transition duration-150">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+        <div class="schedule-container mx-auto max-w-7xl">
+            <h1 class="text-4xl font-extrabold mb-4 text-accent-purple">Season Schedule</h1>
+            <p class="text-lg text-gray-600 mb-8">All upcoming and past games for the 2025-2026 season.</p>
+            <p class="text-lg text-gray-600 mb-8">🚧 Under Construction 🚧 — Updating Final Scores, Overall Team Record, and functionality for the IU Indianapolis scouting report will be available soon (ETA 1/26)</p>
+            
+            <!-- Filter Controls -->
+            <div id="filter-controls" class="flex flex-wrap gap-2 mb-8 p-3 bg-white rounded-xl shadow-inner">
+                <button data-filter="all" class="filter-button px-4 py-2 text-sm bg-gray-100 text-gray-700 active">All Games</button>
+                <button data-filter="home" class="filter-button px-4 py-2 text-sm bg-gray-100 text-gray-700">Home Games</button>
+                <button data-filter="away" class="filter-button px-4 py-2 text-sm bg-gray-100 text-gray-700">Away Games</button>
+                <button data-filter="conference" class="filter-button px-4 py-2 text-sm bg-gray-100 text-gray-700">Conference Games</button>
+            </div>
+
+            <!-- Schedule List will be rendered here -->
+            <div id="schedule-list" class="space-y-6">
+                <!-- Monthly sections and game cards will be dynamically added here -->
+                <div id="loading-message" class="text-center text-gray-500 py-10">Loading schedule...</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Schedule Rendering, Filtering, and Mobile Menu -->
+    <script>
+        // Data from team_schedule.json
+        // NOTE: This array is where your actual data file contents should be placed.
+        const ALL_GAMES = [
+    {
+      "gameID": 401825378,
+      "teamName": "Purdue",
+      "slug": "purdue",
+      "sheetID": "",
+      "teamColor": "000000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-03-01T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825368,
+      "teamName": "Maryland",
+      "slug": "maryland",
+      "sheetID": "",
+      "teamColor": "D5002B",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/120.png",
+      "isHome": false,
+      "location": "College Park, MD",
+      "date": "2026-02-25T23:30Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825358,
+      "teamName": "Illinois",
+      "slug": "illinois",
+      "sheetID": "",
+      "teamColor": "ff5f05",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-02-22T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825351,
+      "teamName": "Michigan State",
+      "slug": "michigan_state",
+      "sheetID": "",
+      "teamColor": "18453b",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+      "isHome": false,
+      "location": "East Lansing, MI",
+      "date": "2026-02-18T23:30Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825347,
+      "teamName": "Penn State",
+      "slug": "penn_state",
+      "sheetID": "",
+      "teamColor": "00265D",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png",
+      "isHome": false,
+      "location": "University Park, PA",
+      "date": "2026-02-15T21:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825339,
+      "teamName": "Michigan",
+      "slug": "michigan",
+      "sheetID": "",
+      "teamColor": "00274c",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-02-13T02:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825326,
+      "teamName": "USC",
+      "slug": "usc",
+      "sheetID": "",
+      "teamColor": "9e2237",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-02-06T02:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825315,
+      "teamName": "Indiana",
+      "slug": "indiana",
+      "sheetID": "",
+      "teamColor": "990000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+      "isHome": false,
+      "location": "Bloomington, IN",
+      "date": "2026-02-01T19:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825302,
+      "teamName": "Nebraska",
+      "slug": "nebraska",
+      "sheetID": "",
+      "teamColor": "d00000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
+      "isHome": false,
+      "location": "Lincoln, NE",
+      "date": "2026-01-29T01:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825298,
+      "teamName": "UCLA",
+      "slug": "ucla",
+      "sheetID": "",
+      "teamColor": "2774ae",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-25T21:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825281,
+      "teamName": "Illinois",
+      "slug": "illinois",
+      "sheetID": "",
+      "teamColor": "ff5f05",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+      "isHome": false,
+      "location": "Champaign, IL",
+      "date": "2026-01-18T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825276,
+      "teamName": "Wisconsin",
+      "slug": "wisconsin",
+      "sheetID": "",
+      "teamColor": "c4012f",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-16T01:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825265,
+      "teamName": "Rutgers",
+      "slug": "rutgers",
+      "sheetID": "",
+      "teamColor": "d21034",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-11T20:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825259,
+      "teamName": "Minnesota",
+      "slug": "minnesota",
+      "sheetID": "",
+      "teamColor": "5e0a2f",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png",
+      "isHome": false,
+      "location": "Minneapolis, MN",
+      "date": "2026-01-09T01:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825251,
+      "teamName": "Iowa",
+      "slug": "iowa",
+      "sheetID": "2026.1.5 Iowa",
+      "teamColor": "000000",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2026-01-06T01:30Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825243,
+      "teamName": "Oregon",
+      "slug": "oregon",
+      "sheetID": "2026.1.1 Oregon",
+      "teamColor": "007030",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+      "isHome": false,
+      "location": "Eugene, OR",
+      "date": "2026-01-01T22:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401825234,
+      "teamName": "Washington",
+      "slug": "washington",
+      "sheetID": "2025.12.30 Washington",
+      "teamColor": "33006f",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+      "isHome": false,
+      "location": "Seattle, WA",
+      "date": "2025-12-29T05:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401818666,
+      "teamName": "George Washington",
+      "slug": "george_washington",
+      "sheetID": "",
+      "teamColor": "002843",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/45.png",
+      "isHome": false,
+      "location": "Washington, DC",
+      "date": "2025-12-21T18:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818665,
+      "teamName": "Loyola Chicago",
+      "slug": "loyola_chicago",
+      "sheetID": "2025.12.18 Loyola",
+      "teamColor": "9d1244",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-12-18T17:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818664,
+      "teamName": "Utah",
+      "slug": "utah",
+      "sheetID": "",
+      "teamColor": "ea002a",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
+      "isHome": false,
+      "location": "Salt Lake City, UT",
+      "date": "2025-12-14T21:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401825224,
+      "teamName": "Ohio State",
+      "slug": "ohio_state",
+      "sheetID": "",
+      "teamColor": "ce1141",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-12-07T19:00Z",
+      "conferenceGame": true
+    },
+    {
+      "gameID": 401818663,
+      "teamName": "Kansas",
+      "slug": "kansas",
+      "sheetID": "",
+      "teamColor": "0051ba",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-12-04T01:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401817413,
+      "teamName": "Missouri",
+      "slug": "missouri",
+      "sheetID": "",
+      "teamColor": "f1b82d",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+      "isHome": false,
+      "location": "Fort Myers, FL",
+      "date": "2025-11-29T17:30Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818662,
+      "teamName": "Abilene Christian",
+      "slug": "abilene_christian",
+      "sheetID": "",
+      "teamColor": "592d82",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2000.png",
+      "isHome": true,
+      "location": "Fort Myers, FL",
+      "date": "2025-11-28T16:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818661,
+      "teamName": "Cleveland State",
+      "slug": "cleveland_state",
+      "sheetID": "",
+      "teamColor": "006633",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/325.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-22T00:30Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818660,
+      "teamName": "DePaul",
+      "slug": "depaul",
+      "sheetID": "",
+      "teamColor": "2d649c",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/305.png",
+      "isHome": false,
+      "location": "Chicago, IL",
+      "date": "2025-11-17T17:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818659,
+      "teamName": "Maryland Eastern Shore",
+      "slug": "maryland_eastern_shore",
+      "sheetID": "",
+      "teamColor": "5c2301",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2379.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-15T00:30Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818658,
+      "teamName": "SIU Edwardsville",
+      "slug": "siu_edwardsville",
+      "sheetID": "",
+      "teamColor": "eb1c23",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2565.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-09T20:00Z",
+      "conferenceGame": false
+    },
+    {
+      "gameID": 401818657,
+      "teamName": "IU Indianapolis",
+      "slug": "",
+      "sheetID": "",
+      "teamColor": "A81F30",
+      "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/85.png",
+      "isHome": true,
+      "location": "Evanston, IL",
+      "date": "2025-11-06T01:00Z",
+      "conferenceGame": false
+    }
+  ];
+  
+
+        // --- Core Functions ---
+
+        /**
+         * Renders the schedule grouped by month.
+         * @param {Array<Object>} games - The array of game objects to render.
+         */
+        function renderSchedule(games) {
+            const scheduleList = document.getElementById('schedule-list');
+            scheduleList.innerHTML = '';
+            
+            if (games.length === 0) {
+                scheduleList.innerHTML = '<p class="text-center text-xl text-gray-500 py-20">No games match the current filter.</p>';
+                return;
+            }
+
+            // Group games by month/year (e.g., "November 2025")
+            const groupedGames = games.reduce((acc, game) => {
+                const gameDate = new Date(game.date);
+                const monthYear = gameDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+                if (!acc[monthYear]) {
+                    acc[monthYear] = [];
+                }
+                acc[monthYear].push(game);
+                return acc;
+            }, {});
+
+            // Render each month group
+            for (const monthYear in groupedGames) {
+                // Create Month Header
+                const monthHeader = document.createElement('h2');
+                monthHeader.className = 'text-2xl font-bold text-gray-700 mt-6 mb-4 border-b-2 border-gray-200 pb-2';
+                monthHeader.textContent = monthYear;
+                scheduleList.appendChild(monthHeader);
+
+                // Render games within the month
+                groupedGames[monthYear].forEach(game => {
+                    scheduleList.appendChild(createGameCard(game));
+                });
+            }
+        }
+
+        /**
+         * Creates a single HTML card element for a game.
+         * @param {Object} game - The game data object.
+         * @returns {HTMLElement} The game card element.
+         */
+        function createGameCard(game) {
+            const gameDate = new Date(game.date);
+            const now = new Date();
+            const isFutureGame = gameDate > now;
+            
+            const gameCard = document.createElement('div');
+            gameCard.className = 'game-card';
+
+            // --- Game Card Parts ---
+
+            // 1. Indicator Column
+            const indicatorColor = game.teamColor && game.teamColor.match(/^[0-9a-fA-F]{6}$/) ? `#${game.teamColor}` : '#4A148C';
+            const indicatorDiv = `<div class="indicator" style="background-color: ${indicatorColor};"></div>`;
+
+            // 2. Opponent Info (Left Column)
+            const opponentInfo = `
+                <div class="card-opponent flex items-center">
+                    <img src="${game.teamLogo}" onerror="this.onerror=null;this.src='https://placehold.co/48x48/f5f5f5/333333?text=Logo';" 
+                        alt="${game.teamName} Logo" class="team-logo">
+                    <div><a href = "z_team_report_2.html?team=${game.slug}">
+                        <p class="text-lg md:text-xl font-bold text-gray-800">${game.teamName}</p>
+                        <div class="text-sm text-gray-500 flex items-center mt-0.5">
+                            <span class="mr-2">${game.isHome ? 'HOME' : 'AWAY'}</span>
+                            <span class="text-xs font-semibold ${game.conferenceGame ? 'text-accent-purple bg-purple-100 px-2 py-0.5 rounded-full' : 'text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full'}">
+                                ${game.conferenceGame ? 'Conference' : 'Non-Conf.'}
+                            </span>
+                        </div></a>
+                    </div>
+                </div>
+            `;
+
+            // 3. Date & Time / Status (Middle Column)
+            let dateTimeHTML;
+            if (isFutureGame) {
+                const formattedDate = gameDate.toLocaleDateString('en-US', {
+                    weekday: 'short', month: 'short', day: 'numeric'
+                });
+                const formattedTime = gameDate.toLocaleTimeString('en-US', {
+                    hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+                });
+                dateTimeHTML = `
+                    <p class="text-base font-semibold text-gray-800">${formattedDate}</p>
+                    <p class="text-sm text-gray-500">${formattedTime} (${game.location})</p>
+                `;
+            } else {
+                // Past Game: Show a result summary (placeholder as scores aren't in JSON)
+                dateTimeHTML = `
+                    <p class="text-base font-extrabold text-red-600">FINAL</p>
+                    <p class="text-sm text-gray-500 italic">Score Placeholder</p>
+                `;
+            }
+
+            // 4. Actions (Right Column)
+            let actionsHTML;
+            if (isFutureGame) {
+                // Future Game: Countdown & Action buttons
+                actionsHTML = `
+                    <div id="countdown-${game.gameID}" class="text-center font-bold text-lg text-accent-purple mb-2"></div>
+                    <div class="flex gap-2 justify-end w-full">
+                        <a href = "z_team_report_2.html?team=${game.slug}"><button class="game-button btn-primary bg-accent-purple text-white hover:bg-purple-800 px-3 py-1.5 text-sm font-semibold rounded-full">Scouting Report</button></a>
+                        <a href = "z_live_testing.html?gameId=${game.gameID}&teamId=77"><button class="game-button btn-secondary border border-accent-purple text-accent-purple hover:bg-purple-50 px-3 py-1.5 text-sm font-semibold rounded-full">Box Score</button></a>
+                    </div>
+                `;
+            } else {
+                // Past Game: Recap & Box Score
+                actionsHTML = `
+                    <div class="flex gap-2 justify-end w-full">
+                        <a href = "z_game_report.html?team=${game.slug}"><button class="game-button btn-primary bg-gray-600 text-white hover:bg-gray-700 px-3 py-1.5 text-sm font-semibold rounded-full">Game Report</button></a>
+                        <a href = "z_live_testing.html?gameId=${game.gameID}&teamId=77"><button class="game-button btn-secondary border border-gray-300 text-gray-600 hover:bg-gray-100 px-3 py-1.5 text-sm font-semibold rounded-full">Box Score</button></a>
+                    </div>
+                `;
+            }
+
+            // Assemble the card
+            gameCard.innerHTML = `
+                ${indicatorDiv}
+                <div class="card-content">
+                    ${opponentInfo}
+                    <div class="card-datetime text-center">${dateTimeHTML}</div>
+                    <div class="card-actions flex flex-col items-end">${actionsHTML}</div>
+                </div>
+            `;
+
+            // Start countdown for future games
+            if (isFutureGame) {
+                const countdownElement = gameCard.querySelector(`#countdown-${game.gameID}`);
+                if (countdownElement) {
+                    // Initialize and start the countdown specific to this game
+                    startCountdown(gameDate.getTime(), countdownElement);
+                }
+            }
+            
+            return gameCard;
+        }
+        
+        // --- Utility Functions ---
+
+        // Function to handle the actual countdown logic
+        function startCountdown(targetTime, element) {
+            const updateCountdown = () => {
+                const distance = targetTime - new Date().getTime();
+                
+                if (distance < 0) {
+                    clearInterval(element.timerInterval);
+                    element.textContent = 'LIVE NOW';
+                    element.classList.remove('text-accent-purple');
+                    element.classList.add('text-red-600');
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                let countdownText = '';
+                if (days > 0) {
+                    countdownText = `${days}D ${String(hours).padStart(2, '0')}H`;
+                } else if (hours > 0) {
+                    countdownText = `${String(hours).padStart(2, '0')}H ${String(minutes).padStart(2, '0')}M`;
+                } else {
+                    countdownText = `${String(minutes).padStart(2, '0')}M ${String(seconds).padStart(2, '0')}S`;
+                }
+
+                element.textContent = countdownText;
+            };
+
+            // Run immediately and then every second
+            updateCountdown();
+            element.timerInterval = setInterval(updateCountdown, 1000);
+        }
+
+        // --- Filtering Logic ---
+        
+        let currentFilter = 'all';
+
+        function filterGames(filterType) {
+            let filteredList = [];
+
+            switch (filterType) {
+                case 'home':
+                    filteredList = ALL_GAMES.filter(game => game.isHome);
+                    break;
+                case 'away':
+                    filteredList = ALL_GAMES.filter(game => !game.isHome);
+                    break;
+                case 'conference':
+                    filteredList = ALL_GAMES.filter(game => game.conferenceGame);
+                    break;
+                case 'all':
+                default:
+                    filteredList = ALL_GAMES;
+                    break;
+            }
+            
+            // Render the filtered list
+            renderSchedule(filteredList);
+            currentFilter = filterType;
+        }
+
+        // --- Initialization ---
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            
+            const rawData = await fetchSchedule(espnId="77");
+
+            const filterControls = document.getElementById('filter-controls');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // 1. Initial Render (All games)
+            // Sort games chronologically before initial render
+            ALL_GAMES.sort((a, b) => new Date(a.date) - new Date(b.date));
+            filterGames('all'); 
+            
+            // 2. Filter Event Listeners
+            filterControls.addEventListener('click', (event) => {
+                const button = event.target.closest('.filter-button');
+                if (button) {
+                    const filterType = button.getAttribute('data-filter');
+                    
+                    // Update active state visually
+                    filterControls.querySelectorAll('.filter-button').forEach(btn => {
+                        btn.classList.remove('active', 'bg-gray-100', 'text-gray-700');
+                        btn.classList.add('bg-gray-100', 'text-gray-700');
+                    });
+                    button.classList.add('active');
+                    button.classList.remove('bg-gray-100', 'text-gray-700');
+
+                    // Apply filter
+                    filterGames(filterType);
+                }
+            });
+
+            // 3. Mobile Menu Toggle Logic
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

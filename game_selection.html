@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Selection Tool | The Court Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': '#F8F7F4', 
+                        'accent-purple': '#4A148C',
+                        'accent-gold': '#B8860B',
+                        'card-bg': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+        
+        body { background-color: #F8F7F4; }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            min-height: 75vh; 
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .selection-card {
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            border-radius: 12px;
+            border-top: 8px solid;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        .selection-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-card, .opponent-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-radius: 10px;
+            padding: 1rem; 
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .game-card:hover, .opponent-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .logo-container {
+            position: relative;
+            width: 50px; 
+            height: 50px;
+            margin-bottom: 0.5rem;
+            flex-shrink: 0;
+        }
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .location-indicator {
+            position: absolute;
+            bottom: -5px; 
+            left: -5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+            z-index: 10;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+<body class="bg-page-bg font-sans text-gray-900 antialiased">
+    
+    <header class="sticky top-0 z-50 shadow-md bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tight text-accent-purple">
+                <a href="z_home_page.html">NUWBB<span class="text-accent-gold"> LIVE</span></a>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="z_team_page.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Players</a>
+                <a href="z_schedule.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Schedule</a>
+                <a href="z_game_report.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Reports</a>
+                <a href="z_tbd.html" class="text-gray-700 hover:text-accent-purple transition duration-150">TBD</a>
+                <a href="z_articles_list.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Articles</a>
+                <a href="game_selection.html" class="text-gray-700 hover:text-accent-purple transition duration-150">Live Analytics</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Game Selection Dashboard</h1>
+        <p class="text-gray-600 mb-8 border-b border-gray-200 pb-6 font-medium">Select a mode below to begin your analysis.</p>
+
+        <div id="main-options" class="flex-grow grid grid-cols-1 md:grid-cols-3 gap-8 mb-4">
+            <div id="option-schedule" onclick="showScheduleSelection()" class="selection-card bg-gray-50 hover:bg-white" style="border-top-color: #4A148C;">
+                <div class="mb-4 text-accent-purple bg-purple-100 p-4 rounded-full">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <p class="text-2xl font-extrabold text-gray-800">My Team Schedule</p>
+                <p class="text-gray-500 mt-3 px-8 text-center leading-relaxed">View results or prepare for upcoming games on our calendar.</p>
+            </div>
+
+            <div id="option-scouting" onclick="showScoutingSelection()" class="selection-card bg-gray-50 hover:bg-white" style="border-top-color: #B8860B;">
+                <div class="mb-4 text-accent-gold bg-yellow-100 p-4 rounded-full">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <p class="text-2xl font-extrabold text-gray-800">Scout Opponents</p>
+                <p class="text-gray-500 mt-3 px-8 text-center leading-relaxed">Select a specific opponent to analyze their past performance.</p>
+            </div>
+
+            <div id="option-general" onclick="showGeneralTool()" class="selection-card bg-gray-50 hover:bg-white" style="border-top-color: #6B7280;">
+                <div class="mb-4 text-gray-600 bg-gray-200 p-4 rounded-full">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                </div>
+                <p class="text-2xl font-extrabold text-gray-800">General Tool</p>
+                <p class="text-gray-500 mt-3 px-8 text-center leading-relaxed">Have a specific ESPN link? Enter it manually here.</p>
+            </div>
+        </div>
+
+        <div id="dynamic-content" class="bg-gray-50 p-6 rounded-lg shadow-inner hidden border border-gray-100 flex-grow">
+            <button id="back-button" onclick="handleBack()" class="text-gray-600 hover:text-accent-purple mb-4 font-bold text-sm flex items-center transition">
+                <span class="mr-1 text-xl">&larr;</span> Back
+            </button>
+            <h2 id="content-title" class="text-2xl font-extrabold text-gray-800 mb-6 border-b pb-2"></h2>
+            
+            <div id="cards-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+
+            <div id="general-input" class="space-y-4 hidden max-w-lg mx-auto py-12">
+                <label for="espn-link" class="block text-lg font-bold text-gray-800">Paste ESPN Game Link:</label>
+                <input type="text" id="espn-link" placeholder="e.g., https://www.espn.com/womens-college-basketball/game/_/gameId/401600000" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-purple focus:border-accent-purple shadow-sm">
+                <button onclick="processManualLink()" class="w-full bg-accent-purple text-white p-4 rounded-lg font-bold hover:bg-purple-900 transition shadow-lg transform hover:-translate-y-1">Load Game Analysis</button>
+            </div>
+
+            <p id="status-message" class="mt-6 text-center text-sm font-medium text-red-500"></p>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2026 Northwestern Athletics. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const ELEMENTS = {
+            mainOptions: document.getElementById('main-options'),
+            dynamicContent: document.getElementById('dynamic-content'),
+            contentTitle: document.getElementById('content-title'),
+            cardsContainer: document.getElementById('cards-container'),
+            generalInput: document.getElementById('general-input'),
+            statusMessage: document.getElementById('status-message')
+        };
+        const DEFAULT_LOGO = "https://a.espncdn.com/combiner/i?img=/i/teamlogos/default-team-logo-500.png";
+        
+        let SCHEDULE_DATA = null;
+        let OPPONENT_DATA = null;
+        let currentLevel = 'main';
+
+        async function loadData() {
+            try {
+                const sResp = await fetch('team_schedule.json');
+                SCHEDULE_DATA = await sResp.json();
+                const oResp = await fetch('opponent_schedules.json');
+                OPPONENT_DATA = await oResp.json();
+                showMainOptions();
+            } catch (e) {
+                ELEMENTS.statusMessage.textContent = 'Error loading data.';
+            }
+        }
+
+        function handleBack() {
+            if (currentLevel === 'opponent_schedule') showScoutingSelection();
+            else showMainOptions();
+        }
+
+        function clearView() {
+            ELEMENTS.mainOptions.classList.add('hidden');
+            ELEMENTS.dynamicContent.classList.add('hidden');
+            ELEMENTS.cardsContainer.innerHTML = '';
+            ELEMENTS.generalInput.classList.add('hidden');
+            ELEMENTS.statusMessage.textContent = '';
+        }
+
+        function showMainOptions() {
+            clearView();
+            currentLevel = 'main';
+            ELEMENTS.mainOptions.classList.remove('hidden');
+        }
+
+        function showScheduleSelection() {
+            clearView();
+            currentLevel = 'my_team';
+            ELEMENTS.dynamicContent.classList.remove('hidden');
+            ELEMENTS.contentTitle.textContent = 'My Team Schedule';
+            SCHEDULE_DATA.sort((a,b) => new Date(a.date) - new Date(b.date));
+            SCHEDULE_DATA.forEach(game => ELEMENTS.cardsContainer.appendChild(createGameCard(game, 77)));
+        }
+
+        function showScoutingSelection() {
+            clearView();
+            currentLevel = 'opponents_list';
+            ELEMENTS.dynamicContent.classList.remove('hidden');
+            ELEMENTS.contentTitle.textContent = 'Select an Opponent to Scout';
+            OPPONENT_DATA.forEach(team => ELEMENTS.cardsContainer.appendChild(createOpponentCard(team)));
+        }
+
+        function showOpponentSchedule(teamId) {
+            const team = OPPONENT_DATA.find(t => t.teamID == teamId);
+            if (!team) return;
+            
+            clearView();
+            currentLevel = 'opponent_schedule';
+            ELEMENTS.dynamicContent.classList.remove('hidden');
+            ELEMENTS.contentTitle.textContent = `${team.teamName} Schedule`;
+            
+            team.schedule.sort((a,b) => new Date(a.date) - new Date(b.date));
+            team.schedule.forEach(game => ELEMENTS.cardsContainer.appendChild(createGameCard(game, team.teamID)));
+        }
+
+        function createOpponentCard(team) {
+            const div = document.createElement('div');
+            const shadowColor = `#${team.teamColor}30`;
+            div.className = 'opponent-card';
+            div.style.boxShadow = `0 4px 6px -1px ${shadowColor}, 0 2px 4px -2px ${shadowColor}`;
+            
+            div.innerHTML = `
+                <div class="flex items-center w-full">
+                    <div class="logo-container">
+                        <img src="${team.teamLogo || DEFAULT_LOGO}" class="logo" alt="Logo">
+                    </div>
+                    <div class="flex-grow ml-3">
+                        <p class="font-extrabold text-lg text-gray-900">${team.teamName}</p>
+                    </div>
+                </div>
+            `;
+            div.onclick = () => showOpponentSchedule(team.teamID);
+            return div;
+        }
+
+        function createGameCard(game, teamId) {
+            const div = document.createElement('div');
+            const shadowColor = `#${game.teamColor}30`;
+            div.className = 'game-card';
+            div.style.boxShadow = `0 4px 6px -1px ${shadowColor}, 0 2px 4px -2px ${shadowColor}`;
+
+            const dateStr = new Date(game.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const timeStr = new Date(game.date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+            div.innerHTML = `
+                <div class="logo-container">
+                    <img src="${game.teamLogo || DEFAULT_LOGO}" class="logo" alt="Logo">
+                    <div class="location-indicator" style="background-color: #${game.teamColor};">${game.isHome ? 'vs.' : 'at'}</div>
+                </div>
+                <div class="flex-grow mt-2">
+                    <p class="text-base font-extrabold text-gray-900 leading-tight">${game.teamName}</p>
+                    <p class="text-xs font-semibold text-gray-600 mt-2">${dateStr} • ${timeStr}</p>
+                    <p class="text-xs text-gray-500 mt-0.5 truncate">${game.location}</p>
+                </div>
+            `;
+            div.onclick = () => routeToGame(game.gameID, teamId);
+            return div;
+        }
+
+        function showGeneralTool() {
+            clearView();
+            ELEMENTS.dynamicContent.classList.remove('hidden');
+            ELEMENTS.contentTitle.textContent = 'Enter ESPN Link';
+            ELEMENTS.generalInput.classList.remove('hidden');
+        }
+
+        function processManualLink() {
+            const link = document.getElementById('espn-link').value.trim();
+            const match = link.match(/gameId\/(\d+)/i);
+            if (match) {
+                // Modified to only pass gameId
+                window.location.href = `z_live_testing.html?gameId=${match[1]}`;
+            } else {
+                ELEMENTS.statusMessage.textContent = "Invalid link structure.";
+            }
+        }
+
+        function routeToGame(gameId, teamId) {
+            window.location.href = `z_live_testing.html?gameId=${gameId}&teamId=${teamId}`;
+        }
+
+        window.onload = loadData;
+    </script>
+</body>
+</html>
